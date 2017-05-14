@@ -8,7 +8,7 @@ What is the sum of these numbers:`
 
 2. Ability to build and manipulate binary buffers, supporting typecasts.  To develop the idea further i want to provide an example of a potential use case. I want to take a know structure of a packet, and assign values to them.  
 
-ip_header{
+\t ip_header{
  version:4:bits;
  ihl:3:bits;
 -----
