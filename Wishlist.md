@@ -8,7 +8,7 @@ What is the sum of these numbers:`
 
 2. Ability to build and manipulate binary buffers, supporting typecasts.  To develop the idea further i want to provide an example of a potential use case. I want to take a know structure of a packet, and assign values to them.  
 
-\t ip_header{
+ip_header{
  version:4:bits;
  ihl:3:bits;
 -----
@@ -21,8 +21,9 @@ buf = header.pack();
 
 Now some things that dont make sense with this example but make sense in general:
 header.source.asBytesLe[3] ^ 0xD;
+header.source.asBytesBe[3] ^ 0xD;
 header.source.asBytesLe &= 0xDEADBEEF;
-header.source.asBytesL[3] = 0x255;
+header.source.asBytesL[3] = 0xFF;
 buf = header.pack()
 
 
