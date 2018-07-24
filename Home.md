@@ -1,1 +1,1 @@
-Welcome to the ngs wiki!
+Welcome to the NGS wiki!
