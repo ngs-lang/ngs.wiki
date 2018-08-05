@@ -10,7 +10,7 @@
 
 ### Search path
 
-As in many other languages an environment variable (with some default) will be used to control the search path of the modules. That would be the `NGS_PATH` environment variable.
+As in many other languages an environment variable (with some default) will be used to control the search path of the modules. That would be the `NGSPATH` environment variable.
 
 Default search path:
 
