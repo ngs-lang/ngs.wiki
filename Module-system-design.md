@@ -20,4 +20,4 @@ Default search path:
 * /etc/ngs
 * /usr/lib/ngs
 
-At start, `REQUIRE_PATH` will be set from the `NGSPATH` environment variable. `REQUIRE_PATH` (array of strings) will be used by the `require()` method.
+At start, `REQUIRE_PATH` global variable will be set from the `NGSPATH` environment variable. `REQUIRE_PATH` (array of strings) will be used by the `require()` method (or by `ngs.c` during early bootstrap).
