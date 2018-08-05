@@ -7,6 +7,8 @@
 ## Design
 
 * For simplicity, for now a file is a module
+* There will be explicit distinction between relative file and files looked up in the search path
+* Current directory will *not* automatically be part of the search path
 
 ### Search path
 
