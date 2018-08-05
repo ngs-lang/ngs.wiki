@@ -1,0 +1,13 @@
+## Requirements
+
+* Ability to load specified version of a module
+* Flexibility regarding where modules (each one, independently) are placed in the file system
+* Support to run multiple NGS versions on the same machine (support loading per-NGS-version `bootstrap.ngs`, `stdlib.ngs` etc)
+
+## Design
+
+* For simplicity, for now a file is a module
+
+### Search path
+
+As in many other languages an environment variable (with some default) will be used to control the search path of the modules. That would be the `NGS_PATH` environment variable.
