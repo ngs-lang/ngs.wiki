@@ -1,6 +1,6 @@
 ## Requirements
 
-* Ability to load specified version of a module
+* Ability to load specified module of specified version
 * Flexibility regarding where modules (each one, independently) are placed in the file system
 * Support to run multiple NGS versions on the same machine (support loading per-NGS-version `bootstrap.ngs`, `stdlib.ngs` etc)
 
