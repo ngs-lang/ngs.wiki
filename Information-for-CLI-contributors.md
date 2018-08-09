@@ -9,7 +9,7 @@
 
 # Tips and Guidelines
 
-+ CLI entry point is at lib/cli.ngs . It's called from lib/bootstrap.ngs
++ CLI entry point is at `lib/cli.ngs` . It's called from `lib/bootstrap.ngs` .
 	+ Current CLI readline implementation is not meant to stay, readline will probably not be a good fit for NGS
 	+ Current CLI readline implementation is based on unfinished FFI implementation, which is not stable (API can change)
 
