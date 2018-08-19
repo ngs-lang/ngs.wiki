@@ -1,5 +1,11 @@
 # NGS interactive UI
 
+## Requirements
+
+* Ability to support several i/o modules
+* Console module
+* Later: web module
+
 ## Ideas
 
 ### Confined output of a program
