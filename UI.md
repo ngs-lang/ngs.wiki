@@ -3,8 +3,14 @@
 ## Requirements
 
 * Ability to support several i/o modules
-* Console module
-* Later: web module
+	* Console module
+		* `LayoutManager` to handle widgets layout on the screen (the counterpart of web layout engine in the browser)
+			* Dynamic width support for Table and probably other objects on the screen
+	* Later: web module
+* Commands prompt and input area at the bottom (all modules)
+* Processes have their own area on the screen (all modules)
+	+ Truncated stdout/stderr
+	+ Option to view full stdout/stderr in a pager
 
 ## Ideas
 
