@@ -1,5 +1,7 @@
 # Introduction to NGS hands-on workshop
 
+( This document is a work in progress )
+
 This document includes talk points and workshop tasks for the "Introduction to NGS hands-on workshop".
 
 ## Why NGS
