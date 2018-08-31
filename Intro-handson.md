@@ -1,20 +1,18 @@
 # Introduction to NGS hands-on workshop
 
-TODO: installation, verification
-
 This document includes talk points and workshop tasks for the "Introduction to NGS hands-on workshop".
 
 ## Why NGS
 
 * Covers the modern ops domain-specific niche.
 	* `bash` is not modern
-	* `python`, `ruby`, `go` are no ops domain-specific
+	* `python`, `ruby`, `go` are not ops domain-specific
 
 ## Intro to NGS
 
 ### Installing NGS
 
-TODO
+TODO: installation, verification
 
 ### Running and exiting NGS
 
@@ -50,11 +48,37 @@ NGS has several mechanisms for integration with the environment. Running and exi
 
 ### Syntax basics
 
-TODO
+NGS has two syntaxes: commands syntax and expressions syntax.
+
+The reasoning behind two syntaxes: common ops tasks include running external programs, including 
 
 * The two syntaxes and switching between them
-	* Commands syntax
+	* Commands syntax (in a file)
+		* This is the top level syntax in a file, similar to other shells
+		* `ls`
+		* `ls >ls.txt`
+		* Switching to expressions syntax
+			* Code block: `{ "aaa".echo() }`
+			* RHS of assignment: `=`, `+=`, `-=`, `*=`, `/=`, `.=`
+			* Function definition: `F f(x) x*10`
+			* Function call: `echo(...)` (but not `func.method(...)` yet)
+			* Namespace declaration: `ns { ... }`
+			* Control structures: `if`, `while`, `switch`, `for`
+			* `echo ${1+2}`
 	* Expressions syntax
+		* This is the syntax in:
+			* (A) command line switches
+			* (B) after switch from commands syntax via one of the syntax constructs above
+		* All the things that worked in commands syntax work, except for running external commands
+		* Things that are exclusive to expressions syntax
+			* `1 + 2`
+			* `[1,2,3].each(echo)`
+		* Switching to commands syntax
+			* `ngs -e '$(ls)'`
+			* `ngs -e '$(top_level:: ls)'`
+			* `ngs -p '$(ls)'`
+			* `ngs -pi '$(ls)'` (`-pi` is explained in next section)
+			* `ngs -pi '$(ls | wc -l)'`
 
 ### Inspecting NGS objects
 
@@ -73,9 +97,12 @@ TODO
 * What is functional programming?
 * Why functional programming is good for data manipulation?
 * Function definition
-	* Named
-	* Anonymous
-* `each`, `map`, `filter`, `reject`, `Pred`
+	* Named: `ngs -p 'F f(x) x*2; f(10)'`
+	* Anonymous:
+		* `ngs -p 'f = F(x) x*2; f(10)'`
+		* `ngs -p '(F(x) x*2)(10)'`
+* Basic higher order functions: `each`, `map`, `filter`, `reject`, `Pred`
+	* `ngs -e '[1,2,3].each(echo)'`
 
 ## Workshop - Hackernews tail
 
