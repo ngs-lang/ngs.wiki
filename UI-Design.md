@@ -80,6 +80,9 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 
 ## Ideas
 
+* UI representation of a job. A map with all involved processes, their open files, sockets, pipes, resource usage (CPU, disk, network), process running time, accumulative CPU time, ...
+
+
 ### Confined output of a program
 
 External programs' outputs will be confined. The main readme contains many ideas about this (which should be move from readme to this page).
