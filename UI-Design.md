@@ -1,4 +1,4 @@
-# NGS UI Software Design
+# UI Software Design
 
 See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bpu4thVNo
 
@@ -13,8 +13,10 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 			* Dynamic width support for Table and probably other objects on the screen
 		* Use last line for status() as in apt/apt-pkg/install-progress.cc
 	* Later: web module
-* Feedback
-	* Some new protocol is needed to convey process progress and other information
+* API/protocol to report the progress
+	* Current task (`Copying mydata.txt to /tmp/`)
+	* Overall progress (`70%` or `File 7 out of 10`)
+	* ETA maybe
 
 ### View / interaction
 
