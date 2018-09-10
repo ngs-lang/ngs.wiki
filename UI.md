@@ -1,5 +1,7 @@
 # NGS interactive UI
 
+See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bpu4thVNo
+
 ## Requirements
 
 ### General
@@ -11,6 +13,8 @@
 			* Dynamic width support for Table and probably other objects on the screen
 		* Use last line for status() as in apt/apt-pkg/install-progress.cc
 	* Later: web module
+* Feedback
+	* Some new protocol is needed to convey process progress and other information
 
 ### View / interaction
 
@@ -42,6 +46,8 @@
 * Not to block, allow typing next commands even if previous command is still running
 	* For related commands: ability to add new commands after a running one completes (don't start the new command immediately)
 * Commands scroll up, new commands are added at the bottom. When a command that haven't completed yet, reaches top of the screen, it can be converted to a mini-area at the top (right?) of the screen, representing the command and current progress (and exit status later).
+* Dynamic update command output, think `ps` / `top` when their output is in the stream
+	* "pin" feature so user defined command sticks to the screen and being re-run and the output updated, essentially making it a widget
 
 ### Commands / Processes handling
 * Each process will have its own area on the screen
@@ -57,6 +63,13 @@
 * [later] Underline red/green for existing/non-existing files? Fish shell does it for the commands.
 
 ### Completion
+
+* Smart completion, context sensitive
+	* Command switches and values
+	* Complete objects (file names, urls, etc) depending on context.
+	  Think `wget .../x.tgz`, `tar ` [COMPLETION_KEY] [Maybe some choice keys] -> ` xzf x.tgz`
+	* Maybe API to insert objects to completion history
+	* Auto-detect completion history objects for existing commands (by wrappers and/or hooks probably)
 
 * "Mentioned" completion
 	* Complete objects from output of previous commands. Example: `apt-cache search ...` , `apt-get install ...` Isn't this copy+paste annoying? It's already on the screen, it's a package name, and still the system can't complete...

@@ -1,6 +1,6 @@
 # Introduction to NGS hands-on workshop
 
-( This document is a work in progress )
+**( This document is a work in progress )**
 
 This document includes talk points and workshop tasks for the "Introduction to NGS hands-on workshop".
 
@@ -52,7 +52,7 @@ NGS has several mechanisms for integration with the environment. Running and exi
 
 NGS has two syntaxes: commands syntax and expressions syntax.
 
-The reasoning behind two syntaxes: common ops tasks include running external programs, including 
+The reasoning behind two syntaxes: common ops tasks include running external programs, with i/o redirection and pipes and deserve their own syntax.
 
 * The two syntaxes and switching between them
 	* Commands syntax (in a file)
@@ -98,19 +98,24 @@ The reasoning behind two syntaxes: common ops tasks include running external pro
 
 * What is functional programming?
 * Why functional programming is good for data manipulation?
-* Function definition
+* Function definition in NGS
 	* Named: `ngs -p 'F f(x) x*2; f(10)'`
 	* Anonymous:
 		* `ngs -p 'f = F(x) x*2; f(10)'`
 		* `ngs -p '(F(x) x*2)(10)'`
 * Basic higher order functions: `each`, `map`, `filter`, `reject`, `Pred`
 	* `ngs -e '[1,2,3].each(echo)'`
+	* `ngs -e '[1,2,3].map(F(x) x*2).each(echo)'`
+	* `ngs -e '[1,2,3,4].filter(F(x) x>2).each(echo)'`
+	* `ngs -e '[1,2,3,4].reject(F(x) x>2).each(echo)'`
+	* `ngs -e '[1,2,"abc","def"].filter(Int).each(echo)'`
+	* `ngs -e '[1,2,"abc","def"].filter(Str).each(echo)'`
 
 ## Workshop - Hackernews tail
 
 The workshop will be primarily focused on ops-specific aspects of NGS
 
-### Phase 1 - get the data
+### Phase 1 - fetch and display the data
 
 * Comments
 	* `# HackerNews API documentation: https://github.com/HackerNews/API`
