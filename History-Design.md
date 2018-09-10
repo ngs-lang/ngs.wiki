@@ -1,4 +1,4 @@
-# Commands History in NGS
+# Commands History Design
 
 ## Requirements
 

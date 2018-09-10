@@ -1,4 +1,4 @@
-# Managing remote servers with NGS
+# Managing Remote Servers Design
 
 Big open issue: maybe generalize to managing all kinds of groups of resources?
 

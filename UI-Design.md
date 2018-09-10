@@ -1,4 +1,4 @@
-# NGS interactive UI
+# NGS UI Software Design
 
 See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bpu4thVNo
 
