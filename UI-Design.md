@@ -42,7 +42,7 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 		* Detect running under NGS
 		* Return interactive objects
 * Display structured results as such (JSON, Yaml, ...)
-	* Most of the data dealt with is tables. List of files, list of instances in a cloud, list of load balancers. Amazing that none of current UNIX shell tools (I heard of) don't treat the data as such. The closest you get is set of records in `awk`. Well, if the fields in records are the same it's actually a table. `$1` in awk could be `id` or `name`, referencing the data by column name and not by field number. Yes, you have `jq` and it's close but it still works (in best case) with list of records with same fields. PowerShell has something in that direction (`Get-Process | Where-Object {$_.handles -gt 200}`)[https://technet.microsoft.com/en-us/library/ee177028.aspx] in combination with `Format-Table`.
+	* Most of the data dealt with is tables. List of files, list of instances in a cloud, list of load balancers. Amazing that none of current UNIX shell tools (I heard of) don't treat the data as such. The closest you get is set of records in `awk`. Well, if the fields in records are the same it's actually a table. `$1` in awk could be `id` or `name`, referencing the data by column name and not by field number. Yes, you have `jq` and it's close but it still works (in best case) with list of records with same fields. PowerShell has something in that direction [(`Get-Process | Where-Object {$_.handles -gt 200}`)](https://technet.microsoft.com/en-us/library/ee177028.aspx) in combination with `Format-Table`.
 	* (Maybe) Allow editing it and saving to file.
 	* (Maybe) Allow write jq filters in (G)UI by selecting the elements	
 * Not to block, allow typing next commands even if previous command is still running
@@ -84,6 +84,26 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 
 * UI representation of a job. A map with all involved processes, their open files, sockets, pipes, resource usage (CPU, disk, network), process running time, accumulative CPU time, ...
 
+### Terminal integration
+
+* Bidirectional metadata communications channel with the shell (for iTerm2 integration and possibly others).
+	* Check Protocol Buffers
+	* New DCS code to communicate capability of the shell and then switch protocols
+		* Need to make sure that all output is captured and goes through the new protocol
+	* Features
+		* Possible marking of output metadata such as
+			* Belonging to a particular process
+			* Output file descriptor (stdout/stderr) on which the data came out of the process
+			* Mark objects such as files so that terminal could provide context menu with file operations for example.
+			* In general, pass all possible metadata about the objects on the screen
+		* Tell terminal about running jobs so it could present a task manager (plus maybe UI to select active task on the terminal side)
+		* Typing a command while a command is running in cooked mode could have a nice UI rather than mixing command output with echoed keystrokes
+		* File transfer between terminal and the shell
+		* Status bar
+		* Semantic history (need to check how relates to [History Design](History-Design.md))
+		* Interactive commands on the objects on the screen
+			* Shell sends context menu for each object (or semantic object type) to the terminal
+			* Terminal sends the shell menu interaction result
 
 ### Confined output of a program
 
