@@ -86,7 +86,7 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 
 ### Terminal integration
 
-* Bidirectional metadata communications channel with the shell (for iTerm2 integration and possibly others).
+* Bidirectional metadata communications channel with the shell (for iTerm2 integration and possibly others). Most of the points below are rephrased email from George Nachman, creator of [iTerm2](https://www.iterm2.com/).
 	* Check Protocol Buffers
 	* New DCS code to communicate capability of the shell and then switch protocols
 		* Need to make sure that all output is captured and goes through the new protocol
