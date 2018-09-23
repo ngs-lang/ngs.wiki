@@ -1,0 +1,53 @@
+#!/usr/bin/env ngs
+ns {
+	global error, print_exception, check_line_output
+	type CheckException(Exception)
+
+	# Assuming it will mostly be used by print_exception() below
+	error_active = false
+	F error(s:Str) {
+		guard error_active
+		echo("    | ${s}")
+	}
+
+	F print_exception(ce:CheckException) error(ce.message)
+
+	F result_repr(s:Success) 'OK'
+	F result_repr(f:Failure) 'FAIL'
+
+	results = Stats()
+
+	F perform_test(file:Str, line_num:Int, test_code:Str) {
+		c = "{ F() { $test_code }() }"
+		program_bytecode = compile(c, '<test>')
+		program_func = load(program_bytecode, '<test>')
+		result = Result(program_func).map({not(A==true) throws CheckException("Expression did not evaluate to true")})
+		r = result_repr(result)
+		results.push(r)
+		echo("  + ${file}:${Str(line_num, 4, '0')} [${Str(r, 4)}] $test_code")
+		if result is Failure {
+			error_active = true
+			print_exception(result.val)
+			error_active = false
+		}
+	}
+
+	F perform_tests_in_file(file:Str) {
+		global TEST_FILE
+		if not(file ~ Sfx('.ngs')) {
+			warn("Files are expected to have .ngs suffix but got file ${file}")
+		}
+		echo("+ ${file}")
+		TEST_FILE = "./${file}"
+		File(file).lines().each_idx_val(F(idx, line) {
+			if m = line ~ /^\s*TEST (.*)/ {
+				perform_test(file, idx+1, m[1])
+			}
+		})
+	}
+
+	(ARGV or ``find . -name '*.ngs'``).each(perform_tests_in_file)
+
+	echo("Tests done. Statistics: ${results.map("${X}=${Y}").join(', ') or 'none'}")
+	('FAIL' not in results) and ('OK' in results)
+}

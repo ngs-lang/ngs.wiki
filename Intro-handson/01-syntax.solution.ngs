@@ -1,0 +1,21 @@
+#!/usr/bin/env ngs
+# "commands" syntax:
+ls
+
+# switch to "expressions" syntax:
+{
+	[1,2,3].each(echo)
+}
+
+# back to "commands" syntax
+echo 4
+
+# ${...} expansion switches to expressions syntax inside the curly braces
+echo ${2+3}
+
+{
+	["abc", "def"].each(echo)
+}
+
+TEST l = $($TEST_FILE).lines(); ["01-syntax.ngs", *(1...5).map(Str)].all(X in l)
+TEST l = $($TEST_FILE).lines(); ["abc", "def"].all(X in l)

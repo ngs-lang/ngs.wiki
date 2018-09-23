@@ -4,15 +4,35 @@
 
 This document includes talk points and workshop tasks for the "Introduction to NGS hands-on workshop".
 
+## Scratchpad section (skip this)
+
+TODO:
+
+* define a function
+* boolean expressions
+* string concatenation / +
+* methods
+* string indexing
+* string substitution "xx $yy zz"
+* array indexing
+
 ## Why NGS
 
 * Covers the modern ops domain-specific niche.
 	* `bash` is not modern
 	* `python`, `ruby`, `go` are not ops domain-specific
+* Typical tasks:
+	* Running external programs, pipes, redirects
+	* Data manipulation
+	* Both in one go: run external program and parse output
 
 ## Intro to NGS
 
+Online documentation is at https://ngs-lang.org/doc/0.2.5/index.html
+
 ### Installing NGS
+
+If you want to try NGS without installing, issue the command: `docker run --rm -it ngslang/ngs:v0.2.5` . It will take you to a shell prompt from which you can run the `ngs` binary.
 
 TODO: installation, verification
 
@@ -48,6 +68,8 @@ NGS has several mechanisms for integration with the environment. Running and exi
 	* `ngs -e 'exit("mymessage")'; echo $?`
 	* `ngs -e 'exit("mymessage", 10)'; echo $?`
 
+**Interactive:** Please try some of the above.
+
 ### Syntax basics
 
 NGS has two syntaxes: commands syntax and expressions syntax.
@@ -81,6 +103,14 @@ The reasoning behind two syntaxes: common ops tasks include running external pro
 			* `ngs -p '$(ls)'`
 			* `ngs -pi '$(ls)'` (`-pi` is explained in next section)
 			* `ngs -pi '$(ls | wc -l)'`
+
+**Interactive:**
+
+	cd Intro-handson
+	cat 01-syntax.ngs
+	./check.ngs 01-syntax.ngs
+
+You will see that first test succeeds and the second test fails. Near the end of the file, before `TEST` lines, using expressions syntax, add an array which contains elements `"abc"` and `"def"`. Use `each` and `echo` combination analogous to one that you see in the file to output the elements of the array. The new section that you add to the file should look similar to the few lines just below `# switch to "expressions" syntax:`.
 
 ### Inspecting NGS objects
 
