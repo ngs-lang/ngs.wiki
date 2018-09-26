@@ -17,5 +17,5 @@ echo ${2+3}
 	["abc", "def"].each(echo)
 }
 
-TEST l = $($TEST_FILE).lines(); ["01-syntax.ngs", *(1...5).map(Str)].all(X in l)
-TEST l = $($TEST_FILE).lines(); ["abc", "def"].all(X in l)
+TEST l = $($TEST_FILE).lines(); ["01-syntax.ngs", *(1...5).map(Str)].each(assert_in(X, l))
+TEST l = $($TEST_FILE).lines(); ["abc", "def"].each(assert_in(X, l))

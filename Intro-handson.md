@@ -110,7 +110,7 @@ The reasoning behind two syntaxes: common ops tasks include running external pro
 	cat 01-syntax.ngs
 	./check.ngs 01-syntax.ngs
 
-You will see that first test succeeds and the second test fails. Near the end of the file, before `TEST` lines, using expressions syntax, add an array which contains elements `"abc"` and `"def"`. Use `each` and `echo` combination analogous to one that you see in the file to output the elements of the array. The new section that you add to the file should look similar to the few lines just below `# switch to "expressions" syntax:`.
+You will see that first test succeeds and the second test fails. Near the end of the file, before `TEST` lines, using expressions syntax, add an array which contains elements `"abc"` and `"def"`. Use `.each(echo)` on the array to output the elements of the array. The new section that you add to the file should look similar to the few lines that appear earlier in the `01-syntax.ngs` file just below `# switch to "expressions" syntax:` .
 
 ### Inspecting NGS objects
 
@@ -124,10 +124,15 @@ You will see that first test succeeds and the second test fails. Near the end of
 	* `ngs -e '["a", "b", "c" ].inspect().each(echo)'`
 		* `each()` - one of the basic components of functional programming
 
+**Interactive:** Please try some of the above.
+
 ## A bit about data manipulation and functional programming
 
 * What is functional programming?
+	* Functions that either take another functions as parameters (examples from shell: `xargs`, `find`) or return functions
 * Why functional programming is good for data manipulation?
+	* Separates traversing from the operations
+	* Another level of abstraction, facilitates higher-order thinking
 * Function definition in NGS
 	* Named: `ngs -p 'F f(x) x*2; f(10)'`
 	* Anonymous:
@@ -140,6 +145,16 @@ You will see that first test succeeds and the second test fails. Near the end of
 	* `ngs -e '[1,2,3,4].reject(F(x) x>2).each(echo)'`
 	* `ngs -e '[1,2,"abc","def"].filter(Int).each(echo)'`
 	* `ngs -e '[1,2,"abc","def"].filter(Str).each(echo)'`
+
+**Interactive:**
+
+Please try some of the above.
+
+Implement `mymap` function in `02-functional.ngs` to return just the elements above 10, each element multiplied by 5.
+
+Run test:
+
+	./check.ngs 02-functional.ngs
 
 ## Workshop - Hackernews tail
 

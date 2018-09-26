@@ -3,6 +3,8 @@ ns {
 	global error, print_exception, check_line_output
 	type CheckException(Exception)
 
+	test # load testing mini-framework
+
 	# Assuming it will mostly be used by print_exception() below
 	error_active = false
 	F error(s:Str) {
@@ -19,9 +21,9 @@ ns {
 
 	F perform_test(file:Str, line_num:Int, test_code:Str) {
 		c = "{ F() { $test_code }() }"
-		program_bytecode = compile(c, '<test>')
+		program_bytecode = compile(c, "<test at ${file}:${line_num}>")
 		program_func = load(program_bytecode, '<test>')
-		result = Result(program_func).map({not(A==true) throws CheckException("Expression did not evaluate to true")})
+		result = Result(program_func)
 		r = result_repr(result)
 		results.push(r)
 		echo("  + ${file}:${Str(line_num, 4, '0')} [${Str(r, 4)}] $test_code")
