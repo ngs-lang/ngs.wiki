@@ -1,0 +1,5 @@
+F mymap(a:Arr) {
+	throw NotImplemented("mymap is not implemented")
+}
+
+TEST require(TEST_FILE); assert_eq(mymap([10,20,21]), [100, 105])

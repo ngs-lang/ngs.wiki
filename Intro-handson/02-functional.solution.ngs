@@ -1,0 +1,5 @@
+F mymap(a:Arr) {
+	a.filter(F(x) x > 10).map(F(x) x * 5)
+}
+
+TEST require(TEST_FILE); assert_eq(mymap([10,20,21]), [100, 105])
