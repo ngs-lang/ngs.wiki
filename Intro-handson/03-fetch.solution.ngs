@@ -1,0 +1,9 @@
+BASE_API_URL = 'https://hacker-news.firebaseio.com/v0'
+
+{
+	newstories = ``curl -s "${BASE_API_URL}/newstories.json"``
+	newstories .= limit(10)
+}
+
+TEST require(TEST_FILE); assert_array(newstories); assert_min_len(newstories, 5); newstories.each({assert(A is Int)})
+TEST require(TEST_FILE); assert(len(newstories) == 10)

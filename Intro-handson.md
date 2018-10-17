@@ -8,6 +8,7 @@ This document includes talk points and workshop tasks for the "Introduction to N
 
 TODO:
 
+* f(x) === x.f()
 * define a function
 * boolean expressions
 * string concatenation / +
@@ -32,56 +33,65 @@ Online documentation is at https://ngs-lang.org/doc/0.2.5/index.html
 
 ### Installing NGS
 
-If you want to try NGS without installing, issue the command: `docker run --rm -it ngslang/ngs:v0.2.5` . It will take you to a shell prompt from which you can run the `ngs` binary.
+If you want to try NGS without installing it, issue the command: `docker run --rm -it ngslang/ngs:v0.2.5` . It will take you to a shell prompt from which you can run the `ngs` binary.
 
 TODO: installation, verification
 
 ### Running and exiting NGS
 
-NGS has several mechanisms for integration with the environment. Running and exiting NGS are the prominent ones.
+Running and exiting NGS are important points in which NGS interacts with the environment. At these points we can see that NGS aims to integrate well with the environment.
 
-* Switches: `-e`, `-p`, `-pl`, `-pj`, `-pjl`
-	* `ngs -e 'echo("Hello!")'`
-	* `ngs -p '"Hello!"'`
-	* `ngs -pl '[1,"aha",2]'`
-	* `ngs -pl '0..5'`
-	* `ngs -pj '["a", "b", "c"] * 2'`
-	* `ngs -pjl '["a", "b", "c"] * 2'`
-* Exit codes - all objects are converted to exit codes using `ExitCode`.
-	* Of a process
-		* `ngs -e '$(true)'; echo $?`
-		* `ngs -e '$(false)'; echo $?`
-		* `ngs -e '$(bash -c "exit 10")'; echo $?`
-		* `ngs -e '$(ok: bash -c "exit 10")'; echo $?`
-	* Of an NGS object
-		* `ngs -e true; echo $?`
-		* `ngs -e false; echo $?`
-		* `ngs -e 10; echo $?`
-		* `ngs -e '"abc" ~ /^a/'; echo $?`
-		* `ngs -e '"abc" ~ /^x/'; echo $?`
-* `die()`
-	* `ngs -e 'die("mymessage")'; echo $?`
-	* `ngs -e 'die("mymessage", 10)'; echo $?`
-* `exit()`
-	* `ngs -e 'exit()'; echo $?`
-	* `ngs -e 'exit(10)'; echo $?`
-	* `ngs -e 'exit("mymessage")'; echo $?`
-	* `ngs -e 'exit("mymessage", 10)'; echo $?`
+* Running
+	* Switches: `-e`, `-p`, `-pl`, `-pj`, `-pjl`, `-pt`
+		* `ngs -e 'echo("Hello!")'` - **e**valuate
+		* `ngs -p '"Hello!"'` - **p**rint
+		* `ngs -pl '[1,"aha",2]'` - **p**rint **l**ines
+		* `ngs -pl '0..5'` - **p**rint **l**ines
+		* `ngs -pj '["a", "b", "c"] * 2'` - **p**rint **J**SON
+		* `ngs -pjl '["a", "b", "c"] * 2'` - **p**rint **J**SON **l**ines
+		* `ngs -pt '[{"first_col": 10, "second_col": 20}, {"first_col": 11, "third_col": 31}]'` -- **p**rint **t**able
+	* Run a script: `ngs MY_SCRIPT.ngs`
+	* Run a script: `./MY_SCRIPT.ngs` (must have first line `#!/usr/bin/env ngs`)
+* Exiting
+	* Exit codes - all objects are converted to exit codes using `ExitCode` method.
+		* `ExitCode` of a process is ... exit code of the process. In the following examples, the `$(...)` expression runs external program. Unlike in bash, the resulting output is not used as if it was literally written instead of the `$(...)` expression.
+			* `ngs -e '$(true)'; echo $?`
+			* `ngs -e '$(false)'; echo $?`
+			* `ngs -e '$(bash -c "exit 10")'; echo $?`
+			* `ngs -e '$(ok: bash -c "exit 10")'; echo $?`
+		* `ExitCode` of a processes pipeline is the the exit code of a first process that has non-zero exit code. If there is no such process, the `ExitCode` will be zero.
+			* `ngs -e '$(echo aa | ok:[0,1] grep bb | wc -l)'`
+		* `ExitCode` of an NGS object is type-specific: each type has its own rules of converting objects of that type to exit codes.
+			* `ngs -e true; echo $?`
+			* `ngs -e false; echo $?`
+			* `ngs -e 10; echo $?`
+			* `ngs -e '"abc" ~ /^a/'; echo $?`
+			* `ngs -e '"abc" ~ /^x/'; echo $?`
+	* Exceptions when running external programs. Why does `ngs -e '$(bash -c "exit 10")'; echo $?` fail?
+		* `finished_ok`
+	* `die()` - has optional parameter for the exit code, defaults to 1
+		* `ngs -e 'die("mymessage")'; echo $?`
+		* `ngs -e 'die("mymessage", 10)'; echo $?`
+	* `exit()` - has optional parameter for the exit code, defaults to 1
+		* `ngs -e 'exit()'; echo $?`
+		* `ngs -e 'exit(10)'; echo $?`
+		* `ngs -e 'exit("mymessage")'; echo $?`
+		* `ngs -e 'exit("mymessage", 10)'; echo $?`
 
 **Interactive:** Please try some of the above.
 
 ### Syntax basics
 
-NGS has two syntaxes: commands syntax and expressions syntax.
+NGS has two syntaxes: *commands syntax* and *expressions syntax*.
 
-The reasoning behind two syntaxes: common ops tasks include running external programs, with i/o redirection and pipes and deserve their own syntax.
+The reasoning behind two syntaxes: common ops tasks deserve their own syntax. Common ops tasks include running external programs, with i/o redirection and pipes.
 
 * The two syntaxes and switching between them
 	* Commands syntax (in a file)
 		* This is the top level syntax in a file, similar to other shells
 		* `ls`
 		* `ls >ls.txt`
-		* Switching to expressions syntax
+		* Switching from commands syntax to expressions syntax
 			* Code block: `{ "aaa".echo() }`
 			* RHS of assignment: `=`, `+=`, `-=`, `*=`, `/=`, `.=`
 			* Function definition: `F f(x) x*10`
@@ -106,11 +116,12 @@ The reasoning behind two syntaxes: common ops tasks include running external pro
 
 **Interactive:**
 
-	cd Intro-handson
+	git clone git@github.com:ngs-lang/ngs.wiki.git
+	cd ngs.wiki/Intro-handson
 	cat 01-syntax.ngs
 	./check.ngs 01-syntax.ngs
 
-You will see that first test succeeds and the second test fails. Near the end of the file, before `TEST` lines, using expressions syntax, add an array which contains elements `"abc"` and `"def"`. Use `.each(echo)` on the array to output the elements of the array. The new section that you add to the file should look similar to the few lines that appear earlier in the `01-syntax.ngs` file just below `# switch to "expressions" syntax:` .
+You will see that first test succeeds and the second test fails. Near the end of the file, before `TEST` lines, using expressions syntax, add an array which contains elements `"abc"` and `"def"`. Use `.each(echo)` on the array to output the elements of the array. The new section that you add to the file should look similar to the few lines that appear earlier in the `01-syntax.ngs` file just below `# switch to "expressions" syntax ...` .
 
 ### Inspecting NGS objects
 
@@ -124,7 +135,7 @@ You will see that first test succeeds and the second test fails. Near the end of
 	* `ngs -e '["a", "b", "c" ].inspect().each(echo)'`
 		* `each()` - one of the basic components of functional programming
 
-**Interactive:** Please try some of the above.
+**Interactive:** Please run the commands above.
 
 ## A bit about data manipulation and functional programming
 
@@ -148,13 +159,80 @@ You will see that first test succeeds and the second test fails. Near the end of
 
 **Interactive:**
 
-Please try some of the above.
+* Please try some of the above.
+* Implement `mymap` function in `02-functional.ngs` . It should return in array where:
+	* For each element that had original value above 10 return the element multiplied by 5.
+	* For other elements there will be no output elements.
+	* Hint: use filter and map
+* Run test: `./check.ngs 02-functional.ngs`
 
-Implement `mymap` function in `02-functional.ngs` to return just the elements above 10, each element multiplied by 5.
 
-Run test:
+## Accessing Environment Variables
 
-	./check.ngs 02-functional.ngs
+* `ENV.varname` (`ngs -p ENV.HOME`)
+* `ENV.get('varname')`
+* `ENV.get('varname', 'dflt')`
+
+**Interactive**:
+
+Try the following commands:
+
+	ngs -p ENV.HOME
+	ngs -p ENV.HOMEx
+	ngs -p 'ENV.get("HOME")'
+	ngs -p 'ENV.get("HOMEx")'
+	ngs -p 'ENV.get("HOMEx", "dflt")'
+	ngs -p ENV
+	ngs -pj ENV
+	ngs -p 'typeof(ENV)'
+	ngs -p 'len(ENV)'
+	ngs -pi ENV
+
+
+## Running external programs
+
+* `$(my_command arg1 arg2 ...)` syntax - run and get reference
+* `` `my_command arg1 arg2 ...` `` syntax - capture output
+* ```` ``my_command arg1 arg2 ...`` ```` syntax - capture and parse output
+
+**Interactive**:
+
+	ngs -p '$(curl -s yahoo.com)'
+	ngs -pi '$(curl -s yahoo.com)'
+	ngs -pi '`curl -s yahoo.com`'
+	ngs -pi '``curl -s yahoo.com``'
+	ngs -pi '``curl -s "https://api.myip.com"``'
+	ngs -pi '``curl -s "https://api.myip.com"``.ip'
+
+## Operators and functions
+
+* `f(arg1, arg2, ...)` syntax
+* `arg1.f(arg2, ...)` syntax
+* `var .= f(arg2)` syntax
+
+**Interactive**:
+
+	ngs -p 'limit([10,20,30,40], 2)'
+	ngs -p '[10,20,30,40].limit(2)'
+	ngs -p 'x = [10,20,30,40]; x .= limit(2); x'
+
+## Fetch HN stories
+
+**Interactive**:
+
+* Write a program to fetch HackerNews stories
+	* Step 1
+		* Edit the file `03-fetch.ngs`
+		* Purpose: fetch and parse JSON from the API URL.
+		* Use ```` ``my_command arg1 arg2 ...`` ```` syntax to run `curl` to fetch the stories IDs
+		* `curl` argument should be `BASE_API_URL` variable suffixed with the string `/newstories.json`
+			* Use "abc${VARIABLE}xyz" string interpolation syntax to prepare the full URL.
+		* Store the result in `newstories` variable
+	* Step 2
+		* Limit the result to 10 stories
+		* Use `var .= my_function(arg2)` with `newstories` variable, `limit` function and argument `10`.
+
+---
 
 ## Workshop - Hackernews tail
 
@@ -193,23 +271,7 @@ for i in reverse(newstories) {
 }
 ```
 
-### Phase 2 - track state
-
-* Accessing environment variables using `ENV`
-* `ENV.HOME / '.hn_state.json'`
-* `try`
-	* `try fetch(STATE_FILE)`
-	* Mention `try EXPR catch(e:Exception) HANDLER`
-* `fetch(filename:Str)`
-* `store(filename:Str, data:Any)`
-* `filter()` 
-
-### Phase 3 - polling
-
-* `while CONDITION EXPR`
-* `$(sleep ...)`
-
-### Phase 4 - wrap in main and parametrize
+### Phase 2 - wrap in main and parametrize
 
 * `main()` and arguments matching
 	* `main()` is not required

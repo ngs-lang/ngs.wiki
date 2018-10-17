@@ -6,7 +6,11 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 
 ### General
 
+* All visible objects on the screen (widgets) should carry semantic information with them whenever possible. Semantic information will allow various interactions with the widgets.
 * All operations made via the UI, including mouse operations in GUI _must_ have and display textual representation, allowing: copy / paste / save to a file / send to friend / log in history
+* All widgets displayed in the UI must be results of commands with textual representation
+	* Example: if a user sorts a table using the UI, a command must be generated and run to display the sorted results
+	* All widgets must carry with them the commands that generated them. More specifically a history entry which includes whatever is necessary to reproduce the command (working directory, environment variables, etc). Maybe standard input... (and output for history purposes).
 * Ability to support several i/o modules
 	* Console module
 		* `LayoutManager` to handle widgets layout on the screen (the counterpart of web layout engine in the browser)
@@ -17,6 +21,7 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 	* Current task (`Copying mydata.txt to /tmp/`)
 	* Overall progress (`70%` or `File 7 out of 10`)
 	* ETA maybe
+* "Training wheels" - configurable amount of help for beginners (similar to Lynx browser)
 
 ### View / interaction
 
@@ -78,7 +83,9 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 
 ## Open issues
 
-* How to deal with a command that requires interaction.
+* How to deal with a command that requires regular stdin/stdout interaction.
+* Maybe: API/protocol for interaction
+	* Maybe using file descriptors (must be stdin/stdout in case of remote shell?)
 
 ## Ideas
 
