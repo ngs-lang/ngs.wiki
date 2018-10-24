@@ -7,7 +7,6 @@ This document includes talk points and workshop tasks for the "Introduction to N
 ## Scratchpad section (skip this)
 
 TODO:
-
 * f(x) === x.f()
 * define a function
 * boolean expressions
@@ -16,6 +15,11 @@ TODO:
 * string indexing
 * string substitution "xx $yy zz"
 * array indexing
+
+### Feedback
+* Motivate first, show the value
+* More practical outcome
+* More "Ops" oriented examples
 
 ## Why NGS
 
