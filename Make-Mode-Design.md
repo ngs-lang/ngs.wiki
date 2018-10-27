@@ -1,6 +1,6 @@
 # NGS Make Mode Design (WIP)
 
-This page describes the design NGS make mode. In this mode, it will be possible to use NGS in a manner that `make` is used.
+This page describes the design of NGS make mode. In this mode, it will be possible to use NGS in a manner similar to `make`.
 
 ## Requirements
 
