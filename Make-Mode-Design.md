@@ -1,0 +1,1 @@
+This page describes the design NGS make mode. In this mode, it will be possible to use NGS in a manner that `make` is used.
