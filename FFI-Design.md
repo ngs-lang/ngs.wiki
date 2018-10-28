@@ -10,7 +10,7 @@
 
 ## TODO / Open Issues
 
-### Resources
+## Resources
 
 * https://sourceware.org/libffi/
 * https://docs.python.org/3/library/ctypes.html
