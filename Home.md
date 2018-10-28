@@ -19,15 +19,15 @@ Welcome to the NGS wiki!
 
 ## Core Language
 
-* [[FFI Design]]
+* [[FFI Design]] - WIP
 * [[Make Mode Design]] - WIP
-* [[Manage Servers Design]]
-* [[Module System Design]]
-* [[Design of everything that has to do with Processes|Processes Design]]
+* [[Manage Servers Design]] - WIP
+* [[Module System Design]] - WIP
+* [[Design of everything that has to do with Processes|Processes Design]] - WIP
 
 ## Utilities
 
-* [["nt" tables utility design]]
+* [["nt" tables utility design]] - WIP
 
 ## Cloud
 
