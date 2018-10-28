@@ -1,4 +1,4 @@
-# Running as AWS Lambda Design
+# Running as AWS Lambda Design (WIP)
 
 ## Requirements
 
