@@ -19,7 +19,7 @@ Welcome to the NGS wiki!
 
 ## Core Language
 
-* [FFI-Design](FFI Design)
+* [[FFI Design]]
 * [Make Mode Design](Make-Mode-Design.md) - WIP
 * [Manage Servers Design](Manage-Servers-Design.md)
 * [Module System Design](Module-System-Design.md)
