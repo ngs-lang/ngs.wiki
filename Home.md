@@ -2,13 +2,13 @@ Welcome to the NGS wiki!
 
 # Documentation and Examples
 
-* [Examples wiki page](Examples.md) - not yet
+* [[Examples wiki page|Examples]] - not yet
 * [bin folder in the main NGS repo](https://github.com/ngs-lang/ngs/tree/master/bin).
 
 # Contributing
 
 
-* [Information for CLI contributors.md](Information-for-CLI-contributors.md)
+* [[Information for CLI contributors]]
 
 ## Which task to choose when working on NGS?
 
@@ -31,13 +31,13 @@ Welcome to the NGS wiki!
 
 ## Cloud
 
-* [Running as AWS Lambda Design](Running-as-AWS-Lambda-Design.md) - WIP
+* [[Running as AWS Lambda Design]] - WIP
 
 ## UI
 
-* [History](History-Design.md) - WIP
-* [UI Design](UI-Design.md) - WIP
+* [[History Design]] - WIP
+* [[UI Design]] - WIP
 
 # Workshop
 
-* [Workshop](Intro-handson.md) - version 0.1, should be consumed with a teacher
+* [[Workshop|Intro handson]] - version 0.1, should be consumed with a teacher
