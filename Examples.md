@@ -12,6 +12,10 @@ They are not in any particular order, or logic, but rather some useful things as
 # Remove Prefix and Suffix and return a Hash 
 
 ```subject = (`echo ${cert} | openssl x509 -subject -noout` -Sfx("\n") -Pfx("subject= /")).split("/").map(split(X, "=")).Hash()```
-#How to create a Hash 
-```[["k1", "v1"], ["k2, "v2"]].Hash();```
+
+# How to create a Hash from an array
+
+... where each element in the array is an array of two elements
+
+```[["k1", "v1"], ["k2, "v2"]].Hash()```
 
