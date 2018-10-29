@@ -7,7 +7,8 @@
 * For development purposes, there should be an easy way to call any handler from the command line
 * Support request mapping to restful format such as /account or /account/:id
 * Standard data structure to return status code.
-* Access to header and query string objects. 
+* Access to header and query string objects both as map
+
 
  
 ## Design
