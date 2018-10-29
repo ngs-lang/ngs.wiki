@@ -13,5 +13,5 @@ They are not in any particular order, or logic, but rather some useful things as
 
 ```subject = (`echo ${cert} | openssl x509 -subject -noout` -Sfx("\n") -Pfx("subject= /")).split("/").map(split(X, "=")).Hash()```
 #How to create a Hash 
-[["k1", "v1"], ["k2, "v2"]].Hash();
+```[["k1", "v1"], ["k2, "v2"]].Hash();```
 
