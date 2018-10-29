@@ -5,7 +5,11 @@
 * Support the AWS Lambda request object
 * Support requests routing, similar to [express.js routing](https://developer.mozilla.org/en-US/docs/Learn/Server-side/Express_Nodejs/routes)
 * For development purposes, there should be an easy way to call any handler from the command line
+* Support request mapping to restful format such as /account or /account/:id
+* Standard data structure to return status code.
+* Access to header and query string objects. 
 
+ 
 ## Design
 
 ## TODO / Open Issues
