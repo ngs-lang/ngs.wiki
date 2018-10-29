@@ -3,19 +3,22 @@ Welcome to the ngs wiki!
 In this wiki we will assemble simple examples and Q&A, about some of the most valuable NGS features. 
 They are not in any particular order, or logic, but rather some useful things as we develop the language and the feature set.  
 
-# How to list all top level functions in NGS 
-```ngs -pi 'globals().filterv(Fun)'```
+# List all top level functions in NGS
 
-# How to a array of strings with complex delimiters:
-```certs = read(fileName) ~~ /-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/ms```
+	ngs -pi 'globals().filterv(Fun)'
 
-# Remove Prefix and Suffix and return a Hash 
+# Match all occurrences of regular expression
 
-```subject = (`echo ${cert} | openssl x509 -subject -noout` -Sfx("\n") -Pfx("subject= /")).split("/").map(split(X, "=")).Hash()```
+Get all certificates from a certificate chain
 
-# How to create a Hash from an array
+	certs = read(fileName) ~~ /-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/ms
 
-... where each element in the array is an array of two elements
+# Parse openssl output (subject), convert to a Hash
 
-```[["k1", "v1"], ["k2, "v2"]].Hash()```
+	subject = (`echo ${cert} | openssl x509 -subject -noout` - Sfx("\n") - Pfx("subject= /")).split("/").map(split(X, "=")).Hash()
 
+* `- Sfx("\n")` removes newline at the end
+* `- Pfx("subject= /")` removes undesired prefix of the string
+* `.split("/")` splits the line by `/`, resulting an array of strings
+* `.map(split(X, "="))` splits each string in the array, resulting an array of the form `[["k1", "v1"], ["k2, "v2"]]`
+* `.Hash()` converts array of the form `[["k1", "v1"], ["k2, "v2"]]` to a Hash
