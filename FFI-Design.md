@@ -6,7 +6,7 @@
 
 ## Design
 
-...
+* `FFI` namespace
 
 ## TODO / Open Issues
 
