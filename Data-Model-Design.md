@@ -38,6 +38,11 @@ This page describes data model that NGS will be using to manipulate resources. R
         * Permanent error
         * Success (expected value is set)
 * Support for "wait" commands, such as SSH availability after EC2 instance creation
+* Change reporting (did converge actually modified the resource; if yes, which properties and how)
+* Modular design. It should be easy to add:
+    * New Schema pieces
+    * New modules/connectors to work with new APIs
+
 
 ## Design
 
@@ -71,6 +76,36 @@ This page describes data model that NGS will be using to manipulate resources. R
 
 This approach is somewhat similar to configuration management and orchestration systems. Important difference is that I'm viewing it mostly from scripting and UI angle where small steps are the focus, not where all the information is passed to the system and then there is phase in which all the resources are converged to the desired state. Somewhat similar is [Puppet RAL](https://puppet.com/docs/puppet/5.5/man/resource.html).
 Another difference from "classical" configuration management systems is that most of the resources are expected to be manipulated via APIs. While the former focuses on "providers" which do the work, the proposed model focuses on the data and it's semantic meaning.
+
+### Schema (examples based)
+
+For each object type:
+
+* Type name - `restype:aws/ec2/instance` ???
+* Display name - `such as AWS EC2 Instance`
+* CLI name - `i` (because of `i-xxxxxx`) ???
+
+
+Resource types' relations (example):
+
+* Relation name - `reltype:aws/vpc/in-vpc`
+* Display name - `is in VPC`
+* Reverse relation name - `reltype:aws/vpc/vpc-contains`
+* CLI name - `in-vpc` ???
+* Left type - `restype:aws/ec2/instance`
+* Right type - `restype:aws/vpc/vpc`
+* Commands
+    * Connect - n/a
+
+* Relation name - `reltype:aws/vpc/has-eip`
+* Display name - 'has Elastic IP'
+* Reverse relation name - `reltype:aws/vpc/eip-is-on`
+* CLI name - `has-eip` ???
+* Left type - `restype:aws/ec2/instance`
+* Right type - `restype:aws/vpc/eip`
+* Commands
+    * Connect - ["aws", "ec2", "associate-address", "--allocation-id", "$right.AllocationId", "--instance-id", "$left.InstanceId"]
+
 
 ## Remarks
 
@@ -120,3 +155,21 @@ Another difference from "classical" configuration management systems is that mos
 * If a file is say Nginx configuration file, when the content is set, should it be validated (by running Nginx syntax check `nginx -t` for example) ?
 * Sometimes change status (whether a resource of a particular property of a resource was updated) is important, sometimes it is not. Maybe different API calls or commands can be used.
 * It would be nice to handle creation/deletion and per-property changes specifically (meaning having different events triggered) as opposed to classical systems where any kind of change triggers update of another resource.
+* Tools to manage the data model?
+    * It would be nice to create big chunks of AWS model from the boto JSON files for example
+    * API/CLI to view/edit the data model
+    * Central exchange?
+* Collaboration?
+    * Locking support (Terraform style)?
+    * Central logging?
+* Transport support for remote resources
+    * A file on remote machine can be creating using SSH transport for example
+* How to track which properties are OK to change and which will be overridden by Terraform/CloudFormation? This situation needs at least to cause a warning.
+    * A property which is in `lifecycle` > `ignore_changes` should be OK
+    * Would this require complete understanding of Terraform data model (all providers)? That's quite a task.
+    * When used interactively, it should be suggested to modify the definition (Terraform/CloudFormation) when trying to modify an instance of a resource.
+    * A good starting point with relatively small amount of work is just to notify that a resource at hand has Terraform/CloudFormation definition.
+* Support import/export of data
+    * Examples
+        * Input from `hosts.csv` list of machines to be operated on by `ip` or `InstanceId` column.
+        * Output to `hosts.json` when including data (columns) from EC2 and Nagios.
