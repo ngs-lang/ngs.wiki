@@ -20,12 +20,29 @@ This page describes data model that NGS will be using to manipulate resources. R
     * Graphing system
     * Terraform/CloudFormation (logical resource name)
     * Output (probably processed) of an SSH command executed against the server
+* Generating textual representation of resources
+    * There should be a way to generate textual representation of both
+        * An existing resource
+        * Steps taken to create a resource (these will include more semantic information as opposed to existing resource)
+    * Textual representation examples:
+        * NGS code
+        * AWS CLI code
+        * Terraform/CloudFormation definition
+    * Handle specific vs abstract. Examples:
+        * is it specifically `ami-xxxxxx` or is it latest Debian 9.X AMI for the region?
+        * is it `subnet-xxxxxx` and `subnet-yyyyyy` or these are subnets tagged with `role=front`?
 
 ## Design
 
 * Each resource type will have schema definition
 * Schema will contain
+  * CLI (and other?) commands used to create and delete particular resource type
   * Fields names and types
+  * Fields values format. This will allow to for example to understand
+    * That `i-xxxxxx` means EC2 instance type, unique id. Command line tools could be greatly improved.
+    * That digits with dots are IPs, which can be on instances, load balancers, in DNS records, etc.
+    * `s3://xxxx/yyyy` is a unique id of an object in S3 bucket.
+    * `arn:...` formats
   * Fields properties (such as: read-only, auto-generated, field is unique id)
     * These will be NGS types? Will allow something like `if f is UniqueId { ... }`.
   * CLI (and other?) commands used to retrieve and update any particular field
@@ -45,16 +62,19 @@ This page describes data model that NGS will be using to manipulate resources. R
   * `converge` - create or update a resource to converge to specified properties.
     * have a way to specify properties that will not be converged to but only used during creation
 
+This approach is somewhat similar to configuration management and orchestration systems. Important difference is that I'm viewing it mostly from scripting and UI angle where small steps are the focus, not where all the information is passed to the system and then there is phase in which all the resources are converged to the desired state. Somewhat similar is [Puppet RAL](https://puppet.com/docs/puppet/5.5/man/resource.html).
+Another difference from "classical" configuration management systems is that most of the resources are expected to be manipulated via APIs. While the former focuses on "providers" which do the work, the proposed model focuses on the data and it's semantic meaning.
+
 ## Remarks
 
-* AWS boto has JSON files which describe different services and possible API calls.
+* AWS boto has JSON files which describe different services and their API.
     * Included
         * Data structures to pass when calling API
-        * Data structures returned from API call
+        * Data structures returned from API calls
     * Not included
         * The model - what are the fields and types of the objects.
-            * The data structures which describe API call results include pagination, idempotency tokens, etc. It's not easily to guess where the resources are in the data structure.
-            * Not all semantic data is present. For example, `InstanceId` is just a `String`. In practice it's unique id.
+            * The data structures which describe API call results include pagination, idempotency tokens, etc. Then you need to guess where the resources are in the data structure.
+            * Not all semantic data is present. For example, `InstanceId` is just a `String`. In practice it's (1) auto-generated (2) unique id and (3) has special string format.
         * Filters description. That's also the reason that AWS CLI does not have filters completion.
 
 ## Open Issues / TODO
@@ -67,3 +87,18 @@ This page describes data model that NGS will be using to manipulate resources. R
     * Doesn't fit "it's just a library for simpler more powerful coding" model.
     * Great performance boost.
     * Need to think about general DAG facility in NGS, maybe then it will fit well.
+* Ability to list and handle together a resources of different types.
+    * Examples
+        * Resources based on their tags and not type
+            * [CLI](https://docs.aws.amazon.com/cli/latest/reference/resourcegroupstaggingapi/get-resources.html) - `aws resourcegroupstaggingapi get-resources`)
+            * [web](https://aws.amazon.com/blogs/aws/new-aws-resource-tagging-api/)
+        * all resources from Terraform
+        * all resources in a specific region
+        * all resources in a specific VPC
+        * all "failing" resources from monitor
+* Should these also be resources? Looks too much like a configuration management system then:
+    * A user
+    * A service
+* Which standards and tools can help?
+    * RAML / Swagger would be of any use?
+* Maybe puppet RAL can be used by NGS is yet another API for manipulation of resources? Will there be enough schema information?
