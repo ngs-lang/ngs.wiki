@@ -97,6 +97,7 @@ Resource types' relations (example):
 * Commands
     * Connect - n/a
 
+
 * Relation name - `reltype:aws/vpc/has-eip`
 * Display name - 'has Elastic IP'
 * Reverse relation name - `reltype:aws/vpc/eip-is-on`
