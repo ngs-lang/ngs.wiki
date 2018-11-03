@@ -108,6 +108,7 @@ This approach is somewhat similar to configuration management and orchestration 
 * Right type - `restype:aws/vpc/eip`
 * Commands
     * List - `aws ec2 describe-addresses`
+        * Note that `"Domain": "vpc"` is a required filter
     * Connect - `aws ec2 associate-address --allocation-id ${right.AllocationId} --instance-id ${left.InstanceId}`
     * Disconnect - `aws ec2 disassociate-address --association-id ${link.AssociationId}`
 
@@ -184,3 +185,4 @@ This approach is somewhat similar to configuration management and orchestration 
 * Note that some commands will require data structures as command line arguments (route53 rrset manipulation for example)
 * Take a good look into https://github.com/GoogleCloudPlatform/magic-modules
 * In case of AWS consider the almost 1:1 relation between API methods and the AWS CLI. Maybe schema can have mapping for both? Because of AWS CLI startup time, it should be much faster to just do the API request. On the other hand AWS CLI commands can be shown, edited, reused, etc.
+* Types inheritance? Elastic IP -> EC2 Elastic IP ; Elastic IP -> VPC Elastic IP
