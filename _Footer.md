@@ -1,0 +1,1 @@
+NGS official website is at https://ngs-lang.org/
