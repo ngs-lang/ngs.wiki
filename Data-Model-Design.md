@@ -186,3 +186,4 @@ This approach is somewhat similar to configuration management and orchestration 
 * Take a good look into https://github.com/GoogleCloudPlatform/magic-modules
 * In case of AWS consider the almost 1:1 relation between API methods and the AWS CLI. Maybe schema can have mapping for both? Because of AWS CLI startup time, it should be much faster to just do the API request. On the other hand AWS CLI commands can be shown, edited, reused, etc.
 * Types inheritance? Elastic IP -> EC2 Elastic IP ; Elastic IP -> VPC Elastic IP
+* Handle API calls that can update/create multiple resources at a time.
