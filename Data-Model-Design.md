@@ -1,26 +1,11 @@
 # NGS Data Model Design - WIP
 
-This page describes data model that NGS will be using to manipulate resources. Resource is any kind of external object. Examples:
-
-* EC2 instance
-* Terraform logical resource
-* File
-    * On local machine
-    * In S3 bucket
-* A line for specific machine in ssh "known hosts" file
+This page describes data model that NGS will be using to manipulate resources. Resource is any kind of external object. Examples: EC2 instance, Terraform logical resource, File (On local machine or in S3 bucket), a line for specific machine in ssh "known hosts" file.
 
 ## Requirements
 
 * Unified resource manipulation API. The work has been started in the `AWS` library, see **Resource API methods** below.
-* Easy way to correlate and operate on resources from different systems. This is especially important for the UI. For example, an AWS Instance can have information about it coming from different sources:
-    * EC2 (describe-instances API call)
-    * EC2 (instance load balancer health information)
-    * CloudTrail (created time, created by user, modified time, modified by user fields)
-    * Consul (and service checks)
-    * Monitoring system (instance services status)
-    * Graphing system
-    * Terraform/CloudFormation (logical resource name)
-    * Output (probably processed) of an SSH command executed against the server
+* Easy way to correlate and operate on resources from different systems. This is especially important for the UI. For example, an AWS Instance can have information about it coming from different sources: EC2 (describe-instances API call), EC2 (instance load balancer health information), CloudTrail (created time, created by user, modified time, modified by user fields), Consul (and service checks), Monitoring system (instance services status), Graphing system, Terraform/CloudFormation (logical resource name), Output (probably processed) of an SSH command executed against the server.
 * Generating textual representation of resources
     * There should be a way to generate textual representation of both
         * An existing resource
@@ -169,7 +154,7 @@ This approach is somewhat similar to configuration management and orchestration 
     * Locking support (Terraform style)?
     * Central logging?
 * Transport support for remote resources
-    * A file on remote machine can be creating using SSH transport for example
+    * A file on remote machine can be created using SSH transport for example
 * How to track which properties are OK to change and which will be overridden by Terraform/CloudFormation? This situation needs at least to cause a warning.
     * A property which is in `lifecycle` > `ignore_changes` should be OK
     * Would this require complete understanding of Terraform data model (all providers)? That's quite a task.
