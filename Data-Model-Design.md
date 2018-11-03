@@ -79,14 +79,14 @@ Another difference from "classical" configuration management systems is that mos
 
 ### Schema (examples based)
 
-For each object type:
+#### Object types schema
 
 * Type name - `restype:aws/ec2/instance` ???
 * Display name - `such as AWS EC2 Instance`
 * CLI name - `i` (because of `i-xxxxxx`) ???
 
 
-Resource types' relations (example):
+#### Resource types' relations (example 1):
 
 * Relation name - `reltype:aws/vpc/in-vpc`
 * Display name - `is in VPC`
@@ -97,6 +97,7 @@ Resource types' relations (example):
 * Commands
     * Connect - n/a
 
+#### Resource types' relations (example 2):
 
 * Relation name - `reltype:aws/vpc/has-eip`
 * Display name - 'has Elastic IP'
