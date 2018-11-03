@@ -32,6 +32,7 @@ This page describes data model that NGS will be using to manipulate resources. R
     * Handle specific vs abstract. Examples:
         * is it specifically `ami-xxxxxx` or is it latest Debian 9.X AMI for the region?
         * is it `subnet-xxxxxx` and `subnet-yyyyyy` or these are subnets tagged with `role=front`?
+        * is it operation on instance `i-xxxxxx` and `i-yyyyyy` or on instances with specific tags or AMIs?
 * Synchronous APIs adapters for asynchronous APIs: support polling commands after update
     * Polling commands should be able to report following situations:
         * Should continue waiting
@@ -42,7 +43,9 @@ This page describes data model that NGS will be using to manipulate resources. R
 * Modular design. It should be easy to add:
     * New Schema pieces
     * New modules/connectors to work with new APIs
-
+* Manipulating schema
+    * Schema should be easily imported/exported
+    * API/CLI to view/edit the schema (the data model)
 
 ## Design
 
@@ -74,8 +77,10 @@ This page describes data model that NGS will be using to manipulate resources. R
   * `converge` - create or update a resource to converge to specified properties.
     * have a way to specify properties that will not be converged to but only used during creation
 
-This approach is somewhat similar to configuration management and orchestration systems. Important difference is that I'm viewing it mostly from scripting and UI angle where small steps are the focus, not where all the information is passed to the system and then there is phase in which all the resources are converged to the desired state. Somewhat similar is [Puppet RAL](https://puppet.com/docs/puppet/5.5/man/resource.html).
-Another difference from "classical" configuration management systems is that most of the resources are expected to be manipulated via APIs. While the former focuses on "providers" which do the work, the proposed model focuses on the data and it's semantic meaning.
+This approach is somewhat similar to configuration management and orchestration systems. Important differences are:
+* I'm viewing it mostly from scripting and UI angle where small steps are the focus, not where all the information is passed to the system and then there is phase in which all the resources are converged to the desired state. Somewhat similar is [Puppet RAL](https://puppet.com/docs/puppet/5.5/man/resource.html).
+* Another difference from "classical" configuration management systems is that most of the resources are expected to be manipulated via APIs. While the former focuses on "providers" which do the work, the proposed model focuses on the data and it's semantic meaning.
+* Easy extensibility as all information gathering and manipulation operations are done via running external commands (or maybe calling APIs).
 
 ### Schema (examples based)
 
@@ -107,7 +112,6 @@ Another difference from "classical" configuration management systems is that mos
 * Right type - `restype:aws/vpc/eip`
 * Commands
     * Connect - ["aws", "ec2", "associate-address", "--allocation-id", "$right.AllocationId", "--instance-id", "$left.InstanceId"]
-
 
 ## Remarks
 
@@ -141,8 +145,8 @@ Another difference from "classical" configuration management systems is that mos
 * Ability to list and handle together a resources of different types.
     * Examples
         * Resources based on their tags and not type
-            * [CLI](https://docs.aws.amazon.com/cli/latest/reference/resourcegroupstaggingapi/get-resources.html) - `aws resourcegroupstaggingapi get-resources`)
-            * [web](https://aws.amazon.com/blogs/aws/new-aws-resource-tagging-api/)
+            * [CLI](https://docs.aws.amazon.com/cli/latest/reference/resourcegroupstaggingapi/get-resources.html - `aws resourcegroupstaggingapi get-resources`)
+            * [Web](https://aws.amazon.com/blogs/aws/new-aws-resource-tagging-api/)
         * all resources from Terraform
         * all resources in a specific region
         * all resources in a specific VPC
@@ -159,8 +163,8 @@ Another difference from "classical" configuration management systems is that mos
 * It would be nice to handle creation/deletion and per-property changes specifically (meaning having different events triggered) as opposed to classical systems where any kind of change triggers update of another resource.
 * Tools to manage the data model?
     * It would be nice to create big chunks of AWS model from the boto JSON files for example
-    * API/CLI to view/edit the data model
     * Central exchange?
+    * Imagine running an AWS CLI command + wizard to generate additional piece of schema
 * Collaboration?
     * Locking support (Terraform style)?
     * Central logging?
@@ -175,3 +179,4 @@ Another difference from "classical" configuration management systems is that mos
     * Examples
         * Input from `hosts.csv` list of machines to be operated on by `ip` or `InstanceId` column.
         * Output to `hosts.json` when including data (columns) from EC2 and Nagios.
+* Schema for schema?
