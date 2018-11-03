@@ -40,7 +40,7 @@ This page describes data model that NGS will be using to manipulate resources. R
   * Fields names and types
   * Fields values format. This will allow to for example to understand
     * That `i-xxxxxx` means EC2 instance type, unique id. Command line tools could be greatly improved.
-    * That digits with dots are IPs, which can be on instances, load balancers, in DNS records, etc.
+    * That digits with dots are IPs, which can be on instances, load balancers, in DNS records, Elastic IPs, etc.
     * `s3://xxxx/yyyy` is a unique id of an object in S3 bucket.
     * `arn:...` formats
   * Fields properties (such as: read-only, auto-generated, field is unique id)
@@ -66,14 +66,23 @@ This approach is somewhat similar to configuration management and orchestration 
 * I'm viewing it mostly from scripting and UI angle where small steps are the focus, not where all the information is passed to the system and then there is phase in which all the resources are converged to the desired state. Somewhat similar is [Puppet RAL](https://puppet.com/docs/puppet/5.5/man/resource.html).
 * Another difference from "classical" configuration management systems is that most of the resources are expected to be manipulated via APIs. While the former focuses on "providers" which do the work, the proposed model focuses on the data and it's semantic meaning.
 * Easy extensibility as all information gathering and manipulation operations are done via running external commands (or maybe calling APIs).
+* Classical configuration tools don't deal with relations between resource types.
 
 ### Schema (examples based)
 
-#### Object types schema
+#### Object types schema (example 1)
 
 * Type name - `restype:aws/ec2/instance` ???
 * Display name - `such as AWS EC2 Instance`
 * CLI name - `i` (because of `i-xxxxxx`) ???
+
+#### Object types schema (example 2)
+
+* Type name - `restype:aws/vpc/eip`
+* CLI name - `eip`
+* Id property - `PublicIp`
+* Commands
+    * List - `aws ec2 describe-addresses`
 
 
 #### Resource types' relations (example 1):
@@ -94,13 +103,17 @@ This approach is somewhat similar to configuration management and orchestration 
 * Reverse relation name - `reltype:aws/vpc/eip-is-on`
 * CLI name - `has-eip` ???
 * Left type - `restype:aws/ec2/instance`
+* Left id property name - `InstanceId`
+* Right id property name - `PublicIp`
 * Right type - `restype:aws/vpc/eip`
 * Commands
-    * Connect - ["aws", "ec2", "associate-address", "--allocation-id", "$right.AllocationId", "--instance-id", "$left.InstanceId"]
+    * List - `aws ec2 describe-addresses`
+    * Connect - `aws ec2 associate-address --allocation-id ${right.AllocationId} --instance-id ${left.InstanceId}`
+    * Disconnect - `aws ec2 disassociate-address --association-id ${link.AssociationId}`
 
 ## Remarks
 
-* AWS boto has JSON files which describe different services and their API.
+* AWS botocore has JSON files which describe different services and their API.
     * Included
         * Data structures to pass when calling API
         * Data structures returned from API calls
@@ -147,7 +160,7 @@ This approach is somewhat similar to configuration management and orchestration 
 * Sometimes change status (whether a resource of a particular property of a resource was updated) is important, sometimes it is not. Maybe different API calls or commands can be used.
 * It would be nice to handle creation/deletion and per-property changes specifically (meaning having different events triggered) as opposed to classical systems where any kind of change triggers update of another resource.
 * Tools to manage the data model?
-    * It would be nice to create big chunks of AWS model from the boto JSON files for example
+    * It would be nice to create big chunks of AWS model from the botocore JSON files for example
     * Central exchange?
     * Imagine running an AWS CLI command + wizard to generate additional piece of schema
 * Collaboration?
@@ -165,3 +178,9 @@ This approach is somewhat similar to configuration management and orchestration 
         * Input from `hosts.csv` list of machines to be operated on by `ip` or `InstanceId` column.
         * Output to `hosts.json` when including data (columns) from EC2 and Nagios.
 * Schema for schema?
+* Remember that different values in a property might require different commands to manipulate and not all transitions are possible. Think about stopping and running EC2 instance (changing the `State` property).
+* Warning: description of translating property change into a command may turn into turing complete DSL.
+    * Would it be OK to have lambdas associated with some of the properties changes? Hinders interoperability.
+* Note that some commands will require data structures as command line arguments (route53 rrset manipulation for example)
+* Take a good look into https://github.com/GoogleCloudPlatform/magic-modules
+* In case of AWS consider the almost 1:1 relation between API methods and the AWS CLI. Maybe schema can have mapping for both? Because of AWS CLI startup time, it should be much faster to just do the API request. On the other hand AWS CLI commands can be shown, edited, reused, etc.
