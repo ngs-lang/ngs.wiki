@@ -2,7 +2,7 @@ Welcome to the NGS wiki!
 
 # Documentation and Examples
 
-* [[Examples wiki page|Examples]] - not yet
+* [[Short examples with explanations|Examples]]
 * [bin folder in the main NGS repo](https://github.com/ngs-lang/ngs/tree/master/bin).
 
 # Contributing
@@ -19,6 +19,7 @@ Welcome to the NGS wiki!
 
 ## Core Language
 
+* [[Data Model Design]] - WIP, probably the most important design
 * [[FFI Design]] - WIP
 * [[Make Mode Design]] - WIP
 * [[Manage Servers Design]] - WIP
