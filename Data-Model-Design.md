@@ -7,6 +7,7 @@ This page describes data model that NGS will be using to manipulate resources. R
 * File
     * On local machine
     * In S3 bucket
+* A line for specific machine in ssh "known hosts" file
 
 ## Requirements
 
@@ -31,6 +32,12 @@ This page describes data model that NGS will be using to manipulate resources. R
     * Handle specific vs abstract. Examples:
         * is it specifically `ami-xxxxxx` or is it latest Debian 9.X AMI for the region?
         * is it `subnet-xxxxxx` and `subnet-yyyyyy` or these are subnets tagged with `role=front`?
+* Synchronous APIs adapters for asynchronous APIs: support polling commands after update
+    * Polling commands should be able to report following situations:
+        * Should continue waiting
+        * Permanent error
+        * Success (expected value is set)
+* Support for "wait" commands, such as SSH availability after EC2 instance creation
 
 ## Design
 
@@ -77,7 +84,14 @@ Another difference from "classical" configuration management systems is that mos
             * Not all semantic data is present. For example, `InstanceId` is just a `String`. In practice it's (1) auto-generated (2) unique id and (3) has special string format.
         * Filters description. That's also the reason that AWS CLI does not have filters completion.
 
-## Open Issues / TODO
+## TODO
+
+* "wait" commands
+    * schema
+    * methods
+* Design command line tools for manipulating resources, similar in spirit to `na` but more generic.
+
+## Open Issues / Maybe TODO
 
 * Bring ideas to make development of `na` easier.
 * `converge` is not allowed to delete and the create a replacing resource in order to "modify" read-only properties such as AWS Instance AMI. Maybe this should be allowed under the condition that it will not surprise the caller, maybe `allow_delete=true` or `delete_policy=...` or something similar.
@@ -102,3 +116,7 @@ Another difference from "classical" configuration management systems is that mos
 * Which standards and tools can help?
     * RAML / Swagger would be of any use?
 * Maybe puppet RAL can be used by NGS is yet another API for manipulation of resources? Will there be enough schema information?
+* Completion support
+* If a file is say Nginx configuration file, when the content is set, should it be validated (by running Nginx syntax check `nginx -t` for example) ?
+* Sometimes change status (whether a resource of a particular property of a resource was updated) is important, sometimes it is not. Maybe different API calls or commands can be used.
+* It would be nice to handle creation/deletion and per-property changes specifically (meaning having different events triggered) as opposed to classical systems where any kind of change triggers update of another resource.
