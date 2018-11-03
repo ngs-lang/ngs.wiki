@@ -2,11 +2,11 @@ Welcome to the NGS wiki!
 
 # Documentation and Examples
 
+* [Documentation on official site](https://ngs-lang.org/doc/latest/index.html) - tutorial, language description, generated documentation
 * [[Short examples with explanations|Examples]]
 * [bin folder in the main NGS repo](https://github.com/ngs-lang/ngs/tree/master/bin).
 
 # Contributing
-
 
 * [[Information for CLI contributors]]
 
