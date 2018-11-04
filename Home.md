@@ -19,12 +19,16 @@ Welcome to the NGS wiki!
 
 ## Core Language
 
-* [[Data Model Design]] - WIP, probably the most important design
 * [[FFI Design]] - WIP
 * [[Make Mode Design]] - WIP
-* [[Manage Servers Design]] - WIP
 * [[Module System Design]] - WIP
 * [[Design of everything that has to do with Processes|Processes Design]] - WIP
+
+## Language Libraries and Facilities
+
+* [[Data Model Design]] - WIP, probably the most important design
+* [[Configuration Facility Design]] - WIP
+* [[Manage Servers Design]] - WIP
 
 ## Utilities
 
