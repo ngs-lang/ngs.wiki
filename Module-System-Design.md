@@ -26,6 +26,27 @@ At start, `REQUIRE_PATH` global variable will be set from the `NGSPATH` environm
 
 ### Directory layout (WIP)
 
+* SEARCH_PATH_ITEM/MARKER_FILE (marker file to make sure it's really packages root, not sure at all)
 * SEARCH_PATH_ITEM/PACKAGE_NAME/PACKAGE_VERSION/SOME_PACKAGE_FILE (not sure at all)
 
-There are no "index" files, whoever requires a package should know the name of the file in the package; one can not require a package, only specific file.
+There are no "index" files, whoever requires a package should know the name of the file in the package; one can not require a package, only specific file. (Sounds like `require()` will be verbose, not good).
+
+## Open issues
+
+* When specifying modules version - is it from code or from some definition file?
+	* From code - allows one-file-module.
+	* From definition file - allows flexible version change without touching the code.
+
+## Take a look at
+
+For design requirements and ideas, we should look into (alphabetical order):
+
+* [Apache Maven](https://maven.apache.org/index.html)
+* [Bundler](https://bundler.io/)
+* [Cargo](https://github.com/rust-lang/cargo)
+* [CPAN](https://www.cpan.org/)
+* [pip](https://pypi.org/project/pip/)
+* [rbenv](https://github.com/rbenv/rbenv)
+* [rvm](https://rvm.io/)
+* [npm](https://www.npmjs.com/) - I like that everything is contained (does not need to be installed system-wide) and works as long as you run the correct `node` binary.
+* [virtualenv](https://github.com/pypa/virtualenv) - Don't take the bad part of hard coding absolute paths
