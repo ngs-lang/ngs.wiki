@@ -23,4 +23,5 @@
 * New, better way (2018-11)
   * https://aws.amazon.com/about-aws/whats-new/2018/11/aws-lambda-now-supports-custom-runtimes-and-layers/
   * https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html
+  * https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
 * https://aws.amazon.com/blogs/compute/scripting-languages-for-aws-lambda-running-php-ruby-and-go/
