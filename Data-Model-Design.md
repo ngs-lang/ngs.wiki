@@ -31,6 +31,8 @@ This page describes data model that NGS will be using to manipulate resources. R
 * Manipulating schema
     * Schema should be easily imported/exported
     * API/CLI to view/edit the schema (the data model)
+* Support API calls quotas.
+* Support resource limits.
 
 ## Design
 
@@ -46,7 +48,7 @@ This page describes data model that NGS will be using to manipulate resources. R
   * Fields properties (such as: read-only, auto-generated, field is unique id)
     * These will be NGS types? Will allow something like `if f is UniqueId { ... }`.
   * CLI (and other?) commands used to retrieve and update any particular field
-  * Relations between resources (between types as well as between )
+  * Relations between resources (between types as well as between individual resources)
     * Directed arrows with types. Examples:
         * EC2 instance -> is in VPC -> VPC
         * Subnet -> is in VPC -> VPC
@@ -133,6 +135,8 @@ This approach is somewhat similar to configuration management and orchestration 
 
 ## Open Issues / Maybe TODO
 
+* Maybe: support queries batching (for very low API calls quotas such as route53)
+	* Related: Handle API calls that can update/create multiple resources at a time.
 * Bring ideas to make development of `na` easier.
 * `converge` is not allowed to delete and the create a replacing resource in order to "modify" read-only properties such as AWS Instance AMI. Maybe this should be allowed under the condition that it will not surprise the caller, maybe `allow_delete=true` or `delete_policy=...` or something similar.
 * Servers and containers
@@ -186,4 +190,11 @@ This approach is somewhat similar to configuration management and orchestration 
 * Take a good look into https://github.com/GoogleCloudPlatform/magic-modules
 * In case of AWS consider the almost 1:1 relation between API methods and the AWS CLI. Maybe schema can have mapping for both? Because of AWS CLI startup time, it should be much faster to just do the API request. On the other hand AWS CLI commands can be shown, edited, reused, etc.
 * Types inheritance? Elastic IP -> EC2 Elastic IP ; Elastic IP -> VPC Elastic IP
-* Handle API calls that can update/create multiple resources at a time.
+* Support hooks? Could be used for example for chat notifications when resources are created/destroyed/updated.
+* Locking for teamwork?
+* In-shell chat with team members? If every object will have id it should be easy to use non-integrated chats anyway.
+* Some kind of changelog? (or rely on CloudTrail?)
+	* Sync among team members so they know what others are doing?
+		* Just work in the shell and all update commands go into the log?
+	* Maybe just push the changes description into a chat channel?
+		* Which format will be convenient for copy+paste into the shell to get more info about the changed object?
