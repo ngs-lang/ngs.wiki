@@ -55,6 +55,8 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 * Commands scroll up, new commands are added at the bottom. When a command that haven't completed yet, reaches top of the screen, it can be converted to a mini-area at the top (right?) of the screen, representing the command and current progress (and exit status later).
 * Dynamic update command output, think `ps` / `top` when their output is in the stream
 	* "pin" feature so user defined command sticks to the screen and being re-run and the output updated, essentially making it a widget
+* Easy navigation to related objects (EC2 instance <-> Containing VPC; EC2 instance <-> attached EBS; EC2 instance <-> attached subnet) 
+* Smart output grouping for large outputs. For example, if there are more than X EC2 instances are listed, they will not be shown by default but rather a summary. The summary will allow further navigation using additional filtering on the original query. Example output for large number of EC2 instances: ""You have listed 1000 instances. Suggested filters: (A) 900 t1.small , 100 c3.medium  (B) 800 env=prod , 200 env=Dev, ...". Low cardinality filters first?
 
 ### Commands / Processes handling
 * Each process will have its own area on the screen

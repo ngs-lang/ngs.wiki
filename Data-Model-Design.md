@@ -5,7 +5,17 @@ This page describes data model that NGS will be using to manipulate resources. R
 ## Requirements
 
 * Unified resource manipulation API. The work has been started in the `AWS` library, see **Resource API methods** below.
-* Easy way to correlate and operate on resources from different systems. This is especially important for the UI. For example, an AWS Instance can have information about it coming from different sources: EC2 (describe-instances API call), EC2 (instance load balancer health information), CloudTrail (created time, created by user, modified time, modified by user fields), Consul (and service checks), Monitoring system (instance services status), Graphing system, Terraform/CloudFormation (logical resource name), Output (probably processed) of an SSH command executed against the server.
+* Easy way to correlate and operate on resources from different systems. This is especially important for the UI. For example, an AWS Instance can have information about it coming from different sources:
+	* EC2 (describe-instances API call)
+	* EC2 (instance load balancer health information)
+	* CloudTrail (created time, created by user, modified time, modified by user fields)
+	* CloudWatch logs
+	* Consul (and service checks)
+	* Monitoring system (instance services status)
+	* Graphing system
+	* Terraform/CloudFormation (logical resource name)
+	* Output (probably processed) of an SSH command executed against the server
+	* Billing (Example: "aggregated cost of listed instances last month: xxx" or alike)
 * Generating textual representation of resources
     * There should be a way to generate textual representation of both
         * An existing resource
@@ -33,6 +43,9 @@ This page describes data model that NGS will be using to manipulate resources. R
     * API/CLI to view/edit the schema (the data model)
 * Support API calls quotas.
 * Support resource limits.
+* Ability to make diffs (betwneen statuses of the syste in different points in time). Allows:
+	* Generate code (NGS / Terraform)
+	* Functionality such as "apply this to other region(s) / account(s)".
 
 ## Design
 
@@ -198,3 +211,7 @@ This approach is somewhat similar to configuration management and orchestration 
 		* Just work in the shell and all update commands go into the log?
 	* Maybe just push the changes description into a chat channel?
 		* Which format will be convenient for copy+paste into the shell to get more info about the changed object?
+* Views. Should be configurable. That's how one can define which information and in which detail to show. Examples:
+	* "capacity" (or "operational"?) - instance types, ebs sizes, reserved iops, CPU usage, load balancer perspective on instances health, etc.
+	* "security" - security groups with detailed rules, etc
+	* "billing" - costs
