@@ -46,6 +46,7 @@ This page describes data model that NGS will be using to manipulate resources. R
 * Ability to make diffs (betwneen statuses of the syste in different points in time). Allows:
 	* Generate code (NGS / Terraform)
 	* Functionality such as "apply this to other region(s) / account(s)".
+* Support logical aliases which resolve to different resources depending on context. For example per-region AMIs for same logical image. `Debian-9` AMI alias should then resolve to different AMIs, based on region.
 
 ## Design
 
