@@ -1,6 +1,6 @@
 This page contains random pieces of code and their counterparts in NGS.
 
-I frequently feel the need to see how a piece of code would look in NGS. So here is some of the comparisons.
+I frequently feel the need to see how a piece of code would look in NGS. Here are some of the comparisons.
 
 # User Agent String Building (Go)
 
