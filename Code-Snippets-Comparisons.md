@@ -1,4 +1,4 @@
-This page contains random pieces of code and their counterparts in NGS.
+This page contains random pieces of code and their counterparts in NGS, reminiscent of [Rosetta Code](https://www.rosettacode.org/wiki/Rosetta_Code).
 
 I frequently feel the need to see how a piece of code would look in NGS. Here are some of the comparisons.
 
