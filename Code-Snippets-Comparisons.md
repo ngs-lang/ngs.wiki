@@ -99,3 +99,59 @@ Currently none. Maybe later, when NGS explicitly supports very large projects.
 		base +? ' ' + version_info.filter(is_valid).map(Str).join(' ')
 	}
 
+# TC39 proposal for Object.fromEntries (JavaScript)
+
+Original: https://github.com/tc39/proposal-object-from-entries
+
+In this comparison JavaScript `Object` is translated as NGS `Hash`. That's the most appropriate NGS data structure for the presented use case in the proposal.
+
+## The proposed functionality
+
+### JavaScript (proposed functionality)
+
+	obj = Object.fromEntries([['a', 0], ['b', 1]]); // { a: 0, b: 1 }
+
+### NGS (existing functionality)
+
+	obj = Hash([['a', 0], ['b', 1]])
+
+## Current code without the proposed feature
+
+### JavaScript
+
+	obj = Array.from(map).reduce((acc, [ key, val ]) => Object.assign(acc, { [key]: val }), {});
+
+### NGS
+
+	# Alternative 1
+	obj = collector/{} Arr(mymap).each(F(pair) collect(pair[0], pair[1]))
+
+	# Alternative 2 - implementation of the Hash() above, in "NGS (existing functionality)"
+	obj = collector/{} Arr(mymap).each(F(pair) collect(*pair))
+
+## Object-to-object property transformations
+
+From the proposal's "Motivating examples"
+
+## JavaScript (proposed functionality)
+
+	obj = { abc: 1, def: 2, ghij: 3 };
+	res = Object.fromEntries(
+		Object.entries(obj)
+		.filter(([ key, val ]) => key.length === 3)
+		.map(([ key, val ]) => [ key, val * 2 ])
+	);
+
+	// res is { 'abc': 2, 'def': 4 }
+
+## NGS (existing functionality)
+
+Transformation to and from `Arr`ay is not need as there are convenient methods for manipulating `Hash`es.
+
+	# Alternative 1
+	obj = { "abc": 1, "def": 2, "ghij": 3 }
+	res = obj.filterk(F(k) k.len() === 3).mapv(X*2)
+
+	# Alternative 2 - shorter syntax
+	obj = { "abc": 1, "def": 2, "ghij": 3 }
+	res = obj.filterk({A.len() === 3}).mapv(X*2)
