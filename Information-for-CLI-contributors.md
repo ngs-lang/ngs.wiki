@@ -6,6 +6,8 @@
 + libreadline - https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html
 + TTY / PTY - https://en.wikipedia.org/wiki/Pseudoterminal
 + TTY Signals - http://www.linusakesson.net/programming/tty/
++ VT220 Programmer Reference Manual - https://vt100.net/docs/vt220-rm/
+	+ https://vt100.net/docs/vt220-rm/chapter4.html - 4.7 Cursor Positioning
 
 # Tips and Guidelines
 
