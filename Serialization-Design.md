@@ -51,7 +51,7 @@ Take 1:
 	DATA {"VpcId": "vpc-xxx", "Tags": {...}}
 	DATA {"VpcId": "vpc-yyy", "Tags": {...}}
 
-* Prefixing each line with a keyword is probably not a good idea because it won't be easily processable in bash with `... | while read json;do ...;done
+* Prefixing each line with a keyword is probably not a good idea because it won't be easily processable in bash with `... | while read json;do ...;done`
 * The number of bytes is not easily updateable by external (text processing) tools.
 
 Take 2:
@@ -70,3 +70,13 @@ Take 3:
 	{"version": 1, "description": "human-readable description", "meta": {"type": "ngs:type:Table2"}, "view": {"columns": ["VpcId", "Tags"]}}
 	{"VpcId": "vpc-xxx", "Tags": {...}}
 	{"VpcId": "vpc-yyy", "Tags": {...}}
+
+* Need to add signatures
+
+Take 4:
+
+	NGS-SERIALIZED
+	{"version": 1, "description": "human-readable description", "meta": {"type": "ngs:type:Table2"}, "view": {"columns": ["VpcId", "Tags"]}}
+	{"VpcId": "vpc-xxx", "Tags": {...}}
+	{"VpcId": "vpc-yyy", "Tags": {...}}
+	# SIGNATURE <JWT>
