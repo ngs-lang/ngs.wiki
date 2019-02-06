@@ -30,6 +30,7 @@ Welcome to the NGS wiki!
 * [[Data Model Design]] - WIP, probably the most important design
 * [[Configuration Facility Design]] - WIP
 * [[Manage Servers Design]] - WIP
+* [[SemVer Design]] - WIP
 
 ## Utilities
 
