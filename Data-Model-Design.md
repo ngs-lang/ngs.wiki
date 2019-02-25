@@ -33,7 +33,8 @@ This page describes data model that NGS will be using to manipulate resources. R
         * Should continue waiting
         * Permanent error
         * Success (expected value is set)
-* Support for "wait" commands, such as SSH availability after EC2 instance creation
+* Support for asynchronous API
+    * Support for "wait" commands, such as SSH availability after EC2 instance creation
 * Change reporting (did converge actually modified the resource; if yes, which properties and how)
 * Modular design. It should be easy to add:
     * New Schema pieces
@@ -47,6 +48,7 @@ This page describes data model that NGS will be using to manipulate resources. R
 	* Generate code (NGS / Terraform)
 	* Functionality such as "apply this to other region(s) / account(s)".
 * Support logical aliases which resolve to different resources depending on context. For example per-region AMIs for same logical image. `Debian-9` AMI alias should then resolve to different AMIs, based on region.
+* Support modifying the resources using external programs to manipulate the resources.
 
 ## Design
 
