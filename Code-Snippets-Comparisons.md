@@ -155,3 +155,35 @@ Transformation to and from `Arr`ay is not need as there are convenient methods f
 	# Alternative 2 - shorter syntax
 	obj = { "abc": 1, "def": 2, "ghij": 3 }
 	res = obj.filterk({A.len() === 3}).mapv(X*2)
+
+# GitHub Issues Numbers and Titles
+
+Original: https://elv.sh/
+
+
+## Elvish
+
+	curl https://api.github.com/repos/elves/elvish/issues |
+		from-json | explode (all) |
+		each [issue]{ echo $issue[number]: $issue[title] } |
+		head -n 11
+
+## NGS
+
+### Alternative 1 - more readable
+
+	issues = ``curl https://api.github.com/repos/elves/elvish/issues``
+	issues.limit(11).map(F(issue) "${issue.number}: ${issue.title}").each(echo)
+
+* ``` ``..`` ``` is a syntax for "execute and parse output".
+* `issues` is a data structure corresponding to the parsed JSON from the API call.
+* `.limit(n)` limits the number of items by taking first `n` items.
+
+### Alternative 2 - shorter
+
+	``curl https://api.github.com/repos/elves/elvish/issues``.limit(11) / {"${A.number}: ${A.title}"} % echo
+
+
+* `/` is a "map" operator: `x / f` is equivalent to `x.map(f)`. Use of `/` is not recommended for clarity reasons.
+* `{ ... }` is a shortcut syntax for anonymous function. `{ ... }` is equivalent to `F(A=null, B=null, C=null) { ... }`.
+* `%` is an "each" operator: `x % f` is equivalent to `x.each(f)`. Use of `%` is not recommended for clarity reasons.
