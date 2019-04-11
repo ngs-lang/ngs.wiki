@@ -45,6 +45,7 @@ For design requirements and ideas, we should look into (alphabetical order):
 * [Bundler](https://bundler.io/)
 * [Cargo](https://github.com/rust-lang/cargo)
 * [CPAN](https://www.cpan.org/)
+* [epm](https://elv.sh/ref/epm.html)
 * [pip](https://pypi.org/project/pip/)
 * [rbenv](https://github.com/rbenv/rbenv)
 * [rvm](https://rvm.io/)
