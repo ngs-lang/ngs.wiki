@@ -5,7 +5,7 @@ This page describes data model that NGS will be using to manipulate resources. R
 ## Requirements
 
 * Unified resource manipulation API. The work has been started in the `AWS` library, see **Resource API methods** below.
-* Easy way to correlate and operate on resources from different systems. This is especially important for the UI. For example, an AWS Instance can have information about it coming from different sources:
+* Unified view of a resource, combining information about the resource that comes from different sources. This is especially important for the UI. For example, an AWS Instance can have information about it coming from different sources:
 	* EC2 (describe-instances API call)
 	* EC2 (instance load balancer health information)
 	* CloudTrail (created time, created by user, modified time, modified by user fields)
@@ -16,10 +16,12 @@ This page describes data model that NGS will be using to manipulate resources. R
 	* Terraform/CloudFormation (logical resource name)
 	* Output (probably processed) of an SSH command executed against the server
 	* Billing (Example: "aggregated cost of listed instances last month: xxx" or alike)
+    * Reserved instances coverage
+    * Spot instances pricing
 * Generating textual representation of resources
     * There should be a way to generate textual representation of both
         * An existing resource
-        * Steps taken to create a resource (these will include more semantic information as opposed to existing resource)
+        * Steps taken (using interactive shell for example) to create a resource (these will include more semantic information as opposed to existing resource)
     * Textual representation examples:
         * NGS code
         * AWS CLI code
@@ -151,6 +153,7 @@ This approach is somewhat similar to configuration management and orchestration 
 
 ## Open Issues / Maybe TODO
 
+* Data driven fields/columns. Example: spot instance pricing is only relevant for spot instances.
 * Maybe: support queries batching (for very low API calls quotas such as route53)
 	* Related: Handle API calls that can update/create multiple resources at a time.
 * Bring ideas to make development of `na` easier.
@@ -218,3 +221,5 @@ This approach is somewhat similar to configuration management and orchestration 
 	* "capacity" (or "operational"?) - instance types, ebs sizes, reserved iops, CPU usage, load balancer perspective on instances health, etc.
 	* "security" - security groups with detailed rules, etc
 	* "billing" - costs
+* Provide resource provenance information - when and how it was created.
+* For CloudFormation - provide changes preview.
