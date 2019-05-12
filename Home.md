@@ -1,5 +1,11 @@
 Welcome to the NGS wiki!
 
+# NGS use cases
+
+As with each new piece of technology you encounter, you are probably wondering when you should use NGS.
+
+* [Use Cases](Use-Cases.md)
+
 # Documentation and Examples
 
 * [Documentation on official site](https://ngs-lang.org/doc/latest/index.html) - tutorial, language description, generated documentation
