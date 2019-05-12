@@ -4,7 +4,7 @@ Welcome to the NGS wiki!
 
 As with each new piece of technology you encounter, you are probably wondering when you should use NGS.
 
-* [Use Cases](Use-Cases.md)
+* [Use Cases](Use-Cases)
 
 # Documentation and Examples
 
