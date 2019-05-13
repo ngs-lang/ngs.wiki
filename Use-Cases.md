@@ -20,7 +20,7 @@ Since NGS is a full-blown programming language, various manipulations can be eas
 
 Typical flow is to get data into NGS, process it and output the result.
 
-See [Data Manipulation Use Case](Data-Manipulation) for more information and examples.
+See [Data Manipulation Use Case](Data-Manipulation-Use-Case) for more information and examples.
 
 
 ## Use Case: Testing Command Line Tools

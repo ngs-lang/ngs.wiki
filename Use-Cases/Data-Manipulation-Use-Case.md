@@ -1,4 +1,4 @@
-# NGS Use Case: Data manipulation
+# NGS Use Case: Data Manipulation
 
 Typical flow is to get data into NGS, process it and output the result. Following are examples of how to do it.
 
