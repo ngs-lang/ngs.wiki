@@ -2,7 +2,7 @@
 
 Typical flow is to get data into NGS, process it and output the result. Following are examples of how to do it.
 
-* See also [all use cases](../Use-Cases)
+* See also [all use cases](Use-Cases)
 
 ## Getting Data in
 
