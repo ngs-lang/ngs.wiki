@@ -153,7 +153,9 @@ The methods above have their `reject` counterparts: `reject()`, `rejectk()`, `re
 
 ## Processing Data - Converting 
 
-* To/from Hash
+* `Hash()`
+* `Arr()`
+* `Set()`
 
 ## Processing Data - Collecting
 
@@ -161,15 +163,47 @@ The methods above have their `reject` counterparts: `reject()`, `rejectk()`, `re
 
 * collect
 
-## Analyzing data
+## Processing Data - Iterating
+
+Iterating over array and array-like values:
+
+    [10,20,30].each(echo)
+    
+    [10,20,30].each(F(x) echo("Value: $x"))
+    
+    [10,20,30].each_idx_val(F(i, x) echo("Value at index ${i}: $x"))
+    
+    for x in [10,20,30] {
+        echo("Value: $x")
+    }
+    
+    # Print each letter on it's own lline
+    "abc".each(echo)
+
+Iterating over hashes (aka maps & dictionaries):
+
+    h = {"a": 1, "b": 2}
+    h.each(F(k, v) echo("${k}=${v}"))
+
+## Data insights
 
 *WIP*
 
-* `all()`
+Need to know something about all the items together?
+
+    [1,2,3].all(F(x) x > 0)   # true
+    [1,2,3].all(F(x) x > 10)  # false
+    [1,2,3].all(X > 0)        # true
+    [1,2,3].all(X > 10)       # false
+
 * `any()`
 * `count()`
-* `inspect()`
 * `Stats` type
+
+## Inspect data
+
+* `inspect()`
+* `typeof()`
 
 
 ## Getting data out
@@ -178,10 +212,14 @@ The methods above have their `reject` counterparts: `reject()`, `rejectk()`, `re
 
 NGS has several command line options for convenient output control. See the official documentation for [more information about command line options](https://ngs-lang.org/doc/latest/man/ngs.1.html).
 
+Simple print:
+
 	# ngs -p EXPR -- "print"
 	$ ngs -p '``aws ec2 describe-instances``.get("PublicIpAddress")'
 	[1.2.3.4,1.2.3.5,...]
-	
+
+Print each item on its own line:
+
 	# ngs -pl EXPR -- "print lines"
 	$ ngs -pl '``aws ec2 describe-instances``.get("PublicIpAddress")'
 	1.2.3.4
@@ -191,17 +229,23 @@ NGS has several command line options for convenient output control. See the offi
 	0
 	1
 	2
-	
+
+Print JSON
+
 	# ngs -pj EXPR -- "print JSON"
 	$ ngs -pj '``aws ec2 describe-instances``.get("PublicIpAddress")'
 	[ "1.2.3.4", "1.2.3.5", ... ]
-	
+
+Print each item on its own line as JSON
+
 	# ngs -pjl EXPR -- "print JSON lines"
 	$ ngs -pjl '``aws ec2 describe-vpcs``'
 	{ "CidrBlock": ..., "DhcpOptionsId": ..., ...}
 	{ "CidrBlock": ..., "DhcpOptionsId": ..., ...}
 	...
-	
+
+Print table
+
 	# ngs -pt EXPR -- "print table"
 	# (uses Table type which is also available for your own needs) 
 	$ ngs -pt '``aws ec2 describe-vpcs``'

@@ -31,11 +31,13 @@ You have written some command line tools. Maybe you have unit tests, maybe you d
 
 In Beame, we are using NGS to test our command line tools. The testing (mini-) framework that NGS has is *not* a unit tests framework. The command line tools that we are testing do manage state. Therefore, our tests run in a simple top-to-bottom manner, stopping at first failure/exception.
 
+See [CLI Tools Testing Use Case](CLI-Tools-Testing-Use-Case) for more information and examples.
+
 ## Use Case: Ops Scripting
 
 *WIP*
 
-If you are about to write another typical Ops script (meaning it does one or more of the following), this section is for you. There are several types of tasks which are typical for Ops. NGS has dedicated facilities, methods and syntax that covers the typical Ops tasks.
+If you are about to write another typical Ops script (meaning it does one or more of the following), this section is for you. There are several types of tasks which are typical for Ops. NGS has dedicated facilities, methods and syntax that covers these tasks.
 
 * Assembles command line arguments in a non-trivial way in order to run external process with these arguments.
 * Runs a process, possibly with I/O redirection.
@@ -66,6 +68,7 @@ TODO describe:
 * `status()`
 * `log()`
 * `Table`
+* `pmap`
 
 # WIP NGS Use Cases
 
@@ -77,6 +80,7 @@ This section describes in which cases NGS might be used today but these areas st
     * Easier scripting
     * Modeling a process
     * Easily integrate with existing resources
+    * Replicate Your Infrastructure
 
 # Future NGS Use Cases
 
