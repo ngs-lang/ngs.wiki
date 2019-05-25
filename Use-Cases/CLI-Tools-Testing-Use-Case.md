@@ -89,7 +89,7 @@ This section describes the `assert_*(...)` family of methods. Typical use would 
 
 ## Beyond Asserts
 
-Some situations will not be covered by existing assert functions. (The following examples could use `assert_eq` but we either forgot it existed or it was added later.) In that case you have the option to "manually" fail the test:
+Some situations will not be covered by existing assert functions. (The following example could have used `assert_eq()` but we either forgot it existed or it was added later.) In that case you have the option to "manually" fail the test:
 
     test("Decrypt data / json", {
     	dec = ``$BEAME_BIN creds decrypt --encryptedData $encrypted_data``
