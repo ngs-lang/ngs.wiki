@@ -13,6 +13,10 @@ As with each new piece of technology you encounter, you are probably wondering w
 * [bin folder in the main NGS repo](https://github.com/ngs-lang/ngs/tree/master/bin).
 * [[Code Snippets Comparisons]] - random comparison of code in other languages to their equivalent in NGS
 
+# NGS Scripts Repository
+
+* Check out [NGS Scripts Dumpster](https://github.com/ngs-lang/nsd) GitHub repository. You will find scripts for random Ops tasks there.
+
 # Contributing
 
 * [[Information for CLI contributors]]
