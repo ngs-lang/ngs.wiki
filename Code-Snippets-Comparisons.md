@@ -187,3 +187,56 @@ Original: https://elv.sh/
 * `/` is a "map" operator: `x / f` is equivalent to `x.map(f)`. Use of `/` is not recommended for clarity reasons.
 * `{ ... }` is a shortcut syntax for anonymous function. `{ ... }` is equivalent to `F(A=null, B=null, C=null) { ... }`.
 * `%` is an "each" operator: `x % f` is equivalent to `x.each(f)`. Use of `%` is not recommended for clarity reasons.
+
+# Astronauts from JSON API
+
+## Janet Shell
+
+Original: https://acha.ninja/blog/json-in-janet-shell/
+
+
+	$ (import json)
+	$ (var astronauts-in-space
+		(json/decode ($$ curl http://api.open-notify.org/astros.json)))
+	$ (each astronaut (astronauts-in-space "people")
+		(print
+		  "Name: " (astronaut "name") 
+		  ", Craft: " (astronaut "craft")))
+
+## NGS
+
+### Alternative 1 - closer to original
+
+	astronauts_in_space = ``curl http://api.open-notify.org/astros.json``
+	each(astronauts_in_space.people, F(astronaut) {
+		echo("Name: ${astronaut.name}, Craft: ${astronaut.craft}")
+	})
+	
+* ``` ``..`` ``` is a syntax for "execute and parse output".
+
+Output:
+
+	Name: Oleg Kononenko, Craft: ISS
+	Name: David Saint-Jacques, Craft: ISS
+	Name: Anne McClain, Craft: ISS
+	Name: Alexey Ovchinin, Craft: ISS
+	Name: Nick Hague, Craft: ISS
+	Name: Christina Koch, Craft: ISS
+
+
+### Alternative 2 - formatted table output
+
+	astronauts_in_space = ``curl http://api.open-notify.org/astros.json``
+	t = Table2::Table(astronauts_in_space.people)
+	echo(t)
+
+Output:
+
+	name                 craft
+	Oleg Kononenko       ISS  
+	David Saint-Jacques  ISS  
+	Anne McClain         ISS  
+	Alexey Ovchinin      ISS  
+	Nick Hague           ISS  
+	Christina Koch       ISS  
+	name                 craft
