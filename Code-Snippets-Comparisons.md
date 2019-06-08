@@ -199,8 +199,8 @@ Original: https://acha.ninja/blog/json-in-janet-shell/
 	  (json/decode ($$ curl http://api.open-notify.org/astros.json)))
 	(each astronaut (astronauts-in-space "people")
 	  (print
-		"Name: " (astronaut "name") 
-		", Craft: " (astronaut "craft")))
+	    "Name: " (astronaut "name") 
+	    ", Craft: " (astronaut "craft")))
 
 ## NGS
 
