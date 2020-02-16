@@ -10,6 +10,8 @@
   * stdin/stdout/stderr
   * files
 * Support blocking IO (at least as interface) because it's very convenient in many cases
+* Support messages routing considering the following use case: in console, some messages will go to stdout and some to stderr while when functioning as a Jupyter or Web backend the messages will go through same channel/socket.
+* Each message should carry rich metadata which can be lost during serialization, when the destination does not support the provided metadata.
 
 ## Design
 
@@ -22,3 +24,5 @@
 * [ReactiveX](https://github.com/ReactiveX)
 
 ## Open Issues / Maybe TODO
+
+* Have a `Buf` type?
