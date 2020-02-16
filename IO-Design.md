@@ -9,6 +9,7 @@
 * Very convenient work with
   * stdin/stdout/stderr
   * files
+* Support blocking IO (at least as interface) because it's very convenient in many cases
 
 ## Design
 
