@@ -1,0 +1,23 @@
+# NGS Input/Output Design - WIP
+
+## Requirements (WIP)
+
+* `echo()`, `log()`, `warn()`, `debug()`, etc functions should continue working as is (without any changes to code)
+  * It is OK to change the implementation and have some underlying complexity to allow the required flexibility
+* Support being the backend of Web UI
+* Support being the backend (aka kernel) of [Jupyter](https://jupyter.org/)
+* Very convenient work with
+  * stdin/stdout/stderr
+  * files
+
+## Design
+
+## TODO
+
+## Maybe Steal Ideas from
+
+* [Netty Channels](https://netty.io/4.1/api/io/netty/channel/package-summary.html)
+* [Java Streams](https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html)
+* [ReactiveX](https://github.com/ReactiveX)
+
+## Open Issues / Maybe TODO
