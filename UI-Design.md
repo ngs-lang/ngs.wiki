@@ -6,7 +6,15 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 
 ### General
 
-* All visible objects on the screen (widgets) should carry semantic information with them whenever possible. Semantic information will allow various interactions with the widgets.
+* All visible objects on the screen (widgets) should carry semantic information with them whenever possible. Semantic information will allow various interactions with the widgets, such as appropriate context menu.
+	* Widgets should have unambigous references to the underlying objects they represent. For example, for EC2 instance that would be AWS account id + region + instance id. ARN format would probably be good for interoperability.
+* Support of the "session" concept, a work on particular task by the operator.
+	* Ability to switch to a session at any time, even after exiting and starting the shell.
+	* Separate per-session history, so it could be shared, removed, etc. See also [History Design](History-Design.md).
+	* Ability to re-play session, step by step.
+* UI (widgets) must be serializable so that
+	* Continuing session after exiting and restarting the shell would be possible
+	* Sharing a widget with another person should be possible
 * All operations made via the UI, including mouse operations in GUI _must_ have and display textual representation, allowing: copy / paste / save to a file / send to friend / log in history
 * All widgets displayed in the UI must be results of commands with textual representation
 	* Example: if a user sorts a table using the UI, a command must be generated and run to display the sorted results
