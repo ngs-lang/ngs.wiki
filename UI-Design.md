@@ -30,6 +30,8 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 	* Overall progress (`70%` or `File 7 out of 10`)
 	* ETA maybe
 * "Training wheels" - configurable amount of help for beginners (similar to Lynx browser)
+* All objects/widgets should be content-addressable (Git style).
+	* Hence, canonical serialization
 
 ### View / interaction
 
