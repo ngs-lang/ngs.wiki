@@ -30,8 +30,7 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 	* Overall progress (`70%` or `File 7 out of 10`)
 	* ETA maybe
 * "Training wheels" - configurable amount of help for beginners (similar to Lynx browser)
-* All objects/widgets should be content-addressable (Git style).
-	* Hence, canonical serialization
+* All objects/widgets must have unique ID to assist cross-session correlation.
 
 ### View / interaction
 
@@ -134,10 +133,37 @@ External programs' outputs will be confined. The main readme contains many ideas
 
 * Ideas contributed by @deckar01 - https://github.com/ngs-lang/ngs/issues/19
 
-## Design
+## Design (WIP)
 
 TODO: Overall description
 
-### Components
+
+### Components (WIP)
 
 TODO: List of components. For each: description of the role, API, etc.
+
+* Session manager - anything pertaining to history and managing the whole list of widgets
+* Layout manager - organizes widgets on a canvas
+
+
+### Types and methods (WIP)
+
+* `SessionManager`
+	* Fields
+		* TBD
+	* Methods
+		* `push(SessionManager, Widget)` ?
+
+
+
+* `Widget` type. (`CommandsPipelineWidget`, `CommandWidget`, etc subtypes)
+	* Fields
+		* `id` - globally unique widget id, probably UUIDv4, maybe URI (`ngs:widget:SESSION-ID:WIDGET-ID`)
+		* `uoid` - underlying object id
+		* `meta` - a `Namespace`
+			* `created` - `Time` type object
+			* `updated` - `Time` type object
+		* `data` - a `Namespace` of fields, subtype-specific
+		* `children` - sub-widgets. Note that displaying order of children is independently configurable, somewhat like CSS.
+	* Methods
+		* `render(Widget, ...)`. Parameters TBD. Candidates: `constraints` (for dimensions etc), `target` (for ), `context`. Returns target-specific data structure. For a terminal that would be the text lines for example. The output might be even more specific depedending on for example whether ther terminal supports UTF-8.
