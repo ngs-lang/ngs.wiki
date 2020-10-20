@@ -239,3 +239,16 @@ Output:
 	Nick Hague           ISS  
 	Christina Koch       ISS  
 	name                 craft
+
+# Check that a binary is installed
+
+
+## Python
+
+	return_code = os.system("zip")
+	if return_code != 0:
+		raise SystemError("The zip binary is missing")
+
+## NGS
+
+	assert(Program("zip"))
