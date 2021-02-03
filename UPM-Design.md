@@ -69,9 +69,9 @@ In no particular order:
 
 Following is the list of facilities to be considered for generalization, forming the Universal Pattern Matching facility.
 
-... that could be expressed as pattern matching
+Followig NGS methods and facilities could be expressed as pattern matching
 
-* `any(container, pattern)` -> `container` matches: start anything `pattern` anything end
+* `any(container, pattern)` -> `container` matches: start repeat(anything) `pattern` repeat(anything) end
 * `all(container, pattern)` -> `container` matches: start repeat(`pattern`) end
 * `each(container, callback)` -> `container` matches: start repeat(predicate `callback` ignoring result, min=0, max=unlimited) end
 * `take(container, pattern)` (also known as `take_while()` in other languages) -> start capture(repeat(`pattern`)) repeat(anything) end
