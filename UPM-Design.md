@@ -46,13 +46,20 @@ This work is a mental exploration (currently mostly a brain dump) of the idea.
 	* Pattern / value - for result aggregation/building
 * Default values for results/variables corresponding to unmatched (sub-)patterns
 * Try to unify `if`, `cond`, `match`, `while`
+* References to orignal data (position in a string, container+key, etc) so it could potentially be modifed or new data can be constructed where the matched parts are replaced with somthing else.
+* Ability to include sub-patterns (somewhat similar to referencing other rules in PEG)
+* A way to exclude from capturing (for some sub-patterns such as whitespace)
+
+## Nice to Haves
+
+* Ability to express a delimiter (when a sub-pattern repeats)
 
 
 ## Prior Art
 
 Pattern matching concept is well-established (TODO: continue here)
 
-Following is the list of facilities to be considered for generalization, forming the Universal Pattern Matching facility.
+Following is a non-comprehensive list of facilities to be considered for generalization, forming the Universal Pattern Matching facility.
 
 In no particular order:
 
@@ -63,20 +70,26 @@ In no particular order:
 * [Destructuring assignment](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)
 * [Expect](https://en.wikipedia.org/wiki/Expect)
 * [AWK](https://en.wikipedia.org/wiki/AWK)
+* [pack](https://perldoc.perl.org/functions/pack) and [unpack](https://perldoc.perl.org/functions/unpack) from Perl
+* `scanf()` from C
 
 
 ## NGS Facilites
 
 Following is the list of facilities to be considered for generalization, forming the Universal Pattern Matching facility.
 
-Followig NGS methods and facilities could be expressed as pattern matching
+Followig NGS methods and facilities could be expressed as pattern matching (in some abstract, not very well thought through notation).
 
-* `any(container, pattern)` -> `container` matches: start repeat(anything) `pattern` repeat(anything) end
-* `all(container, pattern)` -> `container` matches: start repeat(`pattern`) end
-* `each(container, callback)` -> `container` matches: start repeat(predicate `callback` ignoring result, min=0, max=unlimited) end
-* `take(container, pattern)` (also known as `take_while()` in other languages) -> start capture(repeat(`pattern`)) repeat(anything) end
-* `drop(container, pattern)` (also known as `drop_while()` in other languages) -> start repeat(`pattern`) capture(repeat(anything)) end
-* `if a == 1 then` - the `a == 1` can be seen as a degenerated case of `pattern` matching (scalar data vs constant pattern)
+* `any(container, pattern)` -> `container` matches: `start repeat(anything) pattern repeat(anything) end`
+* `all(container, pattern)` -> `container` matches: `start repeat(pattern) end`
+* `each(container, callback)` -> `container` matches: `start repeat(always_succeed(run(callback))) end`
+* `take(container, pattern)` (also known as `take_while()` in other languages) -> `start capture(repeat(pattern)) repeat(anything) end`
+* `drop(container, pattern)` (also known as `drop_while()` in other languages) -> `start repeat(pattern) capture(repeat(anything)) end`
+* `if a == 1 then` - the `a == 1` can be seen as a degenerated case of pattern matching (scalar data vs constant pattern)
+* `filter(container, pattern)` -> `container` matches: `start repeat(always_succeed(pattern then_run collect)) end`
+* `reject(container, pattern)` -> `container` matches: `start repeat(always_succeed(not(pattern) then_run collect)) end`
+* `map(container, mapper)` -> `container` matches: `start repeat(always_succeed(collect(run(mapper)))) end`.
+* `my_array[pred1..pred2]` -> `my_array` matches: `start repeat_nongreedy(Any) pred1 capture(repeat_nongreedy(Any)) repeat(Any) end`
 
 ## Open Issues
 
