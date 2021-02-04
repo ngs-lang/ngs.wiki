@@ -89,7 +89,7 @@ Followig NGS methods and facilities could be expressed as pattern matching (in s
 * `filter(container, pattern)` -> `container` matches: `start repeat(always_succeed(pattern then_run collect)) end`
 * `reject(container, pattern)` -> `container` matches: `start repeat(always_succeed(not(pattern) then_run collect)) end`
 * `map(container, mapper)` -> `container` matches: `start repeat(always_succeed(collect(run(mapper)))) end`.
-* `my_array[pred1..pred2]` -> `my_array` matches: `start repeat_nongreedy(Any) pred1 capture(repeat_nongreedy(Any)) repeat(Any) end`
+* `my_array[pred1..pred2]` -> `my_array` matches: `start repeat_nongreedy(Any) pred1 capture(repeat_nongreedy(Any)) pred2 repeat(Any) end`
 
 ## Open Issues
 
