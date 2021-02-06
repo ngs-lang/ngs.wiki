@@ -133,6 +133,7 @@ Very incomplete list:
 	* `Between(pattern1, pattern2)`? - Match zero width between two given patterns? Would probably be confusing.
 	* `Capture` - `Capture(pattern)` and `Capture('my_name', pattern)`
 	* `DontCapture` - exclude from capturing
+	* `Literal` - to match the item literally so that for example `Literal(Int)` would match the `Int` type, not an instance.
 	* `Not`? - Negate match
 	* `Pattern` - As a container for a pattern
 	* `Reference`? - Reference previously captured sub-pattern
