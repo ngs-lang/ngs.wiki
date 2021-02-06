@@ -77,6 +77,7 @@ In no particular order:
 * [Pattern Matching in Scala](https://docs.scala-lang.org/overviews/scala-book/match-expressions.html)
 * [Different pattern matchers in Common Lisp](https://www.cliki.net/pattern%20matching)
 * [Pattern Matching in Elixir](https://elixir-lang.org/getting-started/pattern-matching.html)
+* [CSS selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)
 
 
 ## NGS Facilities
@@ -188,7 +189,9 @@ All of the following syntax would be confined to the `// ... //`, thus having mi
 	* Repeat with given min and max
 	* Non short-circuit checks maybe `(elt1, elt2, ...,eltN)`
 	* Match at arbitrary depth?
-	* Step inside a field (data `{"a": {"b": 1}}`) - maybe `Hash -> "a" -> "b" -> Int`? Would construct `(Hash & {"a": {"b": Int}}`. What's the transformation rule? What are the alternatives?
+	* Step inside a field (data `{"a": {"b": 1}}`)
+		* maybe `Hash -> "a" -> "b" -> Int`? Would construct `(Hash & {"a": {"b": Int}}`. What's the transformation rule?
+		* maybe CSS selector resembling style, something like `Hash["a"["b"[Int]]]`? Is it even correct? What's the rule? Doesn't look very good. I do like the use of `[...]` to denote going inside the element.
 	* Unnamed captures? Maybe `:elt`? Maybe don't support unnamed captures?
 	* Maybe syntax to indicate top-level (or simpler than find somewhere in the matching tree) access to captures
 
