@@ -130,8 +130,10 @@ Very incomplete list:
 	* Hash - exists, matches field-wise
 	* Arr - exists for one element and means `Repeat(a[0], 0..null)`. Should be: match elements in sequence.
 * Specials
+	* `Assert(pattren, error_message)` - throw exception if the `pattern` did not match. Default error message would be something like: "expected (pattern) but found (actual data)"
 	* `Between(pattern1, pattern2)`? - Match zero width between two given patterns? Would probably be confusing.
 	* `Capture` - `Capture(pattern)` and `Capture('my_name', pattern)`
+		* Allow capturing the index of `pattern` somehow (for example index of an element in an array)
 	* `DontCapture` - exclude from capturing
 	* `Literal` - to match the item literally so that for example `Literal(Int)` would match the `Int` type, not an instance.
 	* `Not`? - Negate match
@@ -152,6 +154,19 @@ Very incomplete list:
 	* `{a, b, c} = my_hash` - extract similarly named values
 		* How about renaming?
 * Syntax preliminary thoughts
-	* `P` prefixed operators etc (for **P**attern matching)
+	* `//UPM pattern//`
+	* An element - literal scalar, Arr, Hash, (Range?). Probably can not be arbitrary expression because of the syntax collisions with the below.
+	* `elt1 elt2 ... eltN` - sequential match
+	* `elt1?` - `Repeat(elt1, 0...1)`
+	* `elt1*` - `Repeat(elt1, 0..null)`
+	* `elt1+` - `Repeat(elt1, 1..null)`
+	* `(elt1 & elt2 & ... & eltN)` - `AllOf([elt1, elt2, ..., eltN])`
+		* Not very elegant if you need to check a type and fields: `(MyType & {"x": 1})`
+	* `(elt1 | elt2 | ... | eltN)` - `AnyOf([elt1, elt2, ..., eltN])`
+	* `name:elt` - `Capture('name', elt)`, consistent with PEG and parameters in function definitions in NGS
+	* `{ code }` - consistent with top-level syntax switch to "expressions syntax", zero width match (and non match?)
+	* `${ code }` - consistent with top-level syntax switch to "expressions syntax", returned value is used as a sub-pattern
+	* Access previous captures - TODO
+	* Repeat with given min and max - TODO
 
 Note that all existing patterns return `Bool` when used with `=~`.
