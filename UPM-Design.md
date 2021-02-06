@@ -117,45 +117,61 @@ Very incomplete list:
 
 * Patterns will be represented as objects. Patterns syntax will only be a shortcut for constructing the said objects.
 * Capturing will be tree-like with each sub-pattern having its own captures and references to children captures
-* Pattern Primitives
-	* `Scalar` - exists, matches itself
-	* `Type` - exists, matches values of given type
-	* `RegExp` - exists
-	* `Range` - exists
-* Means of combination
-	* `AllOf` - exists. Doesn't have similar facility in RegExp I think.
-	* `AnyOf` - exists
-	* `Repeat` - `Repeat(pattern, Int)` and `Repeat(pattern, range)`
-	* (UNKNOWN) - something that would match the object and would have a pattern(s) to match the children
-	* Hash - exists, matches field-wise
-	* Arr - exists for one element and means `Repeat(a[0], 0..null)`. Should be: match elements in sequence.
-* Specials
-	* `Assert(pattren, error_message)` - throw exception if the `pattern` did not match. Default error message would be something like: "expected (pattern) but found (actual data)"
-	* `Between(pattern1, pattern2)`? - Match zero width between two given patterns? Would probably be confusing.
-	* `Capture` - `Capture(pattern)` and `Capture('my_name', pattern)`
-		* Allow capturing the index of `pattern` somehow (for example index of an element in an array)
-	* `DontCapture` - exclude from capturing
-	* `Literal` - to match the item literally so that for example `Literal(Int)` would match the `Int` type, not an instance.
-	* `Not`? - Negate match
-	* `Pattern` - As a container for a pattern
-	* `Reference`? - Reference previously captured sub-pattern
-	* (UNKNOWN) - Prevent backtracking
-	* (UNKNOWN) - Match start
-	* (UNKNOWN) - Match end
 * Integration with the `test` facility and `assert`
 * Function parameters pattern matching / destructuring?
 	* Pattern matching such that `F my_func(1, blah) do_something()` would work
-* Destructuring assignment preliminary thoughts
-	* Is it really that useful?
-	* `[a, b, c] = my_arr`
-		* `[a, (b), c]` - to use the value of `b` as a sub-pattern and not assign
-		* `[a, *b, c]` - capture several elements as an array into `b`
-			* Maybe `[a, Repeat(b), c]` ? Or at least internally?
-	* `{a, b, c} = my_hash` - extract similarly named values
-		* How about renaming?
-* Syntax preliminary thoughts
-	* `//UPM pattern//`
+
+
+### Pattern Primitives
+
+* `Scalar` - exists, matches itself
+* `Type` - exists, matches values of given type
+* `RegExp` - exists
+* `Range` - exists
+
+### Means of combination
+
+* `AllOf` - exists. Doesn't have similar facility in RegExp I think.
+* `AnyOf` - exists
+* `Repeat` - `Repeat(pattern, Int)` and `Repeat(pattern, range)`
+* (UNKNOWN) - something that would match the object and would have a pattern(s) to match the children
+* Hash - exists, matches field-wise
+* Arr - exists for one element and means `Repeat(a[0], 0..null)`. Should be: match elements in sequence.
+
+### Specials
+
+* `Assert(pattren, error_message)` - throw exception if the `pattern` did not match. Default error message would be something like: "expected (pattern) but found (actual data)"
+* `Between(pattern1, pattern2)`? - Match zero width between two given patterns? Would probably be confusing.
+* `Capture` - `Capture(pattern)` and `Capture('my_name', pattern)`
+	* Allow capturing the index of `pattern` somehow (for example index of an element in an array)
+* `DontCapture` - exclude from capturing
+* `Literal` - to match the item literally so that for example `Literal(Int)` would match the `Int` type, not an instance.
+* `Not`? - Negate match
+* `Pattern` - As a container for a pattern
+* `Reference`? - Reference previously captured sub-pattern
+* (UNKNOWN) - Prevent backtracking
+* (UNKNOWN) - Match start
+* (UNKNOWN) - Match end
+
+### Destructuring assignment preliminary thoughts
+
+* Is it really that useful?
+* `[a, b, c] = my_arr`
+	* `[a, (b), c]` - to use the value of `b` as a sub-pattern and not assign
+	* `[a, *b, c]` - capture several elements as an array into `b`
+		* Maybe `[a, Repeat(b), c]` ? Or at least internally?
+* `{a, b, c} = my_hash` - extract similarly named values
+	* How about renaming?
+
+### Syntax Preliminary Thoughts
+
+All of the following syntax would be confined to the `// ... //`, thus having minimal impact on other parts of the language.
+
+* `//UPM pattern//`
+* Elements
 	* An element - literal scalar, Arr, Hash, (Range?). Probably can not be arbitrary expression because of the syntax collisions with the below.
+	* `.` - Any?
+* Means of combination
 	* `elt1 elt2 ... eltN` - sequential match
 	* `elt1?` - `Repeat(elt1, 0...1)`
 	* `elt1*` - `Repeat(elt1, 0..null)`
@@ -163,10 +179,17 @@ Very incomplete list:
 	* `(elt1 & elt2 & ... & eltN)` - `AllOf([elt1, elt2, ..., eltN])`
 		* Not very elegant if you need to check a type and fields: `(MyType & {"x": 1})`
 	* `(elt1 | elt2 | ... | eltN)` - `AnyOf([elt1, elt2, ..., eltN])`
-	* `name:elt` - `Capture('name', elt)`, consistent with PEG and parameters in function definitions in NGS
+	 `name:elt` - `Capture('name', elt)`, consistent with PEG and parameters in function definitions in NGS
+* Specials
 	* `{ code }` - consistent with top-level syntax switch to "expressions syntax", zero width match (and non match?)
 	* `${ code }` - consistent with top-level syntax switch to "expressions syntax", returned value is used as a sub-pattern
-	* Access previous captures - TODO
-	* Repeat with given min and max - TODO
+* TODO
+	* Access previous captures
+	* Repeat with given min and max
+	* Non short-circuit checks maybe `(elt1, elt2, ...,eltN)`
+	* Match at arbitrary depth?
+	* Step inside a field (data `{"a": {"b": 1}}`) - maybe `Hash -> "a" -> "b" -> Int`? Would construct `(Hash & {"a": {"b": Int}}`. What's the transformation rule? What are the alternatives?
+	* Unnamed captures? Maybe `:elt`? Maybe don't support unnamed captures?
+	* Maybe syntax to indicate top-level (or simpler than find somewhere in the matching tree) access to captures
 
 Note that all existing patterns return `Bool` when used with `=~`.
