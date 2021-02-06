@@ -4,7 +4,7 @@ Universal Pattern Matching is an attempt of generalization of different pattern 
 
 ## Reasoning
 
-Many programming languages have pattern matcing facilities. They are presented as separate language facilities. It might be benefecial to look at all these facilities and use cases in a more generic way, allowing simpler and consistent mental model.
+Many programming languages have pattern matching facilities. They are presented as separate language facilities. It might be beneficial to look at all these facilities and use cases in a more generic way, allowing simpler and consistent mental model.
 
 This work is a mental exploration (currently mostly a brain dump) of the idea.
 
@@ -22,13 +22,13 @@ This work is a mental exploration (currently mostly a brain dump) of the idea.
 	* Scalars
 	* Eachable1 and Arr containers (Array, List, etc in other languages)
 	* Hash and Namespace containers (Associative arrays, Dictionaries, etc in other languages)
-* Explore possiblity of bidirectional use (like deserialize and serialize / unpack and pack):
+* Explore possibility of bidirectional use (like deserialize and serialize / unpack and pack):
 	* Direction one: data + pattern -> interesting data
 	* Direction two: interesting data + pattern -> data
 * Unconditional execution of code whenever particular sub-pattern matches
 * Execution of code as matching predicates
-	* Consier special casing a function of one parameter and expected result. This way automatic reporting (of failure) will be easier: "The `len` of sub-pattern blah expected to be `2`".
-* In cases where the result is needed (resulting data structure in cases similar to PEG parsers), support multiple strategies for aggregating/building the results:
+	* Consider special casing a function of one parameter and expected result. This way automatic reporting (of failure) will be easier: "The `len` of sub-pattern blah expected to be `2`".
+* In cases where the result is needed (resulting data structure in cases similar to PEG parsers), support multiple strategies for aggregating/constructing the results:
 	* Bool
 	* Arr
 	* Hash
@@ -40,15 +40,17 @@ This work is a mental exploration (currently mostly a brain dump) of the idea.
 	* The "regular" way, to be able to use matched data as part of another pattern
 	* Think parsing WAV or other [TLV](https://en.wikipedia.org/wiki/Type-length-value) encoded data
 * Operate on streams (maybe with limited functionality to prevent unlimited memory consumption)
+	* Example: process lines of a File (`for line in File("blah")`)
 * Convenient way to provide custom parsing errors messages
-* Consider easy expression of pattern / action and patern / value pairs.
+* Consider easy expression of pattern / action and pattern / value pairs.
 	* Pattern / action - `awk` like
-	* Pattern / value - for result aggregation/building
+	* Pattern / value - for result aggregation/construction
 * Default values for results/variables corresponding to unmatched (sub-)patterns
 * Try to unify `if`, `cond`, `match`, `while`
-* References to orignal data (position in a string, container+key, etc) so it could potentially be modifed or new data can be constructed where the matched parts are replaced with somthing else.
+* References to original data (position in a string, container+key, etc) so it could potentially be modified or new data can be constructed where the matched parts are replaced with something else.
 * Ability to include sub-patterns (somewhat similar to referencing other rules in PEG)
 * A way to exclude from capturing (for some sub-patterns such as whitespace)
+* Ability to match low-level values such as bytes and bits
 
 ## Nice to Haves
 
@@ -72,13 +74,16 @@ In no particular order:
 * [AWK](https://en.wikipedia.org/wiki/AWK)
 * [pack](https://perldoc.perl.org/functions/pack) and [unpack](https://perldoc.perl.org/functions/unpack) from Perl
 * `scanf()` from C
+* [Pattern Matching in Scala](https://docs.scala-lang.org/overviews/scala-book/match-expressions.html)
+* [Different pattern matchers in Common Lisp](https://www.cliki.net/pattern%20matching)
+* [Pattern Matching in Elixir](https://elixir-lang.org/getting-started/pattern-matching.html)
 
 
-## NGS Facilites
+## NGS Facilities
 
 Following is the list of facilities to be considered for generalization, forming the Universal Pattern Matching facility.
 
-Followig NGS methods and facilities could be expressed as pattern matching (in some abstract, not very well thought through notation).
+Following NGS methods and facilities could be expressed as pattern matching (in some abstract, not very well thought through notation).
 
 * `any(container, pattern)` -> `container` matches: `start repeat(anything) pattern repeat(anything) end`
 * `all(container, pattern)` -> `container` matches: `start repeat(pattern) end`
@@ -91,7 +96,61 @@ Followig NGS methods and facilities could be expressed as pattern matching (in s
 * `map(container, mapper)` -> `container` matches: `start repeat(always_succeed(collect(run(mapper)))) end`.
 * `my_array[pred1..pred2]` -> `my_array` matches: `start repeat_nongreedy(Any) pred1 capture(repeat_nongreedy(Any)) pred2 repeat(Any) end`
 
+Note that NGS already has `=~` pattern matching facility but the idea here is to make something much bigger and general.
+
+## Use Cases
+
+Very incomplete list:
+
+* Extract next page link (from JSON API response)
+	* See how UPM can be combined with pagination facility (which does not exist yet).
+	* Can be full page link or some pagination token to be used for next request parameter
+* File lines
+
 ## Open Issues
 
 * Whole match or partial match by default?
-* Success and failure return values (currenlty, `MatchSuccess` and `MatchFailure`). This might need to change for PEG-like parser use case.
+* Success and failure return values (currently, `MatchSuccess` and `MatchFailure`). This might need to change for PEG-like parser use case.
+* How exactly capturing should work?
+
+## Design
+
+* Patterns will be represented as objects. Patterns syntax will only be a shortcut for constructing the said objects.
+* Capturing will be tree-like with each sub-pattern having its own captures and references to children captures
+* Pattern Primitives
+	* `Scalar` - exists, matches itself
+	* `Type` - exists, matches values of given type
+	* `RegExp` - exists
+	* `Range` - exists
+* Means of combination
+	* `AllOf` - exists. Doesn't have similar facility in RegExp I think.
+	* `AnyOf` - exists
+	* `Repeat` - `Repeat(pattern, Int)` and `Repeat(pattern, range)`
+	* (UNKNOWN) - something that would match the object and would have a pattern(s) to match the children
+	* Hash - exists, matches field-wise
+	* Arr - exists for one element and means `Repeat(a[0], 0..null)`. Should be: match elements in sequence.
+* Specials
+	* `Between(pattern1, pattern2)`? - Match zero width between two given patterns? Would probably be confusing.
+	* `Capture` - `Capture(pattern)` and `Capture('my_name', pattern)`
+	* `DontCapture` - exclude from capturing
+	* `Not`? - Negate match
+	* `Pattern` - As a container for a pattern
+	* `Reference`? - Reference previously captured sub-pattern
+	* (UNKNOWN) - Prevent backtracking
+	* (UNKNOWN) - Match start
+	* (UNKNOWN) - Match end
+* Integration with the `test` facility and `assert`
+* Function parameters pattern matching / destructuring?
+	* Pattern matching such that `F my_func(1, blah) do_something()` would work
+* Destructuring assignment preliminary thoughts
+	* Is it really that useful?
+	* `[a, b, c] = my_arr`
+		* `[a, (b), c]` - to use the value of `b` as a sub-pattern and not assign
+		* `[a, *b, c]` - capture several elements as an array into `b`
+			* Maybe `[a, Repeat(b), c]` ? Or at least internally?
+	* `{a, b, c} = my_hash` - extract similarly named values
+		* How about renaming?
+* Syntax preliminary thoughts
+	* `P` prefixed operators etc (for **P**attern matching)
+
+Note that all existing patterns return `Bool` when used with `=~`.
