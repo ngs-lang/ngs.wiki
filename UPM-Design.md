@@ -114,10 +114,16 @@ Very incomplete list:
 * Success and failure return values (currently, `MatchSuccess` and `MatchFailure`). This might need to change for PEG-like parser use case.
 * How exactly capturing should work?
 * `{"path-to": {"my-element": HERE}}`
-	* It's desirable to place code at `HERE`
+	* It's desirable to place code at `HERE` but ...
 	* It will be looking cluttered
 	* It can be perceived as only a predicate should go there, not any arbitrary processing of `my-element`
 	* If `HERE` will be `my_func`, it makes sense that `my_func` will be defined below, not above but NGS does not have [hoisting](https://developer.mozilla.org/en-US/docs/Glossary/Hoisting).
+* Capturing
+	* It's desirable to be able to capture values directly into local variables but ...
+	* NGS does not have this language feature yet and it's not clear how it will look like
+	* In case of something mentally straighforward like `{"path-to": {"my-element": @my_var}}`, the `@my_var` acts roughly like `&my_var` reference in C, which might not be how NGS should work.
+	* The `@my_var` might not fit well if "variables extraction" facility will be otherwise using `a, b, c <- my_obj` or similar syntax
+	* Side thought: "variables extraction" syntax should probably also fit `for ... in` syntax to extract key and value when iterating a Hash.
 
 ## Design
 
