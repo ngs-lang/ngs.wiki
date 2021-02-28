@@ -78,7 +78,7 @@ In no particular order:
 * [Different pattern matchers in Common Lisp](https://www.cliki.net/pattern%20matching)
 * [Pattern Matching in Elixir](https://elixir-lang.org/getting-started/pattern-matching.html)
 * [CSS selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)
-
+* [Structural Pattern Matching in Python](https://www.python.org/dev/peps/pep-0622/)
 
 ## NGS Facilities
 
@@ -113,6 +113,11 @@ Very incomplete list:
 * Whole match or partial match by default?
 * Success and failure return values (currently, `MatchSuccess` and `MatchFailure`). This might need to change for PEG-like parser use case.
 * How exactly capturing should work?
+* `{"path-to": {"my-element": HERE}}`
+	* It's desirable to place code at `HERE`
+	* It will be looking cluttered
+	* It can be perceived as only a predicate should go there, not any arbitrary processing of `my-element`
+	* If `HERE` will be `my_func`, it makes sense that `my_func` will be defined below, not above but NGS does not have [hoisting](https://developer.mozilla.org/en-US/docs/Glossary/Hoisting).
 
 ## Design
 
