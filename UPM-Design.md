@@ -148,7 +148,7 @@ Very incomplete list:
 * `Repeat` - `Repeat(pattern, Int)` and `Repeat(pattern, range)`
 * (UNKNOWN) - something that would match the object and would have a pattern(s) to match the children
 * Hash - exists, matches field-wise
-* Arr - exists for one element and means `Repeat(a[0], 0..null)`. Should be: match elements in sequence.
+* Arr - exists, matches element-wise.
 
 ### Specials
 
