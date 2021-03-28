@@ -159,10 +159,11 @@ Very incomplete list:
 * `Capture` - `Capture(pattern)` and `Capture('my_name', pattern)`
 	* Allow capturing the index of `pattern` somehow (for example index of an element in an array)
 * `DontCapture` - exclude from capturing
-* `Literal` - to match the item literally so that for example `Literal(Int)` would match the `Int` type, not an instance.
+* `Literal` - to match the item literally so that for example `Literal(Int)` would match the `Int` type, not an instance. That's an escape from recursive `=~` to regular `==`.
 * `Not`? - Negate match
-* `Pattern` - As a container for a pattern
+* `Pattern` - As a container for a pattern (todo: think where exactly this is useful)
 * `Reference`? - Reference previously captured sub-pattern
+* `Instance(type, field1=pat1, field2=pat2, ...)` - Object instance with given fields
 * (UNKNOWN) - Prevent backtracking
 * (UNKNOWN) - Match start
 * (UNKNOWN) - Match end
