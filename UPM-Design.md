@@ -96,6 +96,7 @@ Following NGS methods and facilities could be expressed as pattern matching (in 
 * `reject(container, pattern)` -> `container` matches: `start repeat(always_succeed(not(pattern) then_run collect)) end`
 * `map(container, mapper)` -> `container` matches: `start repeat(always_succeed(collect(run(mapper)))) end`.
 * `my_array[pred1..pred2]` -> `my_array` matches: `start repeat_nongreedy(Any) pred1 capture(repeat_nongreedy(Any)) pred2 repeat(Any) end`
+* `first(container, pattern)` -> `container` matches: `start repeat_nongreedy(Any) pattern repeat(Any) end`
 
 Note that NGS already has `=~` pattern matching facility but the idea here is to make something much bigger and general.
 
@@ -124,6 +125,7 @@ Very incomplete list:
 	* In case of something mentally straighforward like `{"path-to": {"my-element": @my_var}}`, the `@my_var` acts roughly like `&my_var` reference in C, which might not be how NGS should work.
 	* The `@my_var` might not fit well if "variables extraction" facility will be otherwise using `a, b, c <- my_obj` or similar syntax
 	* Side thought: "variables extraction" syntax should probably also fit `for ... in` syntax to extract key and value when iterating a Hash.
+* How to express that a key is a must?
 
 ## Design
 
@@ -174,6 +176,8 @@ Very incomplete list:
 		* Maybe `[a, Repeat(b), c]` ? Or at least internally?
 * `{a, b, c} = my_hash` - extract similarly named values
 	* How about renaming?
+* Alternatively, `my_arr =~ [@a, @b, @c]`. Downside - destination variables are not on the left, harder to spot.
+* Alternatively, `[@a, @b, @c] = my_arr`. Works as above but throws exception if there is no match.
 
 ### Syntax Preliminary Thoughts
 
