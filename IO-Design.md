@@ -22,6 +22,8 @@
 * [Netty Channels](https://netty.io/4.1/api/io/netty/channel/package-summary.html)
 * [Java Streams](https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html)
 * [ReactiveX](https://github.com/ReactiveX)
+* [Reactive Streams](https://www.reactive-streams.org/)
+* [Go Channels](https://golang.org/doc/effective_go#channels)
 
 ## Open Issues / Maybe TODO
 
