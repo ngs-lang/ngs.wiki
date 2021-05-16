@@ -365,5 +365,5 @@ Hmm.. it's easy to see that in NGS the use case of appending to a file did not a
 ```
 f = open(File("/var/log/errors.txt"), "a")
 t = ARGV.map(lines + read).flatten().filter(Ifx("Error")).limit(10)
-echo(f.fd, t.Lines())
+echo(f, t.Lines())
 ```
