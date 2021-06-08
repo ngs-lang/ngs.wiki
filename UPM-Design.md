@@ -79,6 +79,7 @@ In no particular order:
 * [Pattern Matching in Elixir](https://elixir-lang.org/getting-started/pattern-matching.html)
 * [CSS selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)
 * [Structural Pattern Matching in Python](https://www.python.org/dev/peps/pep-0622/)
+* [Awesome Pattern Matching (apm) for Python](https://github.com/scravy/awesome-pattern-matching)
 
 ## NGS Facilities
 
