@@ -148,7 +148,7 @@ TODO: List of components. For each: description of the role, API, etc.
 
 ### Types and methods (WIP)
 
-* `SessionManager`
+* `UI::SessionManager`
 	* Fields
 		* TBD
 	* Methods

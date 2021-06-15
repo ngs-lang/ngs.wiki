@@ -15,6 +15,8 @@
 
 ## Design
 
+* Global `IO` variable, instance of (what?), encapsulating both input and output.
+
 ## TODO
 
 ## Maybe Steal Ideas from

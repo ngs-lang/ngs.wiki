@@ -3,10 +3,54 @@
 ## Requirements
 
 * Forward and backward compatibility
-* Easily processable (as much as practical) by existing text processing tools
+* ~~Easily processable (as much as practical) by existing text processing tools~~ -> Tools that would convert to and from the serialized format
+* Support graph of objects
+* Support transient fields/values
+* Support streaming read/write
+* Support enum (when added to the language)
 
 ## Design
 
+### The Format
+
+All values except for strings are little endian.
+
+Overall layout:
+
+* The string `NGS-SERIALIZED--`. (two dots are padding to 16 buytes)
+* Format version - 2 bytes int with value 1
+* Any amount of type-meta-length-value
+	* Format
+		* Type - 2 bytes int
+		* Meta - 2 bytes int
+			* Bit 0 - action for a filter program that doesn't recognize the type (only if bit 1 is 0)
+				* 0 - keep
+				* 1 - remove
+			* Bit 1 - it's an error if the reader doesn't recognise the type
+				* 0 - not an error
+				* 1 - an error
+			* Bits 2 till 15 - reserved, must be set to 0
+		* Length - 4 bytes, can be zero
+	* Types (type & meta)
+		* 1 & 2 - end marker
+		* 2 & 0 - type definition chunk
+		* 3 & 1 - cryptographic algorithm and parameters (TBD, at beginning of the stream)
+		* 4 & 1 - cryptographic signature (TBD, at end of stream)
+		* 16 & 2 - object start
+		* 17 & 2 - object end
+		* 3 till 255 - reserved types
+		* 256 till 32767 - predefined types
+
+* End marker: type=1, meta=2, len=0
+
+
+*type definition chunk* (data section)
+
+* type - 2 bytes int - the new integer being assigned to a type
+* length - 4 bytes
+* data - JSON array, specifying
+
+### The Tools
 * For compatibility with external tools
 	* Line-based format
 	* JSON will be used
@@ -21,62 +65,11 @@
 
 ## Open Issues / Unfinished thoughts
 
+* Support type's versions like Java's `serialVersionUID`?
 * Consider a place for external tools to place their data which will be ignored by and preserved by NGS
-* JSON-based? This would allow more interoperability.
-* Support several serialization formats? In this case one of them could be `awk` compatible.
 * Cryptographically sign locally generated serialized data so it could be more "trusted"?
 	* If yes, JWT is probably the best signature format
 	* Allow several signatures? Should allow easy certificates rotation, etc.
 * Network friendliness (frames)
-* One-to-one mapping to JSON? to YAML? Maybe something like `{"meta": ..., "data": [...]}`
-* `awk` processable?
-* It would be nice to have `echo(Table)` for non-TTY be in exactly the same format as the rest of the serialization.
-
-## Scratchpad
-
-( Place for thoughts and experiments )
-
-Take 1:
-
-	# The first line must fit into 256 bytes
-	"NGS-SERIALIZED" <VERSION as base10 integer> <LENGTH-IN-BYTES as base10 integer>
-	"META" <JSON>
-	"VIEW" <JSON>
-	# The following line may repeat?
-	"DATA" <JSON>
-
-	NGS-SERIALIZED 1 nnn
-	META {"type": "ngs:type:Table2"}
-	VIEW {"columns": ["VpcId", "Tags"]}
-	DATA {"VpcId": "vpc-xxx", "Tags": {...}}
-	DATA {"VpcId": "vpc-yyy", "Tags": {...}}
-
-* Prefixing each line with a keyword is probably not a good idea because it won't be easily processable in bash with `... | while read json;do ...;done`
-* The number of bytes is not easily updateable by external (text processing) tools.
-
-Take 2:
-
-	# NGS-SERIALIZED {"version": 1}
-	# META {"type": "ngs:type:Table2"}
-	# VIEW {"columns": ["VpcId", "Tags"]}
-	{"VpcId": "vpc-xxx", "Tags": {...}}
-	{"VpcId": "vpc-yyy", "Tags": {...}}
-
-* It will be easier for everyone if the format could be processed by `...| sed 1,2d`.
-
-Take 3:
-
-	NGS-SERIALIZED
-	{"version": 1, "description": "human-readable description", "meta": {"type": "ngs:type:Table2"}, "view": {"columns": ["VpcId", "Tags"]}}
-	{"VpcId": "vpc-xxx", "Tags": {...}}
-	{"VpcId": "vpc-yyy", "Tags": {...}}
-
-* Need to add signatures
-
-Take 4:
-
-	NGS-SERIALIZED
-	{"version": 1, "description": "human-readable description", "meta": {"type": "ngs:type:Table2"}, "view": {"columns": ["VpcId", "Tags"]}}
-	{"VpcId": "vpc-xxx", "Tags": {...}}
-	{"VpcId": "vpc-yyy", "Tags": {...}}
-	# SIGNATURE <JWT>
+* `echo()` on non-tty will output serialized data?
+* Track/keep all commands that were involved in creation of the data?
