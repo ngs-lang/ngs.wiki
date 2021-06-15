@@ -133,6 +133,10 @@ External programs' outputs will be confined. The main readme contains many ideas
 
 * Ideas contributed by @deckar01 - https://github.com/ngs-lang/ngs/issues/19
 
+### Related Projects
+
+* https://www.visidata.org/
+
 ## Design (WIP)
 
 TODO: Overall description

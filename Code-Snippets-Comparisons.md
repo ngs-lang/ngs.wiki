@@ -239,3 +239,131 @@ Output:
 	Nick Hague           ISS  
 	Christina Koch       ISS  
 	name                 craft
+
+# Check that a binary is installed
+
+
+## Python
+
+	return_code = os.system("zip")
+	if return_code != 0:
+		raise SystemError("The zip binary is missing")
+
+## NGS
+
+	assert(Program("zip"))
+
+# script (Go Library)
+
+Source: https://github.com/bitfield/script
+
+Note that all snippets below would have the overhead:
+
+
+```
+package main
+
+import (
+	"github.com/bitfield/script"
+)
+
+func main() {
+	...
+}
+
+```
+
+Any example which is longer in NGS is considered to be a bug and should be fixed.
+
+## Read a file
+
+### script
+
+```
+contents, err := script.File("test.txt").String()
+```
+
+### NGS
+
+```
+contents = read("test.txt")
+```
+
+## Count lines in file
+
+### script
+
+```
+numLines, err := script.File("test.txt").CountLines()
+```
+
+### NGS
+
+```
+numLines = read("test.txt").lines().len()
+```
+
+## Count lines having a string
+
+### script
+
+```
+numErrors, err := script.File("test.txt").Match("Error").CountLines()
+```
+
+### NGS
+
+```
+numErrors = read("test.txt").lines().count(Ifx("Error"))
+```
+
+## Fixed string grep-like functionality
+
+### script
+
+```
+script.Stdin().Match("Error").Stdout()
+```
+
+### NGS
+
+```
+read().Lines().filter(Ifx("Error")).echo()
+```
+
+## Fixed string grep-like functionality on files from ARGV
+
+### script
+
+Only first ten results
+
+```
+script.Args().Concat().Match("Error").First(10).Stdout()
+```
+
+### NGS
+
+```
+ARGV.map(lines + read).flatten().filter(Ifx("Error")).limit(10).each(echo)
+```
+
+
+## Fixed string grep-like functionality on files from ARGV
+
+### script
+
+Only first ten results. Append to a file.
+
+```
+script.Args().Concat().Match("Error").First(10).AppendFile("/var/log/errors.txt")
+```
+
+### NGS
+
+Hmm.. it's easy to see that in NGS the use case of appending to a file did not appear. This is horribly long and cumbersome. Same goes for concatenation of files.
+
+```
+f = open(File("/var/log/errors.txt"), "a")
+t = ARGV.map(lines + read).flatten().filter(Ifx("Error")).limit(10)
+echo(f, t.Lines())
+```
