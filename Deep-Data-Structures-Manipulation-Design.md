@@ -38,7 +38,7 @@ In no particular order:
 
 ## Design
 
-* Basic traverse functions such as `deep_each()` (`each_deep`?)
+* Basic traverse functions such as `deep_each()` (or `each_deep()` or maybe extend `each()` ?)
 	* Handle gracefully mix of `Arr` and `Hash` (typical components of deep data structures) with regard to callback paramaters.
 
 ## Open Issues / To Think
