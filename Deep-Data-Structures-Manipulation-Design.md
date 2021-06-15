@@ -1,6 +1,6 @@
 # Deep Data Structures Manipulation Design - WIP
 
-As data-focused programming language, should have deep data structures manipulaton as part of the standard library.
+As data-focused programming language, Next Generation Shell should have deep data structures manipulaton as part of the standard library.
 
 NGS GitHub Issue #437: [Design Deep Data Structures Operations](https://github.com/ngs-lang/ngs/issues/437)
 
@@ -10,7 +10,7 @@ NGS GitHub Issue #437: [Design Deep Data Structures Operations](https://github.c
 * Customizable for user-defined types
 * Should work with flat data structures as well (`Arr`, `Hash`)
 * Integrate well with existing facilities
-	* `=~` and patterns - [Universal Patten Matching](Uni)
+	* `=~` and patterns - [Universal Patten Matching](UPM-Design.md)
 * breadth-first / depth-first (really needed?)
 * support transformation (map-like behavior)
 * support filtering (filter-like behavior)
