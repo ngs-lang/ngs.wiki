@@ -10,7 +10,7 @@ NGS GitHub Issue #437: [Design Deep Data Structures Operations](https://github.c
 * Customizable for user-defined types
 * Should work with flat data structures as well (`Arr`, `Hash`)
 * Integrate well with existing facilities
-	* `=~` and patterns - [Universal Patten Matching](UPM-Design.md)
+	* `=~` and patterns - [Universal Patten Matching](UPM-Design)
 * breadth-first / depth-first (really needed?)
 * support transformation (map-like behavior)
 * support filtering (filter-like behavior)
