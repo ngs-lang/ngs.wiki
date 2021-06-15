@@ -10,11 +10,11 @@ NGS GitHub Issue #437: [Design Deep Data Structures Operations](https://github.c
 * Customizable for user-defined types
 * Should work with flat data structures as well (`Arr`, `Hash`)
 * Integrate well with existing facilities
-	* `=~` and patterns
+	* `=~` and patterns - [Universal Patten Matching](Uni)
 * breadth-first / depth-first (really needed?)
 * support transformation (map-like behavior)
 * support filtering (filter-like behavior)
-* provide context to the callback (path, etc), not only current value
+* provide context to `deep_...` functions callbacks (path, etc), not only current value
 * support passing arbitrary values from the callback to other callbacks invocations
 
 
@@ -56,6 +56,7 @@ In no particular order:
 	* Current path
 	* Most recent container, index/key, and value
 * Should callbacks be multimethods? (Considering that currently there is no syntax for expressing unnamed multimethods so specifying multimethod inline is not straightforward).
+* Naming: `deep_...` vs `..._deep`
 
 ## Information
 
