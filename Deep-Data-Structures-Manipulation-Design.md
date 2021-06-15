@@ -53,7 +53,7 @@ In no particular order:
 	* Implement as `visit_node()` and `visit_children()`?
 	* `visit_node()` would be a no-op for non-tree containers such as `Arr`?
 * "view" design that would allow modifying or operating on previously selected paths/items.
-* Context object with
+* Context object (to pass to callbacks to each/visit/etc) with
 	* Current path
 	* Most recent container, index/key, and value
 * Should callbacks be multimethods? (Considering that currently there is no syntax for expressing unnamed multimethods so specifying multimethod inline is not straightforward).
