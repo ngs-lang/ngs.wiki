@@ -16,6 +16,7 @@ NGS GitHub Issue #437: [Design Deep Data Structures Operations](https://github.c
 * support filtering (filter-like behavior)
 * provide context to `deep_...` functions callbacks (path, etc), not only current value
 * support passing arbitrary values from the callback to other callbacks invocations
+* support in-place modifications?
 
 
 ## Sample use cases
