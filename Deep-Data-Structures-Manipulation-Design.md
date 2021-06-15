@@ -52,7 +52,7 @@ In no particular order:
 * Visit the node first or children first?
 	* Implement as `visit_node()` and `visit_children()`?
 	* `visit_node()` would be a no-op for non-tree containers such as `Arr`?
-* "view" design that 
+* "view" design that would allow modifying or operating on previously selected paths/items.
 * Context object with
 	* Current path
 	* Most recent container, index/key, and value
