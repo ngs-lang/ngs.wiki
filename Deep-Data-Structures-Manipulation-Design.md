@@ -33,6 +33,7 @@ In no particular order:
 * [FHIRPath](https://hl7.org/fhirpath/) - note that FHIRPath was created for validation and hence lacks semantics for modification of the data. "... needs for path navigation, selection and formulation of invariants ..."
 * [GraphQL](https://graphql.org/) - not sure if it's a good match for arbitrary nested data such as FHIR
 * [Neo4j - native graph database platform](https://neo4j.com/)
+* https://github.com/tobega/tailspin-v0/blob/master/TailspinReference.md#projections-and-lenses (thanks u/tobega)
 * Libraries
 	* [Data::Walk](https://metacpan.org/pod/Data::Walk)
 	* [deep](https://github.com/jeffomatic/deep)
