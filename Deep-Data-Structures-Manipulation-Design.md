@@ -55,6 +55,7 @@ In no particular order:
 	* A way to specify default (parent?) rules, such as "recursively copy non-matching objects to output"
 	* Option to repetitively apply rules until there are no changes
 	* Support single transformation `init()`: `TransformationRules(pattern -> output)`, which will set the `start` rule.
+	* Also support unnamed rules in an array, first matched executes?
 * Specify start rule (default `start`)
 * `TransformationContext` type
 * `transform(data, rules:TransformationRules, ???)` method
