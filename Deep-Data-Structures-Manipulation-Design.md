@@ -30,18 +30,48 @@ NGS GitHub Issue #437: [Design Deep Data Structures Operations](https://github.c
 In no particular order:
 
 * [XPath](https://en.wikipedia.org/wiki/XPath)
+* [XSLT](https://en.wikipedia.org/wiki/XSLT)
 * [FHIRPath](https://hl7.org/fhirpath/) - note that FHIRPath was created for validation and hence lacks semantics for modification of the data. "... needs for path navigation, selection and formulation of invariants ..."
 * [GraphQL](https://graphql.org/) - not sure if it's a good match for arbitrary nested data such as FHIR
 * [Neo4j - native graph database platform](https://neo4j.com/)
 * https://github.com/tobega/tailspin-v0/blob/master/TailspinReference.md#projections-and-lenses (thanks u/tobega)
+* JsonPath
+* [JMESPath](https://jmespath.org/)
+* [Raku Grammars](git@github.com:jmespath/jmespath.py.git)
 * Libraries
 	* [Data::Walk](https://metacpan.org/pod/Data::Walk)
 	* [deep](https://github.com/jeffomatic/deep)
 
-## Design
+## Design (WIP!)
 
 * Basic traverse functions such as `deep_each()` (or `each_deep()` or maybe extend `each()` ?)
 	* Handle gracefully mix of `Arr` and `Hash` (typical components of deep data structures) with regard to callback paramaters.
+	* Looks like this is not needed if `transform()` below is implemented.
+* `TransformationRules` type
+	* `.rules` - (`Hash`) named rules which can reference each other by name
+		* `.pattern` - UPM pattern
+		* `.output`
+		* `.???` - indicate whether should only be called by name
+	* A way to specify default (parent?) rules, such as "recursively copy non-matching objects to output"
+	* Option to repetitively apply rules until there are no changes
+	* Support single transformation `init()`: `TransformationRules(pattern -> output)`, which will set the `start` rule.
+* Specify start rule (default `start`)
+* `TransformationContext` type
+* `transform(data, rules:TransformationRules, ???)` method
+	* Ability to pass context/parameters
+* Maybe shortcut `transform(data, pattern -> output)` method
+
+
+```
+# Attempt 1
+t = TransformationRules({
+	'ext': {'url': '...'} -> 'remove' ??? output nothing ??? # Remove the unwanted extension
+	'arr': [] -> 'remove' ??? output nothing ??? # Valid FHIR - no empty arrays
+})
+
+result = fhir_resource.transform(t)
+
+```
 
 ## Open Issues / To Think
 
@@ -53,7 +83,7 @@ In no particular order:
 * Visit the node first or children first?
 	* Implement as `visit_node()` and `visit_children()`?
 	* `visit_node()` would be a no-op for non-tree containers such as `Arr`?
-* "view" design that would allow modifying or operating on previously selected paths/items.
+* "view" design that would allow modifying or operating on previously selected paths/items. -- supported by specifying the rules that only work with "interesting" objects + default rules to recursively apply rules.
 * Context object (to pass to callbacks to each/visit/etc) with
 	* Current path
 	* Most recent container, index/key, and value
@@ -67,18 +97,3 @@ In no particular order:
 	* `deep data structures`
 	* `graph data structures` (less applicable)
 
-## Minimalistic Start - Code from a Project
-
-```
-F walk(x, cb:Fun) {
-	cb(x)
-}
-F walk(a:Arr, cb:Fun) {
-	cb(a)
-	a.each(walk(X, cb))
-}
-F walk(h:Hash, cb:Fun) {
-	cb(h)
-	h.eachv(walk(X, cb))
-}
-```
