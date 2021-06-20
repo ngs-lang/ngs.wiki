@@ -74,6 +74,17 @@ result = fhir_resource.transform(t)
 
 ```
 
+```
+# Attempt 2
+
+result = fhir_resource TR {
+	ext: {'url': '...'} -> 'remove' ??? output nothing ??? # Remove the unwanted extension
+	arr: [] -> 'remove' ??? output nothing ??? # Valid FHIR - no empty arrays
+}
+
+```
+
+
 ## Open Issues / To Think
 
 * Base the solution exclusively on Universal Pattern Matching?
