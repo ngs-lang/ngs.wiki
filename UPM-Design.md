@@ -81,6 +81,7 @@ In no particular order:
 * [Structural Pattern Matching in Python](https://www.python.org/dev/peps/pep-0622/)
 * [Awesome Pattern Matching (apm) for Python](https://github.com/scravy/awesome-pattern-matching)
 * [Pattern Matching in SNOBOL4](https://www.snobol4.org/docs/burks/tutorial/ch4.htm)
+* [JSON Schema](https://json-schema.org/)
 
 ## NGS Facilities
 
