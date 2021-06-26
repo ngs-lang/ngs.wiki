@@ -80,6 +80,7 @@ In no particular order:
 * [CSS selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)
 * [Structural Pattern Matching in Python](https://www.python.org/dev/peps/pep-0622/)
 * [Awesome Pattern Matching (apm) for Python](https://github.com/scravy/awesome-pattern-matching)
+* [Pattern Matching in SNOBOL4](https://www.snobol4.org/docs/burks/tutorial/ch4.htm)
 
 ## NGS Facilities
 
@@ -131,11 +132,17 @@ Very incomplete list:
 ## Design
 
 * Patterns will be represented as objects. Patterns syntax will only be a shortcut for constructing the said objects.
-* Capturing will be tree-like with each sub-pattern having its own captures and references to children captures
-* Integration with the `test` facility and `assert`
+* Capturing, into `MatchSuccess` returned by `=~`, will have the following options:
+	* flat capturing - captured value, doesn't matter how nested it is in the data structure, will be top-level accessible in the result
+	* nested capturing
+* Capturing into variables
+	* TBD How
+* Integration with the `test` facility and `assert()`
+	* `test` - TBD
+	* `assert(data, pattern, message)` - already implemented
 * Function parameters pattern matching / destructuring?
 	* Pattern matching such that `F my_func(1, blah) do_something()` would work
-
+* (If use cases arise; not sure) Facility to return specific result from `=~`, not `MatchResult`
 
 ### Pattern Primitives
 
@@ -180,6 +187,11 @@ Very incomplete list:
 	* How about renaming?
 * Alternatively, `my_arr =~ [@a, @b, @c]`. Downside - destination variables are not on the left, harder to spot.
 * Alternatively, `[@a, @b, @c] = my_arr`. Works as above but throws exception if there is no match.
+* "Extract values" operator: `a, b, c <- my_something`
+	* `for k, v <- in my_hash` ?
+	* `for k, v <- x in my_hash` ?
+	* `for k, v <- my_hash` ?
+	* I would really prefer `a <- [1]` and `a, b <- [1, 2]`  over Python's `(a,) = [1]` and `a, b = [1, 2]` (even though the single-element tuple is probably rare). JavaScript's `[a] = [1]` looks fine.
 
 ### Syntax Preliminary Thoughts
 
