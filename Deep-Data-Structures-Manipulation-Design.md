@@ -23,6 +23,7 @@ NGS GitHub Issue #437: [Design Deep Data Structures Operations](https://github.c
 
 * Remove all `Hash`es that match `{'url': ...}` which are in an array which resides under `extension` key in any `Hash` in the data.
 * Remove all empty arrays/hashes/strings (or strings containing only spaces) from a data structure
+* Parse JSON files into NGS objects
 
 
 ## Prior Art
