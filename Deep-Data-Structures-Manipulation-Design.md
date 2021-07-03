@@ -45,49 +45,75 @@ In no particular order:
 
 ## Design (WIP!)
 
-* Basic traverse functions such as `deep_each()` (or `each_deep()` or maybe extend `each()` ?)
-	* Handle gracefully mix of `Arr` and `Hash` (typical components of deep data structures) with regard to callback paramaters.
-	* Looks like this is not needed if `transform()` below is implemented.
-* `TransformationRules` type
-	* `.rules` - (`Hash`) named rules which can reference each other by name
-		* `.pattern` - UPM pattern
-		* `.output`
-		* `.???` - indicate whether should only be called by name
-	* A way to specify default (parent?) rules, such as "recursively copy non-matching objects to output"
-	* Option to repetitively apply rules until there are no changes
-	* Support single transformation `init()`: `TransformationRules(pattern -> output)`, which will set the `start` rule.
-	* Also support unnamed rules in an array, first matched executes?
-* Specify start rule (default `start`)
-* `TransformationContext` type
-* `transform(data, rules:TransformationRules, ???)` method
-	* Ability to pass context/parameters
-* Maybe shortcut `transform(data, pattern -> output)` method
+### Overview
 
+* New type - `TransformationContext`
+* `PatternAction` objects are restricted to (Any -> Fun) type in this design, at least for now. Actions are called if patterns match.
+* New method `transform(data:Any, pattern_action:PatternAction)` - shortcut for `transform(data, [PatternAction])`
+* New method `transform(data:Any, patterns_actions:Arr)` - Unnamed patterns and actions
+* New method `transform(data:Any, patterns_actions:Hash)` - Named patterns and actions
+
+### Patterns
+
+UPM patterns will be used. UPM patterns need to be updated to return `MatchResult` (containing both indexed and named matches)
+
+TBD: Whether UPM functionality will be extended with something specific for `transform()`.
+
+UPM should have a way to match on the context.
+
+### Actions
+
+Action callbacks will be called with the following arguments:
+
+* Current (whole) match
+* Context object with:
+	* `[N]` - Positional matches (up until now)
+	* `.something` - Named matches (up until now), can not start with `_`.
+	* `._path` - an array which represents the path of current focus relative to object root. `[]` would signify the root.
+	* `.del()` method to delete currently matching data: `bad_data_pattern -> { B.del() }`
+	* `.replace()` ... `bad_data_pattern -> { B.replace("(warning, bad data: $A)") }`
+	* `.return(v)` - return `v` as top level value of the `transform()` operation (open issue: how to set a default if `.return()` is not called)
+	* `.descend()` - continue recursion into current focus object. TBD: pass rules/mode? Maybe `.transform()`?
+
+An action callback can either
+* Return a value to be used as replacement in the newly generated data structure or
+* Call one of the methods on the context object (to affect original data structure or do other, TBD, operations)
+
+
+## Code Examples that Should Work
 
 ```
-# Attempt 1
-t = TransformationRules({
-	'ext': {'url': '...'} -> 'remove' ??? output nothing ??? # Remove the unwanted extension
-	'arr': [] -> 'remove' ??? output nothing ??? # Valid FHIR - no empty arrays
-})
+# Removing specific extension from FHIR Questionnaire
+questionnaire.transform({'url': 'my_extension'} -> {B.del()})
 
-result = fhir_resource.transform(t)
+# Removing extension can lead to empty array, which is invalid in FHIR
+questionnaire.transform({Any -> {B.del()}: []})
+
+# Is our extension used?
+questionnaire.transform({'url': 'my_extension'} -> {B.return(true)})
+
+# maybe # our_ext_used = questionnaire =~ Deep({'url': 'my_extension'})
+
+# Optimized: Removing specific extension from FHIR Questionnaire (WIP)
+questionnaire.transform(
+	Arr -> {
+
+	}
+)
 
 ```
-
-```
-# Attempt 2
-
-result = fhir_resource TR {
-	ext: {'url': '...'} -> 'remove' ??? output nothing ??? # Remove the unwanted extension
-	arr: [] -> 'remove' ??? output nothing ??? # Valid FHIR - no empty arrays
-}
-
-```
-
 
 ## Open Issues / To Think
 
+* What would `transform(data:Any)` mean? (Without any transformations passed)
+* Think about peg/leg style parsing, where
+	* The focus is moving inside a string
+	* Patterns which are defined later are referenced from earlier rules
+* How common `transform()` will be? Should it have shorter name or maybe even an operator? `tr()` maybe?
+* Augment UPM with `=~~` and `!~~` for recursive search?
+* Deep UPM is related to `transform()`
+	* Context management
+* Start deprectaing the older `~` match?
 * Base the solution exclusively on Universal Pattern Matching?
 	* Probably not, sounds like `filter()`-like and `map()`-like functionality should be in anyway.
 * A function to get to element at given path? Example: `data.at([0, "a", 10, "b"])`
