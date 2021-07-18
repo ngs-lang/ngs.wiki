@@ -82,6 +82,7 @@ In no particular order:
 * [Awesome Pattern Matching (apm) for Python](https://github.com/scravy/awesome-pattern-matching)
 * [Pattern Matching in SNOBOL4](https://www.snobol4.org/docs/burks/tutorial/ch4.htm)
 * [JSON Schema](https://json-schema.org/)
+* [globbing](https://en.wikipedia.org/wiki/Glob_(programming))
 
 ## NGS Facilities
 

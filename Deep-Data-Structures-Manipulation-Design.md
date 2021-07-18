@@ -70,10 +70,12 @@ Action callbacks will be called with the following arguments:
 	* `[N]` - Positional matches (up until now)
 	* `.something` - Named matches (up until now), can not start with `_`.
 	* `._path` - an array which represents the path of current focus relative to object root. `[]` would signify the root.
+	* `._top` (or `._root`?) - the root object with which `transform()` (or `=~`) was invoked.
 	* `.del()` method to delete currently matching data: `bad_data_pattern -> { B.del() }`
 	* `.replace()` ... `bad_data_pattern -> { B.replace("(warning, bad data: $A)") }`
 	* `.return(v)` - return `v` as top level value of the `transform()` operation (open issue: how to set a default if `.return()` is not called)
 	* `.descend()` - continue recursion into current focus object. TBD: pass rules/mode? Maybe `.transform()`?
+	* `.skip()` - exclude current focus from the new structure
 
 An action callback can either
 * Return a value to be used as replacement in the newly generated data structure or
@@ -88,6 +90,7 @@ questionnaire.transform({'url': 'my_extension'} -> {B.del()})
 
 # Removing extension can lead to empty array, which is invalid in FHIR
 questionnaire.transform({Any -> {B.del()}: []})
+questionnaire.transform({Any: [] -> {B.del()}})
 
 # Is our extension used?
 questionnaire.transform({'url': 'my_extension'} -> {B.return(true)})
@@ -97,8 +100,10 @@ questionnaire.transform({'url': 'my_extension'} -> {B.return(true)})
 # Optimized: Removing specific extension from FHIR Questionnaire (WIP)
 questionnaire.transform(
 	Arr -> {
-
+		B.descend()
+		if not(A) B.del()
 	}
+	{'url': 'my_extension'} -> {B.del()}
 )
 
 ```
@@ -110,7 +115,7 @@ questionnaire.transform(
 	* The focus is moving inside a string
 	* Patterns which are defined later are referenced from earlier rules
 * How common `transform()` will be? Should it have shorter name or maybe even an operator? `tr()` maybe?
-* Augment UPM with `=~~` and `!~~` for recursive search?
+* Augment UPM with `=~~` and `!~~` for recursive search? Probably not but provide `Deep(pattern)` facility.
 * Deep UPM is related to `transform()`
 	* Context management
 * Start deprectaing the older `~` match?
