@@ -19,6 +19,7 @@ NGS GitHub Issue #437: [Design Deep Data Structures Operations](https://github.c
 * support in-place modifications?
 * maybe: support for data which is not present yet - when needed additional data will be lazily fetched (think AWS results pagination, where you maybe find what you are looking for before fetching all pages)
 * maybe: support implicit loops (not sure what's the use case)
+* maybe: support of pub/sub (maybe somewhat like Go channels and `select`)
 
 
 ## Sample use cases
