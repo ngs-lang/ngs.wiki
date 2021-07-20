@@ -73,7 +73,7 @@ Action callbacks will be called with the following arguments:
 	* `[N]` - Positional matches (up until now)
 	* `.something` - Named matches (up until now), can not start with `_`.
 	* `._path` - an array which represents the path of current focus relative to object root. `[]` would signify the root.
-	* `._top` (or `._root`?) - the root object with which `transform()` (or `=~`) was invoked.
+	* `._root` - the root object with which `transform()` (or `=~`) was invoked.
 	* `.del()` method to delete currently matching data: `bad_data_pattern -> { B.del() }`
 	* `.replace()` ... `bad_data_pattern -> { B.replace("(warning, bad data: $A)") }`
 	* `.return(v)` - return `v` as top level value of the `transform()` operation (open issue: how to set a default if `.return()` is not called)
