@@ -8,10 +8,10 @@ NGS GitHub Issue #437: [Design Deep Data Structures Operations](https://github.c
 
 * Minimal syntax changes (if at all)
 * Customizable for user-defined types
+	* Should work with tree-like data structure where "pre" and "post" visit are alternatives (processing the node or the children first)
 * Should work with flat data structures as well (`Arr`, `Hash`)
 * Integrate well with existing facilities
 	* `=~` and patterns - [Universal Patten Matching](UPM-Design)
-* breadth-first / depth-first (really needed?)
 * support transformation (map-like behavior)
 * support filtering (filter-like behavior)
 * provide context to `deep_...` functions callbacks (path, etc), not only current value
@@ -26,7 +26,7 @@ NGS GitHub Issue #437: [Design Deep Data Structures Operations](https://github.c
 
 * Remove all `Hash`es that match `{'url': ...}` which are in an array which resides under `extension` key in any `Hash` in the data.
 * Remove all empty arrays/hashes/strings (or strings containing only spaces) from a data structure
-* Parse JSON files into NGS objects
+* Parse JSON files into NGS objects (more thought needed regarding schema and serialization/deserialization in general)
 
 
 ## Prior Art
@@ -50,8 +50,9 @@ In no particular order:
 
 ### Overview
 
-* New type - `TransformationContext`
+* New type - `TrContext` (transform context)
 * `PatternAction` objects are restricted to (Any -> Fun) type in this design, at least for now. Actions are called if patterns match.
+	* Note that this allows defining functions like for example `skip(Any, TrContext)` and then using them like `Something -> skip`.
 * New method `transform(data:Any, pattern_action:PatternAction)` - shortcut for `transform(data, [PatternAction])`
 * New method `transform(data:Any, patterns_actions:Arr)` - Unnamed patterns and actions
 * New method `transform(data:Any, patterns_actions:Hash)` - Named patterns and actions
