@@ -175,6 +175,7 @@ Very incomplete list:
 * `Pattern` - As a container for a pattern (todo: think where exactly this is useful)
 * `Reference`? - Reference previously captured sub-pattern
 * `Instance(type, field1=pat1, field2=pat2, ...)` - Object instance with given fields
+* `Check(fun, pattern)` - Run `fun` on the subject and check the returned value against `pattern`
 * (UNKNOWN) - Prevent backtracking
 * (UNKNOWN) - Match start
 * (UNKNOWN) - Match end

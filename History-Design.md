@@ -10,6 +10,7 @@ Commands history, similar to todays history but each entry will consist of the f
 
 * Timestamp
 * Command
+	* Including aliases expansion, because they might have changed
 * Output (stdout, stderr)
 * Input (stdin) ?
 * Exit code
