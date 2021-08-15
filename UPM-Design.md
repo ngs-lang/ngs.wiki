@@ -51,6 +51,7 @@ This work is a mental exploration (currently mostly a brain dump) of the idea.
 * Ability to include sub-patterns (somewhat similar to referencing other rules in PEG)
 * A way to exclude from capturing (for some sub-patterns such as whitespace)
 * Ability to match low-level values such as bytes and bits
+* Ability to parse streams
 
 ## Nice to Haves
 
