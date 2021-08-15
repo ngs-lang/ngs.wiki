@@ -27,6 +27,8 @@ NGS GitHub Issue #437: [Design Deep Data Structures Operations](https://github.c
 * Remove all `Hash`es that match `{'url': ...}` which are in an array which resides under `extension` key in any `Hash` in the data.
 * Remove all empty arrays/hashes/strings (or strings containing only spaces) from a data structure
 * Parse JSON files into NGS objects (more thought needed regarding schema and serialization/deserialization in general)
+* Prepend/append element to an array
+* "Deep uniq" - remove duplicate primitive values anywhere, remove empty Hashes or Arrays. See https://github.com/ngs-lang/nsd/blob/5c6cd31930cabe28b20bea6fb13e0631e655e2f5/data-manipulation/deep-uniq.ngs
 
 
 ## Prior Art
