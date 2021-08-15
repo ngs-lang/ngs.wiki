@@ -367,3 +367,25 @@ f = open(File("/var/log/errors.txt"), "a")
 t = ARGV.map(lines + read).flatten().filter(Ifx("Error")).limit(10)
 echo(f, t.Lines())
 ```
+
+# Filter Hash (dictionary) by Keys
+
+Filter Hash to only have keys not starting with underscore.
+
+## Python
+
+```
+args = {k: v for k, v in args.items() if not k.startswith("_")}
+```
+
+## NGS - Alternative 1
+
+```
+args = args.rejectk(Pfx('_'))
+```
+
+## NGS - Alternative 2
+
+```
+args .= rejectk(Pfx('_'))
+```
