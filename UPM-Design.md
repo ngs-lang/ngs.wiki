@@ -84,6 +84,7 @@ In no particular order:
 * [Pattern Matching in SNOBOL4](https://www.snobol4.org/docs/burks/tutorial/ch4.htm)
 * [JSON Schema](https://json-schema.org/)
 * [globbing](https://en.wikipedia.org/wiki/Glob_(programming))
+* [Pampy: Pattern Matching for Python](https://github.com/santinic/pampy)
 
 ## NGS Facilities
 
