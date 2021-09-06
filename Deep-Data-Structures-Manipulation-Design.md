@@ -75,13 +75,15 @@ Action callbacks will be called with the following arguments:
 * Context object with:
 	* `[N]` - Positional matches (up until now)
 	* `.something` - Named matches (up until now), can not start with `_`.
-	* `._path` - an array which represents the path of current focus relative to object root. `[]` would signify the root.
-	* `._root` - the root object with which `transform()` (or `=~`) was invoked.
-	* `.del()` method to delete currently matching data: `bad_data_pattern -> { B.del() }`
-	* `.replace()` ... `bad_data_pattern -> { B.replace("(warning, bad data: $A)") }`
-	* `.return(v)` - return `v` as top level value of the `transform()` operation (open issue: how to set a default if `.return()` is not called)
-	* `.descend()` - continue recursion into current focus object. TBD: pass rules/mode? Maybe `.transform()`?
-	* `.skip()` - exclude current focus from the new structure
+	* `._path` - an array which represents the path of current focus relative to object root. `[]` would signify the root. (implemented)
+	* `._root` - the root object with which `transform()` (or `=~`) was invoked. (implemented)
+	* `._cur` - current item being processed (implemented, used by `descend(TrContext)`, not sure should be "public API")
+	* `._transformation` - currently active transformation rules (implemented)
+	* `.del()` method to delete currently matching data: `bad_data_pattern -> { B.del() }` (later or not at all)
+	* `.replace()` ... `bad_data_pattern -> { B.replace("(warning, bad data: $A)") }` (later or not at all)
+	* `.return(v)` - return `v` as top level value of the `transform()` operation (not done yet, open issue: how to set a default if `.return()` is not called)
+	* `.descend()` - continue recursion into current focus object. (implemented) TBD: pass rules/mode? Maybe `.transform()`?
+	* `.skip()` - exclude current focus from the new structure (implemented)
 
 An action callback can either
 * Return a value to be used as replacement in the newly generated data structure or
