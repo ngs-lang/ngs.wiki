@@ -85,6 +85,7 @@ In no particular order:
 * [JSON Schema](https://json-schema.org/)
 * [globbing](https://en.wikipedia.org/wiki/Glob_(programming))
 * [Pampy: Pattern Matching for Python](https://github.com/santinic/pampy)
+* [Patterns (C# reference)](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/patterns)
 
 ## NGS Facilities
 
