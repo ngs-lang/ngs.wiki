@@ -167,7 +167,7 @@ This approach is somewhat similar to configuration management and orchestration 
 * Ability to list and handle together a resources of different types.
     * Examples
         * Resources based on their tags and not type
-            * [CLI](https://docs.aws.amazon.com/cli/latest/reference/resourcegroupstaggingapi/get-resources.html - `aws resourcegroupstaggingapi get-resources`)
+            * [CLI](https://docs.aws.amazon.com/cli/latest/reference/resourcegroupstaggingapi/get-resources.html) - `aws resourcegroupstaggingapi get-resources`
             * [Web](https://aws.amazon.com/blogs/aws/new-aws-resource-tagging-api/)
         * all resources from Terraform
         * all resources in a specific region
