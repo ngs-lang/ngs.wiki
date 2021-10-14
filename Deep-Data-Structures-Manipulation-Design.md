@@ -7,28 +7,28 @@ NGS GitHub Issue #437: [Design Deep Data Structures Operations](https://github.c
 ## Requirements
 
 * Minimal syntax changes (if at all)
-* Customizable for user-defined types
+* Customizable for user-defined types (postponed)
 	* Should work with tree-like data structure where "pre" and "post" visit are alternatives (processing the node or the children first)
-* Should work with flat data structures as well (`Arr`, `Hash`)
-* Integrate well with existing facilities
+* Should work with flat data structures as well (`Arr`, `Hash`) (implemented)
+* Integrate well with existing facilities (implemented)
 	* `=~` and patterns - [Universal Patten Matching](UPM-Design)
-* support transformation (map-like behavior)
-* support filtering (filter-like behavior)
-* provide context to `deep_...` functions callbacks (path, etc), not only current value
-* support passing arbitrary values from the callback to other callbacks invocations
-* support in-place modifications?
-* maybe: support for data which is not present yet - when needed additional data will be lazily fetched (think AWS results pagination, where you maybe find what you are looking for before fetching all pages)
-* maybe: support implicit loops (not sure what's the use case)
-* maybe: support of pub/sub (maybe somewhat like Go channels and `select`)
+* support transformation (map-like behavior) (implemented)
+* support filtering (filter-like behavior) (implemented)
+* provide context to `deep_...` functions callbacks (path, etc), not only current value (implemented)
+* support passing arbitrary values from the callback to other callbacks invocations (todo)
+* support in-place modifications? (maybe later)
+* maybe: support for data which is not present yet - when needed additional data will be lazily fetched (think AWS results pagination, where you maybe find what you are looking for before fetching all pages) (maybe later)
+* maybe: support implicit loops (not sure what's the use case) (maybe later)
+* maybe: support of pub/sub (maybe somewhat like Go channels and `select`) (maybe later)
 
 
 ## Sample use cases
 
 * Remove all `Hash`es that match `{'url': ...}` which are in an array which resides under `extension` key in any `Hash` in the data. (implemented: `my_data.tr({"url": AnyOf("http://hl7.org/fhir/StructureDefinition/maxValue", "http://hl7.org/fhir/StructureDefinition/minValue")} -> skip(Y))`)
 * Remove all empty arrays/hashes/strings (or strings containing only spaces) from a data structure (implemented: `my_data.tr([] -> skip(Y))`)
-* Parse JSON files into NGS objects (more thought needed regarding schema and serialization/deserialization in general)
+* Parse JSON files into NGS objects (more thought needed regarding schema and serialization/deserialization in general) (maybe later)
 * Prepend/append element to an array (implemented: `tr([1,2,[3,4]], Arr -> { ["start"] + descend(B) + ["end"] } )`)
-* "Deep uniq" - remove duplicate primitive values anywhere, remove empty Hashes or Arrays. See https://github.com/ngs-lang/nsd/blob/5c6cd31930cabe28b20bea6fb13e0631e655e2f5/data-manipulation/deep-uniq.ngs
+* "Deep uniq" - remove duplicate primitive values anywhere, remove empty Hashes or Arrays. See https://github.com/ngs-lang/nsd/blob/5c6cd31930cabe28b20bea6fb13e0631e655e2f5/data-manipulation/deep-uniq.ngs (maybe later)
 
 
 ## Prior Art
@@ -52,12 +52,11 @@ In no particular order:
 
 ### Overview
 
-* New type - `TrContext` (transform context)
+* New type - `TrContext` - transform context (implemented)
 * `PatternAction` objects are restricted to (Any -> Fun) type in this design, at least for now. Actions are called if patterns match.
-	* Note that this allows defining functions like for example `skip(Any, TrContext)` and then using them like `Something -> skip`.
-* New method `transform(data:Any, pattern_action:PatternAction)` - shortcut for `transform(data, [PatternAction])`
-* New method `transform(data:Any, patterns_actions:Arr)` - Unnamed patterns and actions
-* New method `transform(data:Any, patterns_actions:Hash)` - Named patterns and actions
+	* Note that this allows defining functions like for example `skip(Any, TrContext)` and then using them like `Something -> skip`. (don't know how to solve yet. dangerous because later `skip(?, pattern:Any)` can be defined and might potentially take precedence)
+* New method `tr(data:Any, transformation:Any)`
+
 
 ### Patterns
 
@@ -69,9 +68,9 @@ UPM should have a way to match on the context.
 
 ### Actions
 
-Action callbacks will be called with the following arguments:
+Action callbacks (in `pattern -> action`) will be called with the following arguments:
 
-* Current (whole) match
+* Current matched data
 * Context object with:
 	* `[N]` - Positional matches (up until now)
 	* `.something` - Named matches (up until now), can not start with `_`.
@@ -79,10 +78,10 @@ Action callbacks will be called with the following arguments:
 	* `._root` - the root object with which `transform()` (or `=~`) was invoked. (implemented)
 	* `._cur` - current item being processed (implemented, used by `descend(TrContext)`, not sure should be "public API")
 	* `._transformation` - currently active transformation rules (implemented)
-	* `.del()` method to delete currently matching data: `bad_data_pattern -> { B.del() }` (later or not at all)
-	* `.replace()` ... `bad_data_pattern -> { B.replace("(warning, bad data: $A)") }` (later or not at all)
+	* `.del()` method to delete currently matching data: `bad_data_pattern -> { B.del() }` (maybe later)
+	* `.replace()` ... `bad_data_pattern -> { B.replace("(warning, bad data: $A)") }` (maybe later)
 	* `.return(v)` - return `v` as top level value of the `transform()` operation (not done yet, open issue: how to set a default if `.return()` is not called)
-	* `.descend()` - continue recursion into current focus object. (implemented) TBD: pass rules/mode? Maybe `.transform()`?
+	* `.descend()` - continue recursion into current focus object. (implemented) TBD: pass rules/mode? Maybe `.tr()`?
 	* `.skip()` - exclude current focus from the new structure (implemented)
 
 An action callback can either
