@@ -24,8 +24,8 @@ NGS GitHub Issue #437: [Design Deep Data Structures Operations](https://github.c
 
 ## Sample use cases
 
-* Remove all `Hash`es that match `{'url': ...}` which are in an array which resides under `extension` key in any `Hash` in the data.
-* Remove all empty arrays/hashes/strings (or strings containing only spaces) from a data structure
+* Remove all `Hash`es that match `{'url': ...}` which are in an array which resides under `extension` key in any `Hash` in the data. (implemented: `my_data.tr({"url": AnyOf("http://hl7.org/fhir/StructureDefinition/maxValue", "http://hl7.org/fhir/StructureDefinition/minValue")} -> skip(Y))`)
+* Remove all empty arrays/hashes/strings (or strings containing only spaces) from a data structure (implemented: `my_data.tr([] -> skip(Y))`)
 * Parse JSON files into NGS objects (more thought needed regarding schema and serialization/deserialization in general)
 * Prepend/append element to an array
 * "Deep uniq" - remove duplicate primitive values anywhere, remove empty Hashes or Arrays. See https://github.com/ngs-lang/nsd/blob/5c6cd31930cabe28b20bea6fb13e0631e655e2f5/data-manipulation/deep-uniq.ngs
@@ -93,32 +93,23 @@ An action callback can either
 ## Code Examples that Should Work
 
 ```
-# Removing specific extension from FHIR Questionnaire
-questionnaire.transform({'url': 'my_extension'} -> {B.del()})
+# Removing specific extension from FHIR Questionnaire (implemented)
+questionnaire.tr({'url': 'my_extension'} -> skip(Y))
 
 # Removing extension can lead to empty array, which is invalid in FHIR
-questionnaire.transform({Any -> {B.del()}: []})
-questionnaire.transform({Any: [] -> {B.del()}})
+
+questionnaire.tr({[] -> skip(Y)})
 
 # Is our extension used?
-questionnaire.transform({'url': 'my_extension'} -> {B.return(true)})
+questionnaire.tr({'url': 'my_extension'} -> {B.return(true)})
 
 # maybe # our_ext_used = questionnaire =~ Deep({'url': 'my_extension'})
-
-# Optimized: Removing specific extension from FHIR Questionnaire (WIP)
-questionnaire.transform(
-	Arr -> {
-		B.descend()
-		if not(A) B.del()
-	}
-	{'url': 'my_extension'} -> {B.del()}
-)
 
 ```
 
 ## Open Issues / To Think
 
-* What would `transform(data:Any)` mean? (Without any transformations passed)
+* What would `transform(data:Any)` mean? (Without any transformations passed). Currently nothing. Maybe: cleanup all empty arrays/hashes/strings.
 * Think about peg/leg style parsing, where
 	* The focus is moving inside a string
 	* Patterns which are defined later are referenced from earlier rules
