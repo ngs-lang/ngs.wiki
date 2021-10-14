@@ -52,7 +52,7 @@ In no particular order:
 
 ### Overview
 
-* New type - `TrContext` - transform context (implemented)
+* New type - `TrContext` - transformation context (implemented)
 * `PatternAction` objects are restricted to (Any -> Fun) type in this design, at least for now. Actions are called if patterns match.
 	* Note that this allows defining functions like for example `skip(Any, TrContext)` and then using them like `Something -> skip`. (don't know how to solve yet. dangerous because later `skip(?, pattern:Any)` can be defined and might potentially take precedence)
 * New method `tr(data:Any, transformation:Any)`
@@ -62,7 +62,7 @@ In no particular order:
 
 UPM patterns will be used. UPM patterns need to be updated to return `MatchResult` (containing both indexed and named matches)
 
-TBD: Whether UPM functionality will be extended with something specific for `transform()`.
+TBD: Whether UPM functionality will be extended with something specific for `tr()`.
 
 UPM should have a way to match on the context.
 
@@ -75,12 +75,12 @@ Action callbacks (in `pattern -> action`) will be called with the following argu
 	* `[N]` - Positional matches (up until now)
 	* `.something` - Named matches (up until now), can not start with `_`.
 	* `._path` - an array which represents the path of current focus relative to object root. `[]` would signify the root. (implemented)
-	* `._root` - the root object with which `transform()` (or `=~`) was invoked. (implemented)
+	* `._root` - the root object with which `tr()` (or `=~`) was invoked. (implemented)
 	* `._cur` - current item being processed (implemented, used by `descend(TrContext)`, not sure should be "public API")
 	* `._transformation` - currently active transformation rules (implemented)
 	* `.del()` method to delete currently matching data: `bad_data_pattern -> { B.del() }` (maybe later)
 	* `.replace()` ... `bad_data_pattern -> { B.replace("(warning, bad data: $A)") }` (maybe later)
-	* `.return(v)` - return `v` as top level value of the `transform()` operation (not done yet, open issue: how to set a default if `.return()` is not called)
+	* `.return(v)` - return `v` as top level value of the `tr()` operation (not done yet, open issue: how to set a default if `.return()` is not called)
 	* `.descend()` - continue recursion into current focus object. (implemented) TBD: pass rules/mode? Maybe `.tr()`?
 	* `.skip()` - exclude current focus from the new structure (implemented)
 
@@ -108,15 +108,12 @@ questionnaire.tr({'url': 'my_extension'} -> {B.return(true)})
 
 ## Open Issues / To Think
 
-* What would `transform(data:Any)` mean? (Without any transformations passed). Currently nothing. Maybe: cleanup all empty arrays/hashes/strings.
+* What would `tr(data:Any)` mean? (Without any transformations passed). Currently nothing. Maybe: cleanup all empty arrays/hashes/strings.
 * Think about peg/leg style parsing, where
 	* The focus is moving inside a string
 	* Patterns which are defined later are referenced from earlier rules
-* How common `transform()` will be? Should it have shorter name or maybe even an operator? `tr()` maybe?
 * Augment UPM with `=~~` and `!~~` for recursive search? Probably not but provide `Deep(pattern)` facility.
-* Deep UPM is related to `transform()`
-	* Context management
-* Start deprectaing the older `~` match?
+* Start deprecating the older `~` match?
 * Base the solution exclusively on Universal Pattern Matching?
 	* Probably not, sounds like `filter()`-like and `map()`-like functionality should be in anyway.
 * A function to get to element at given path? Example: `data.at([0, "a", 10, "b"])`
