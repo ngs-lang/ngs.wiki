@@ -6,7 +6,7 @@ NGS GitHub Issue #437: [Design Deep Data Structures Operations](https://github.c
 
 ## Requirements
 
-* Minimal syntax changes (if at all)
+* Minimal syntax changes (implemented `pattern -> action`)
 * Customizable for user-defined types (postponed)
 	* Should work with tree-like data structure where "pre" and "post" visit are alternatives (processing the node or the children first)
 * Should work with flat data structures as well (`Arr`, `Hash`) (implemented)

@@ -14,8 +14,8 @@ This work is a mental exploration (currently mostly a brain dump) of the idea.
 * Fit well into NGS
 	* Fit into overall language design
 	* Minimal amount of new syntax
-	* Integration with the `test` facility
-	* Integration with `assert` method
+	* Integration with the `test` facility (todo)
+	* Integration with `assert` method (implemented)
 	* Maximal similarity to how the data would be constructed
 	* Consider error messages for patten matching failure to be attributes of the predicate.
 * Support multiple data structures
@@ -25,17 +25,17 @@ This work is a mental exploration (currently mostly a brain dump) of the idea.
 * Explore possibility of bidirectional use (like deserialize and serialize / unpack and pack):
 	* Direction one: data + pattern -> interesting data
 	* Direction two: interesting data + pattern -> data
-* Unconditional execution of code whenever particular sub-pattern matches
-* Execution of code as matching predicates
+* Unconditional execution of code whenever particular sub-pattern matches (implemented: `pattern -> action`)
+* Execution of code as matching predicates (postponed. todo: see how frequently this is needed)
 	* Consider special casing a function of one parameter and expected result. This way automatic reporting (of failure) will be easier: "The `len` of sub-pattern blah expected to be `2`".
 * In cases where the result is needed (resulting data structure in cases similar to PEG parsers), support multiple strategies for aggregating/constructing the results:
 	* Bool
 	* Arr
 	* Hash
 	* (etc)
-* A way to disable backtracking after particular sub-pattern matches
-* Capturing and assignment to variables
-* Convenient way to express current object pattern as well as dive into the object. Example: expressing that current object is expected to be of type `MyType` *and* have the field `field1` matching pattern `pat1`.
+* A way to disable backtracking after particular sub-pattern matches (postponed. todo: see how frequently this is needed)
+* Capturing and assignment to variables (todo)
+* Convenient way to express current object pattern as well as dive into the object. Example: expressing that current object is expected to be of type `MyType` *and* have the field `field1` matching pattern `pat1`. (postponed. todo: see how frequently this is needed)
 * Back references
 	* The "regular" way, to be able to use matched data as part of another pattern
 	* Think parsing WAV or other [TLV](https://en.wikipedia.org/wiki/Type-length-value) encoded data
@@ -168,21 +168,22 @@ Very incomplete list:
 ### Specials
 
 * `Assert(pattren, error_message)` - throw exception if the `pattern` did not match. Default error message would be something like: "expected (pattern) but found (actual data)"
-* `Between(pattern1, pattern2)`? - Match zero width between two given patterns? Would probably be confusing.
 * `Capture` - `Capture(pattern)` and `Capture('my_name', pattern)`
 	* Allow capturing the index of `pattern` somehow (for example index of an element in an array)
 * `DontCapture` - exclude from capturing
-* `Literal` - to match the item literally so that for example `Literal(Int)` would match the `Int` type, not an instance. That's an escape from recursive `=~` to regular `==`.
-* `Not`? - Negate match
-* `Pattern` - As a container for a pattern (todo: think where exactly this is useful)
+* `Lit` - to match the item literally so that for example `Lit(Int)` would match the `Int` type, not an instance. That's an escape from recursive `=~` to regular `==`. (implemented)
+* `Not`? - Negate match (todo)
+* `Pattern` - As a container for a pattern (postponed. todo: see real life use cases)
 * `Reference`? - Reference previously captured sub-pattern
-* `Instance(type, field1=pat1, field2=pat2, ...)` - Object instance with given fields
-* `Check(fun, pattern)` - Run `fun` on the subject and check the returned value against `pattern`
-* (UNKNOWN) - Prevent backtracking
-* (UNKNOWN) - Match start
-* (UNKNOWN) - Match end
+* `Instance(type, field1=pat1, field2=pat2, ...)` - Object instance with given fields (postponed. todo: see real life use cases)
+* `Check(fun, pattern)` - Run `fun` on the subject and check the returned value against `pattern` (postponed. todo: see real life use cases; also can be easily done with `{fun(A) =~ patten}` sans the context functionality)
+* (UNKNOWN) - Prevent backtracking (postponed. todo: see real life use cases)
+* (UNKNOWN) - Match start (postponed. todo: see real life use cases)
+* (UNKNOWN) - Match end (postponed. todo: see real life use cases)
 
 ### Destructuring assignment preliminary thoughts
+
+*Postponed*
 
 * Is it really that useful?
 * `[a, b, c] = my_arr`
@@ -200,6 +201,8 @@ Very incomplete list:
 	* I would really prefer `a <- [1]` and `a, b <- [1, 2]`  over Python's `(a,) = [1]` and `a, b = [1, 2]` (even though the single-element tuple is probably rare). JavaScript's `[a] = [1]` looks fine.
 
 ### Syntax Preliminary Thoughts
+
+*Postponed*
 
 All of the following syntax would be confined to the `// ... //`, thus having minimal impact on other parts of the language.
 
