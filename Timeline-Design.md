@@ -34,9 +34,7 @@ TODO: phrase this: section, probably note, with starting and ending checks. Exam
 
 It should be possible to share Timeline, nearly real-time. Use case: 2 or more people fixing a production issue. Each participant should be able to see merged Timelines from all involved people in one place. Appended events should appear immediately in that view. The view should probably be the same as the interactive view of the person. That would allow seeing what others are doing while typing your own commands. TODO: sketch.
 
-It should be of course clear in that mixed view what's the source of any given event/widget.
-
-There should be a way to clearly define and distinguish the acting user in the UI.
+It should be of course clear in that mixed view what's the source of any given event/widget (user/monitoring system/log/etc)
 
 ### Tagging
 
