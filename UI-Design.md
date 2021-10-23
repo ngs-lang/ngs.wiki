@@ -4,36 +4,50 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 
 ## Requirements
 
-### General
+### Semantic Widgets
 
-* All visible objects on the screen (widgets) should carry semantic information with them whenever possible. Semantic information will allow various interactions with the widgets, such as appropriate context menu.
-	* Widgets should have unambigous references to the underlying objects they represent. For example, for EC2 instance that would be AWS account id + region + instance id. ARN format would probably be good for interoperability.
-* Support of the "session" concept, a work on particular task by the operator.
-	* Ability to switch to a session at any time, even after exiting and starting the shell.
-	* Separate per-session history, so it could be shared, removed, etc. See also [History Design](History-Design.md).
-	* Ability to re-play session, step by step.
-* UI (widgets) must be serializable so that
-	* Continuing session after exiting and restarting the shell would be possible
-	* Sharing a widget with another person should be possible
-* All operations made via the UI, including mouse operations in GUI _must_ have and display textual representation, allowing: copy / paste / save to a file / send to friend / log in history
+All visible objects on the screen (widgets) should carry semantic information with them whenever possible. Semantic information will allow various interactions with the widgets, such as appropriate context menu.
+
+Widgets should have unambigous references to the underlying objects they represent. For example, for EC2 instance that would be AWS account id + region + instance id. ARN format would probably be good for interoperability.
+
+* Sharing a widget with another person should be possible (more about this in [Timeline Design - Sharing](Timeline-Design#Sharing)
+* All objects/widgets must have unique ID to assist cross-session correlation.
+
+### Session
+
+Support of the "session" concept - a work on particular task by the operator.
+
+* Ability to switch to a session at any time, even after exiting and starting the shell.
+* Separate per-session history, so it could be shared, removed, etc. See also [Timeline Design](Timeline-Design).
+* Ability to re-play session, step by step, optionally modifying commands.
+* Continuing session after exiting and restarting the shell would be possible
+
+### Reproducability
+
+All operations made via the UI, including mouse operations in GUI _must_ have and display textual representation, allowing: copy / paste / save to a file / send to friend / log in history
+
 * All widgets displayed in the UI must be results of commands with textual representation
 	* Example: if a user sorts a table using the UI, a command must be generated and run to display the sorted results
 	* All widgets must carry with them the commands that generated them. More specifically a history entry which includes whatever is necessary to reproduce the command (working directory, environment variables, etc). Maybe standard input... (and output for history purposes).
-* Ability to support several i/o modules
-	* Console module
-		* `LayoutManager` to handle widgets layout on the screen (the counterpart of web layout engine in the browser)
-			* Dynamic width support for Table and probably other objects on the screen
-		* Use last line for status() as in apt/apt-pkg/install-progress.cc
-	* Later: web module
-* API/protocol to report the progress
+
+### Pluggability
+
+Ability to support several i/o modules such as terminal (CLI) and web.
+
+### API
+
+Provide API to NGS scripts (and other scripts via CLI) to create/update widgets.
+
+* Example: API/protocol to report the progress
 	* Current task (`Copying mydata.txt to /tmp/`)
 	* Overall progress (`70%` or `File 7 out of 10`)
 	* ETA maybe
-* "Training wheels" - configurable amount of help for beginners (similar to Lynx browser)
-* All objects/widgets must have unique ID to assist cross-session correlation.
 
 ### View / interaction
 
+TODO: Review this section.
+
+* "Training wheels" - configurable amount of help for beginners (similar to Lynx browser)
 * Commands prompt and input area at the bottom
 	* The prompt should be interactive (for example, click on git branch name in prompt -> context menu -> "change branch" -> branches menu -> pick one)
 	* The prompt should be dynamically-updatable (for example would poll something and display result)
@@ -72,6 +86,9 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 	* grouping (including by things like cost)
 
 ### Commands / Processes handling
+
+TODO: Review this section.
+
 * Each process will have its own area on the screen
 * Truncated stdout/stderr: Commands' outputs displayed below the commands up to max N lines then scroll the output in a small window below the command. When there is more output than a human can process - don't display it and suggest saving it to a file (maybe).
 * Option to view full stdout/stderr in a pager
@@ -85,6 +102,8 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 * [later] Underline red/green for existing/non-existing files? Fish shell does it for the commands.
 
 ### Completion
+
+TODO: Review this section.
 
 * Smart completion, context sensitive
 	* Command switches and values
@@ -108,6 +127,8 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 
 ### Terminal integration
 
+TODO: Review this section.
+
 * Bidirectional metadata communications channel with the shell (for iTerm2 integration and possibly others). Most of the points below are rephrased email from George Nachman, creator of [iTerm2](https://www.iterm2.com/).
 	* Check Protocol Buffers
 	* New DCS code to communicate capability of the shell and then switch protocols
@@ -122,7 +143,7 @@ See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bp
 		* Typing a command while a command is running in cooked mode could have a nice UI rather than mixing command output with echoed keystrokes
 		* File transfer between terminal and the shell
 		* Status bar
-		* Semantic history (need to check how relates to [History Design](History-Design.md))
+		* Semantic history (need to check how relates to [History Design](History-Design))
 		* Interactive commands on the objects on the screen
 			* Shell sends context menu for each object (or semantic object type) to the terminal
 			* Terminal sends the shell menu interaction result
