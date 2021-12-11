@@ -22,7 +22,7 @@ Support of the "session" concept - a work on particular task by the operator.
 * Ability to re-play session, step by step, optionally modifying commands.
 * Continuing session after exiting and restarting the shell would be possible
 
-### Reproducability
+### Reproducibility
 
 All operations made via the UI, including mouse operations in GUI _must_ have and display textual representation, allowing: copy / paste / save to a file / send to friend / log in history
 
