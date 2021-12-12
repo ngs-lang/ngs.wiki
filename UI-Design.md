@@ -43,7 +43,7 @@ Provide API to NGS scripts (and other scripts via CLI) to create/update widgets.
 	* Overall progress (`70%` or `File 7 out of 10`)
 	* ETA maybe
 
-### View / Interaction - Gneral
+### View / Interaction - General
 
 TODO: Review this section.
 
@@ -79,13 +79,14 @@ TODO: Review this section.
 	* Current AWS account/profile (open issue - support for multiple)
 	* Current Git repository?
 	* Resource(s) in a cloud?
-* Context widget should have a history (LRU) so that switching to previous context would be easy
+* Context widget should have a history (LRU) so that switching to previous context would be easy. This is per context type history.
 * Bookmarks?
 	* Including to point in the Timeline
 * Copy/paste buffers?
 * Temporary and/or open files?
 * Contexts should have stable/predictable order on the screen
 
+See [Context Design](Context-Design)
 
 ### Visualization Area
 
