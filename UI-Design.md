@@ -43,7 +43,7 @@ Provide API to NGS scripts (and other scripts via CLI) to create/update widgets.
 	* Overall progress (`70%` or `File 7 out of 10`)
 	* ETA maybe
 
-### View / Interaction - Gneral
+### View / Interaction - General
 
 TODO: Review this section.
 
@@ -55,6 +55,8 @@ TODO: Review this section.
 		* Protocol for specifying operations on the interactive data types
 		* Should gracefully degrade when go to file or piped to another program instead of interactive UI
 	* Allow navigation on the screen, choosing operations from a menu for the objects
+	* Allow selection of multiple objects and performing an operation on all of them
+		* The generated code will have a loop or use a facility for parallel execution (contextually derived or user provided which one)
 	* History of operations in context menu - all actions must have textual representation. This enables history.
 	* Interoperability with non-NGS scripts. External programs should be able:
 		* Detect running under NGS
@@ -93,6 +95,7 @@ TODO: Review this section.
 * Visualization area can contain different views. Examples:
 	* Network (EC2 instance -> subnets, VPC)
 	* Security (EC2 instance -> security groups, instance profile)
+	* Relevant CloudWatch graphs
 
 ### Commands Area and Processes handling
 
