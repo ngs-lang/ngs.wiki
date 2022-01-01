@@ -22,7 +22,7 @@ Support of the "session" concept - a work on particular task by the operator.
 * Ability to re-play session, step by step, optionally modifying commands.
 * Continuing session after exiting and restarting the shell would be possible
 
-### Reproducability
+### Reproducibility
 
 All operations made via the UI, including mouse operations in GUI _must_ have and display textual representation, allowing: copy / paste / save to a file / send to friend / log in history
 
@@ -81,13 +81,14 @@ TODO: Review this section.
 	* Current AWS account/profile (open issue - support for multiple)
 	* Current Git repository?
 	* Resource(s) in a cloud?
-* Context widget should have a history (LRU) so that switching to previous context would be easy
+* Context widget should have a history (LRU) so that switching to previous context would be easy. This is per context type history.
 * Bookmarks?
 	* Including to point in the Timeline
 * Copy/paste buffers?
 * Temporary and/or open files?
 * Contexts should have stable/predictable order on the screen
 
+See [Context Design](Context-Design)
 
 ### Visualization Area
 
