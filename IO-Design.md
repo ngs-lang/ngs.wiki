@@ -15,11 +15,16 @@
 
 ## Design
 
-* Global `IO` variable, instance of (what?), encapsulating both input and output.
+* Modeled after [Netty](https://netty.io/), which uses [intercepting filters pattern](https://en.wikipedia.org/wiki/Intercepting_filter_pattern).
+  * Types
+    * `Channel` (and appropriate subtypes)
+    * `ChannelPipeline`
+    * (TBD)
+* Probably: Global `IO` variable, instance of (TBD, probably `Channel`), encapsulating both input and output.
 
 ## TODO
 
-## Maybe Steal Ideas from
+## Resources
 
 * [Netty Channels](https://netty.io/4.1/api/io/netty/channel/package-summary.html)
 * [Java Streams](https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html)
