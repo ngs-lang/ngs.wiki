@@ -18,6 +18,8 @@ Context will be playing one of the central roles in the UI.
       * In read type operations, the resources will be filtered by given tags
       * In write type operations, the resources will be tagged with given tags
     * "AWS lambda function name"
+    * CloudFormation stack
+    * List of AWS services in use (for the profile / account)
   * "git branch" (per directory context)
   * "String". TBD. Copy+paste buffer?
 * Automatically detect contexts. Examples: directory (`cd blah`), environment variables.
