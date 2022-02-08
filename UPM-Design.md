@@ -68,7 +68,7 @@ In no particular order:
 
 * [Regular Expressions](https://en.wikipedia.org/wiki/Regular_expression)
 * [Multiple Dispatch](https://en.wikipedia.org/wiki/Multiple_dispatch)
-* [Perl Grammars](https://docs.raku.org/language/grammars)
+* [Raku Grammars](https://docs.raku.org/language/grammars)
 * [PEG](https://en.wikipedia.org/wiki/Parsing_expression_grammar)
 * [Destructuring assignment](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)
 * [Expect](https://en.wikipedia.org/wiki/Expect)
