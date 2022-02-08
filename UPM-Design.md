@@ -230,6 +230,7 @@ All of the following syntax would be confined to the `// ... //`, thus having mi
 	* Step inside a field (data `{"a": {"b": 1}}`)
 		* maybe `Hash -> "a" -> "b" -> Int`? Would construct `(Hash & {"a": {"b": Int}}`. What's the transformation rule?
 		* maybe CSS selector resembling style, something like `Hash["a"["b"[Int]]]`? Is it even correct? What's the rule? Doesn't look very good. I do like the use of `[...]` to denote going inside the element.
+		* maybe `Hash["a"]["b"][Int]` or `Hash{"a"}{"b"}:Int` -- @rdje
 	* Unnamed captures? Maybe `:elt`? Maybe don't support unnamed captures?
 	* Maybe syntax to indicate top-level (or simpler than find somewhere in the matching tree) access to captures
 
