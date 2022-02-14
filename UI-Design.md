@@ -227,3 +227,7 @@ TODO: List of components. For each: description of the role, API, etc.
 		* `children` - sub-widgets. Note that displaying order of children is independently configurable, somewhat like CSS.
 	* Methods
 		* `render(Widget, ...)`. Parameters TBD. Candidates: `constraints` (for dimensions etc), `target` (for ), `context`. Returns target-specific data structure. For a terminal that would be the text lines for example. The output might be even more specific depedending on for example whether ther terminal supports UTF-8.
+
+## Resources
+
+* https://github.com/dankamongmen/notcurses - a library facilitating complex TUIs on modern terminal emulators
