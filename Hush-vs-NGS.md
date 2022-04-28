@@ -85,6 +85,7 @@ dictionary = {
     'greet': { echo("hello!") }
 }
 assert(dictionary, {"age": 20, "height": 150})
+dictionary::greet()
 ```
 
 ## Control Flow and Functions
