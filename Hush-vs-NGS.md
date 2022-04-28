@@ -189,7 +189,7 @@ parsed_output = ``...`` (parses for example JSON)
 
 Consistent with the rest of the language, NGS throws exception on errors.
 
-Note that errors are not one-to-one with non-zero exit code. `grep` for example returns 1 if nothing is found. That's `false` in boolean context in NGS but it's not an exceptions.
+Note that errors are not one-to-one with non-zero exit code. `grep` for example returns 1 if nothing is found. That's `false` in boolean context in NGS but it's not an exception.
 
 For unknown commands, non-zero exit code is an exception but override is easy: `$(ok:[0,1,4] my_command)` - lists the exit codes which would not throw an exception.
 
