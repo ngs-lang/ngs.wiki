@@ -42,7 +42,7 @@ std.assert(array[0] == 3)
 
 NGS:
 
-The commas and the end of line, separating the elements, are optional.
+The commas at the end of line, separating the elements, are optional.
 
 ```
 array = [
