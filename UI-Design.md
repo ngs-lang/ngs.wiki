@@ -227,3 +227,32 @@ TODO: List of components. For each: description of the role, API, etc.
 		* `children` - sub-widgets. Note that displaying order of children is independently configurable, somewhat like CSS.
 	* Methods
 		* `render(Widget, ...)`. Parameters TBD. Candidates: `constraints` (for dimensions etc), `target` (for ), `context`. Returns target-specific data structure. For a terminal that would be the text lines for example. The output might be even more specific depedending on for example whether ther terminal supports UTF-8.
+
+## Resources
+
+### Terminal Libraries / Applications
+
+* https://github.com/dankamongmen/notcurses - a library facilitating complex TUIs on modern terminal emulators with image support (sixel, Kitty).  Very fast sixel encoder.  C + bindings to others
+* https://github.com/hpjansson/chafa - a tool and library that can convert images into either Unicode pictures or terminal image formats (sixel, iTerm2, Kitty).  Very fast sixel encoder.  C
+* https://github.com/libsixel/libsixel - libsixel, a library for encoding/decoding sixel images, with good support on real hardware terminals.  Fast sixel encoder.  C + bindings to others
+
+### Terminals
+
+These terminals have good working image support with either sixel or iTerm2 image formats.  (Kitty images are only supported by kitty and wezterm, and as of February 2022 do not always behave the same way.)
+
+* [xterm](https://invisible-island.net/xterm/) - X11 - Linux
+* [contour](https://github.com/contour-terminal/contour) - OpenGL - Linux, OS/X, Windows
+* [foot](https://codeberg.org/dnkl/foot) - Wayland - Linux, OS/X, Windows
+* [mintty](https://github.com/mintty/mintty) - Windows
+* [mlterm](http://mlterm.sourceforge.net/) - X11 - Linux + others
+* [RLogin](https://github.com/kmiya-culti/RLogin) - Windows
+* [wezterm](https://wezfurlong.org/wezterm/) - OpenGL - Linux, OS/X, Windows
+* [xterm-addon-image](https://github.com/jerch/xterm-addon-image) - Javascript, adds sixel image support to [xterm.js](https://xtermjs.org/)
+
+### Widget Examples
+
+* https://github.com/urwid/urwid - Python, licensed LGPL v2.1 or later
+* https://github.com/gcla/gowid - Go, licensed MIT
+* https://github.com/gansm/finalcut - C++, licensed LGPL v3 or later
+* https://github.com/migueldeicaza/gui.cs - C#, licensed MIT
+* https://gitlab.com/AutumnMeowMeow/jexer - Java, licensed MIT
