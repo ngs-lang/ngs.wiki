@@ -56,3 +56,7 @@ ns {
 }
 
 ```
+
+## Related Issues
+
+* https://github.com/ngs-lang/ngs/issues/37 - Make mode
