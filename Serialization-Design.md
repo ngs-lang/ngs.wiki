@@ -17,7 +17,7 @@ All values except for strings are little endian.
 
 Overall layout:
 
-* The string `NGS-SERIALIZED--`. (two dots are padding to 16 buytes)
+* The string `NGS-SERIALIZED--`. (two dots are padding to 16 bytes)
 * Format version - 2 bytes int with value 1
 * Any amount of type-meta-length-value
 	* Format
@@ -56,7 +56,7 @@ Overall layout:
 	* JSON will be used
 	* JSON parts will be easily extractable
 	* JSON parts will convey information that is of interest to external tools: the main data.
-	* Easily extractable JSON parts will not convey information that is of interest mostly no NGS, such as types and view options.
+	* Easily extractable JSON parts will not convey information that is of interest mostly to NGS, such as types and view options.
 * For forward and backward compatibility
 	* Each metadata item (key-value pair) will be classified into one of the following categories, specifying behaviour of an unserializer that doesn't know how to handle the item.
 		* "error" - unserializer must know how to process the given item, otherwise it's an error.
@@ -73,3 +73,35 @@ Overall layout:
 * Network friendliness (frames)
 * `echo()` on non-tty will output serialized data?
 * Track/keep all commands that were involved in creation of the data?
+
+## JSON serialization for UI
+
+Note: this section is not related to the sections above and is motivated by the urgent need for serialization for communicating with UI and is probably not that well thought through.
+
+### Top Level
+
+```json
+{
+  "ngs-serialization": "0.1",
+  "data": ...
+}
+```
+
+### An Object
+
+```json
+{
+  "type": "UNIQUE-TYPE",
+  "id": "UNIQUE-ID",
+  "fields": {...},
+  "items": [...],
+  "value": ...
+}
+```
+
+* `type` - `ngs:type:ngs-lang.org/types/xxx` (the resource at the URL does not have to exist)
+* `id` - `ngs:id:1:random-id` (version `1` of ids is purely random globally unique id)
+* Only one of `fields`, `items`, or `value` can be present. For some types, both can be omitted.
+    * `fields` is used for map/hash-like objects
+    * `items` is used for list/array-like objects
+    * `value` is used for scalars such as numbers, booleans, strings
