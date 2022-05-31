@@ -74,7 +74,7 @@ Overall layout:
 * `echo()` on non-tty will output serialized data?
 * Track/keep all commands that were involved in creation of the data?
 
-## JSON serialization for UI
+## JSON Serialization for UI
 
 Note: this section is not related to the sections above and is motivated by the urgent need for serialization for communicating with UI and is probably not that well thought through.
 
