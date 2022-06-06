@@ -16,7 +16,7 @@ Widgets should have unambigous references to the underlying objects they represe
 ### Chains
 
 * A chain is a sequence of operations to accomplish a task.
-* A chain carries semantic meaning.
+* A chain carries semantic meaning (each step carries semantic meaning too).
 * A chain is constructed by recording user interaction with the widgets.
 * Code can (and should) be generated from a chain.
 
@@ -32,6 +32,13 @@ Sample chain:
 * Select resource with logical name `AuthLambda`
 * Go to the selected Lambda logs
 * Tail the logs (all log groups `aws logs tail $LOG_GROUP --follow`)
+
+Sample chain steps:
+
+* Select the only AWS VPC where IsDefault is `true`
+* Select the only AWS EC2 instance tagged `Name=ilya-01`
+* Select the most recently launched AWS EC2 instance
+* Follow all security groups of an AWS EC2 instance
 
 ### Session
 
