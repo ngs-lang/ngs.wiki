@@ -39,6 +39,7 @@ Sample chain steps:
 * Select the only AWS EC2 instance tagged `Name=ilya-01`
 * Select the most recently launched AWS EC2 instance
 * Follow all security groups of an AWS EC2 instance
+* Show CloudFormation responsible for a resource following the `aws:cloudformation:stack-name` tag
 
 ### Session
 
