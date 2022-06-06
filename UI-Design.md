@@ -10,8 +10,28 @@ All visible objects on the screen (widgets) should carry semantic information wi
 
 Widgets should have unambigous references to the underlying objects they represent. For example, for EC2 instance that would be AWS account id + region + instance id. ARN format would probably be good for interoperability.
 
-* Sharing a widget with another person should be possible (more about this in [Timeline Design - Sharing](Timeline-Design#Sharing)
+* Sharing a widget with another person should be possible (more about this in [Timeline Design - Sharing](Timeline-Design#Sharing))
 * All objects/widgets must have unique ID to assist cross-session correlation.
+
+### Chains
+
+* A chain is a sequence of operations to accomplish a task.
+* A chain carries semantic meaning.
+* A chain is constructed by recording user interaction with the widgets.
+* Code can (and should) be generated from a chain.
+
+Sample chain:
+
+* List AWS profiles
+* Select profile `experiments` (Context)
+* List AWS (enabled) regions of the profile
+* Select `eu-central-1` region (Context)
+* List CloudfFormation stacks in the region
+* Select CloudfFormation stack named `ilya-dev`
+* List resources in the stack
+* Select resource with logical name `AuthLambda`
+* Go to the selected Lambda logs
+* Tail the logs (all log groups `aws logs tail $LOG_GROUP --follow`)
 
 ### Session
 
