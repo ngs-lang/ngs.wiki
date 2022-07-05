@@ -19,6 +19,8 @@ Widgets should have unambigous references to the underlying objects they represe
 * A chain carries semantic meaning (each step carries semantic meaning too).
 * A chain is constructed by recording user interaction with the widgets.
 * Code can (and should) be generated from a chain.
+  * The UI should try to detect high level patterns
+    * Example: detect CDK L2 Constructs
 
 Sample chain:
 
@@ -55,8 +57,9 @@ Support of the "session" concept - a work on particular task by the operator.
 All operations made via the UI, including mouse operations in GUI _must_ have and display textual representation, allowing: copy / paste / save to a file / send to friend / log in history
 
 * All widgets displayed in the UI must be results of commands with textual representation
-	* Example: if a user sorts a table using the UI, a command must be generated and run to display the sorted results
-	* All widgets must carry with them the commands that generated them. More specifically a history entry which includes whatever is necessary to reproduce the command (working directory, environment variables, etc). Maybe standard input... (and output for history purposes).
+    * Example: if a user sorts a table using the UI, a command must be generated and run to display the sorted results
+    * All widgets must carry with them the commands that generated them. More specifically a history entry which includes whatever is necessary to reproduce the command (working directory, environment variables, etc). Maybe standard input... (and output for history purposes).
+    * In addition to textual representation, it's probably beneficial to keep semantic structured data about the selection/action event
 
 ### Pluggability
 
