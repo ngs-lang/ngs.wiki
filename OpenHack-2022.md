@@ -38,6 +38,10 @@ The programming language is quite useful. There are some improvements that I wou
 
 I invite you to be part of this future. The potential of this project is to change forever how DevOps interact with computers... and it's about damn time to do that!
 
+## Contributing to Next Generation Shell
+
+I'm tagging some issues that I feel are good candidates with [OpenHack](https://github.com/ngs-lang/ngs/labels/OpenHack2022) but feel free to work on other issues or even suggest something else.
+
 # Contributing to Open Source
 
 To prevent rejection of your contributions, which can be frustrating, understand first what's expected exactly. Talk to other project members when not sure about how to proceed with a contribution.
