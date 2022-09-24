@@ -40,7 +40,7 @@ I invite you to be part of this future. The potential of this project is to chan
 
 ## Contributing to Next Generation Shell
 
-I'm tagging some issues that I feel are good candidates with [OpenHack](https://github.com/ngs-lang/ngs/labels/OpenHack2022) but feel free to work on other issues or even suggest something else.
+I'm tagging some issues that I feel are good candidates with [OpenHack2022](https://github.com/ngs-lang/ngs/labels/OpenHack2022) but feel free to work on other issues or even suggest something else.
 
 # Contributing to Open Source
 
