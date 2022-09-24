@@ -1,5 +1,3 @@
-# OpenHack 2022
-
 This is "OpenFriday communication" page, describing the project and motivating to pick it for the OpenHack 2022 hackathon.
 
 # About Me
