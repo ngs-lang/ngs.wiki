@@ -14,7 +14,19 @@ I've, started my professional career in 2001. While officially being a programme
 
 # The Project
 
-Goal: ease the suffering of fellow DevOps world-wide.
+## Purpose and Overview
+
+Ease the suffering of fellow DevOps world-wide.
+
+* Scripting language that is better than alternatives (bash / general purpose languages).
+  * Better syntax and error handling than shells
+  * Structured data, which mainstream shells lack
+  * Domain specific syntax and standard library which general purpose languages lack
+* UI which does not ignore what happened in the last few decades (as opposed to other shells)
+  * The "novel" idea is to interact with what's on the screen. Telegram - teletype - terminal emulator: all treat the output as paper but there is no reason to do that anymore.
+  * The screen should display semantically meaningful objects, not plain text.
+
+## Background
 
 I was using bash and Python when I noticed (through suffering) that DevOps actually don't have a good programming language for the tasks at hand. Typically, in use are bash and Python/Ruby/Go/etc. bash lacks support for structured data ([JQ is a symptom](https://ilya-sher.org/2018/09/10/jq-is-a-symptom/)), the error handling and syntax are quite bad. Python and friends are general purpose languages and therefore are not concise/ergonomic for the typical tasks. Want a programming language which is both modern and for DevOps? You are out of luck. Next Generation Shell tries to fix that by filling the niche. More at [bash or Python? The Square Pegs and a Round Hole Situation](https://ilya-sher.org/2020/10/31/bash-or-python-the-square-pegs-and-a-round-hole-situation/)
 
