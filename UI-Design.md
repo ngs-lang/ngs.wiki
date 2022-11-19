@@ -190,6 +190,13 @@ TODO: Review this section.
 ## Ideas
 
 * UI representation of a job. A map with all involved processes, their open files, sockets, pipes, resource usage (CPU, disk, network), process running time, accumulative CPU time, ...
+* Groups of resources
+  * Groups of resources defined by predicate
+  * Select groups of resources. Examples
+    * All resources of a CloudFormation stack
+    * Equivalent resources in another stack/az/region/account
+    * Having same type of relation to another resource: same IAM role, on same subnet, in same VPC, etc
+  * Compare groups of resources
 
 ### Terminal integration
 
