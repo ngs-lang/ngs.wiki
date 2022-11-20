@@ -53,6 +53,60 @@ Links to help should be provided. Examples:
 
 It should be easy to "instanciate" a set of commands and "play" them one by one, stopping between the commands to check that everything is OK. Maybe just run the commands sequentially until failure and provide a way to resume from that point, after manually fixing the problem. TODO: sketch.
 
-## Design
+## Design (WIP)
 
-Each Timeline will have it's own unique ID. This will assist sharing, etc.
+Each Timeline will have its own unique ID. This will assist sharing, etc.
+
+### Timeline type
+
+Contains ordered list of `TimelineItem`.
+
+#### Fields
+
+* `id` - unique id, format `tl-YYYYMMDD-rrrrrrrrrr` (`r` - random small letter)
+* `name`
+* `_items` - `Arr` of `TimelineItem`
+
+#### Methods
+
+* `Arr`-like methods
+  * `push(Timeline, TimelineItem)` - add TimelineItem (automatically at correct position)
+  * `len(Timeline)`
+  * `[](Timeline)`
+  * `each(Timeline, Fun)`
+  * `map(Timeline, Fun)`
+
+
+### TimelineItem type
+
+Anything that can be present on the timeline
+
+#### Fields
+
+* `id` - unique id, format `tli-YYYYMMDD-rrrrrrrrrr` (`r` - random small letter)
+* `start_time` - unix timestamp
+* `end_time` - unix timestamp
+* (maybe) `last_activity_time` - unix timestamp
+* `name` - semantically meaningful name
+
+#### Methods
+
+### NoteTimelineItem type
+
+Inherits `TimelineItem`.
+
+### ProcessTimelineItem type
+
+Inherits `TimelineItem`.
+
+#### Fields
+
+* `status` - enum: starting, running, paused, finished, failed
+
+### UnixProcessTimelineItem type
+
+Inherits `TimelineItem` (Don't think it would have much in common with `ProcessTimelineItem`).
+
+#### Fields
+
+* `pid`
