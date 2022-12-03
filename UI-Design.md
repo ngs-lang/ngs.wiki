@@ -274,6 +274,7 @@ TODO: List of components. For each: description of the role, API, etc.
 * https://github.com/hpjansson/chafa - a tool and library that can convert images into either Unicode pictures or terminal image formats (sixel, iTerm2, Kitty).  Very fast sixel encoder.  C
 * https://github.com/libsixel/libsixel - libsixel, a library for encoding/decoding sixel images, with good support on real hardware terminals.  Fast sixel encoder.  C + bindings to others
 * https://github.com/Xfennec/progress - progress - Coreutils Progress Viewer
+* https://github.com/dspinellis/pmonitor - monitor a job's progress
 
 ### Terminals
 
