@@ -389,3 +389,87 @@ args = args.rejectk(Pfx('_'))
 ```
 args .= rejectk(Pfx('_'))
 ```
+
+# objectsAreSame()
+
+Custom comparison of two data structures.
+
+## TypeScript
+
+Source: https://github.com/iasql/iasql-engine/blob/ef5968c4833ce46170042824d517903e8d3de8cf/src/services/aws-diff.ts
+
+```typescript
+// Returns true if the objects are the same, and false if they aren't
+export function objectsAreSame(obj1: any = {}, obj2: any = {}): boolean {
+  // One is array of a single string and the other is string
+  if (isStringArray(obj1) && obj1.length === 1 && isString(obj2)) return obj1[0] === obj2;
+  if (isStringArray(obj2) && obj2.length === 1 && isString(obj1)) return obj2[0] === obj1;
+
+  // Both are array of strings
+  if (isStringArray(obj1) && isStringArray(obj2)) {
+	if (obj1.length !== obj2.length) return false;
+	obj1.sort();
+	obj2.sort();
+	return obj1.every((element, i) => element === obj2[i]);
+  }
+
+  // From https://stackoverflow.com/questions/44792629/how-to-compare-two-objects-with-nested-array-of-object-using-loop
+  let same =
+	Object.keys(obj1).filter(key => obj1[key] !== undefined).length ===
+	Object.keys(obj2).filter(key => obj2[key] !== undefined).length;
+  if (!same) return same;
+
+  for (const key of Object.keys(obj1)) {
+	if (isObject(obj1[key])) {
+	  same = objectsAreSame(obj1[key], obj2[key]);
+	} else {
+	  if (obj1[key] !== obj2[key]) {
+		same = false;
+	  }
+	}
+
+	if (!same) break;
+  }
+  return same;
+}
+
+// Helper functions (not needed in NGS version)
+
+function isStringArray(obj: unknown): obj is string[] {
+  return Array.isArray(obj) && obj.every(isString);
+}
+
+export function isString(obj: unknown): obj is string {
+  return typeof obj === 'string';
+}
+```
+
+## NGS
+
+Note: remember that method lookup goes from bottom to top. This means that the top of the original function is at the bottom of NGS version.
+
+```
+F objectsAreSame(a, b) a == b  # Potentially called from objectsAreSame(a:Hash, b:Hash)
+
+F objectsAreSame(a:Hash, b:Hash) {
+	# null is used below because NGS has no "undefined"
+	a.rejectv(null).len() != b.rejectv(null).len() returns false
+	a.all(F(k, v) {
+		objectsAreSame(v, b[k])
+	})
+}
+
+# Note: `isStringArray()` call is not needed in NGS because:
+# (1) The array check is performed when matching the arguments with parameters.
+# (2) The check that each element is a string is short enough to be left in place and not to factor out: my_arr.all(Str)
+F objectsAreSame(a:Arr, b:Arr) {
+	guard a.all(Str) and b.all(Str)
+	a.len() != b.len() returns false
+	a.sort() == b.sort()
+}
+
+F objectsAreSame(a:Arr, b:Str) a == [b]
+F objectsAreSame(a:Str, b:Arr) [a] == b
+```
+
+It seems like `==` semantics in NGS allows for shorter code: `==` does element-wise comparison for arrays. In JavaScript, when comparing arrays (JavaScript `Object`s) will only [return true for the same object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality). 
