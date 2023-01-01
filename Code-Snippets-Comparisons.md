@@ -472,4 +472,4 @@ F objectsAreSame(a:Arr, b:Str) a == [b]
 F objectsAreSame(a:Str, b:Arr) [a] == b
 ```
 
-It seems like `==` semantics in NGS allows for shorter code: `==` does element-wise comparison for arrays. In JavaScript, when comparing arrays (JavaScript `Object`s) will only [return true for the same object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality). 
+It seems like `==` semantics in NGS allows for shorter code: `==` does element-wise comparison for arrays. In JavaScript, when comparing arrays (JavaScript `Object`s) will only [return true for the same object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality).
