@@ -173,6 +173,7 @@ TODO: Review this section.
 
 TODO: Review this section.
 
+* Each piece of information (widget and others) must have priority associated with it. This will allow displaying above a threshold and "sticky" display for very important information.
 * Smart completion, context sensitive
 	* Command switches and values
 	* Complete objects (file names, urls, etc) depending on context.
