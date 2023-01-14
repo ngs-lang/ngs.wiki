@@ -173,7 +173,6 @@ TODO: Review this section.
 
 TODO: Review this section.
 
-* Each piece of information (widget and others) must have priority associated with it. This will allow displaying above a threshold and "sticky" display for very important information.
 * Smart completion, context sensitive
 	* Command switches and values
 	* Complete objects (file names, urls, etc) depending on context.
@@ -192,6 +191,7 @@ TODO: Review this section.
 
 ## Ideas
 
+* Each piece of information (widget and others) must have priority associated with it. This will allow displaying above a threshold and "sticky" display for very important information.
 * UI representation of a job. A map with all involved processes, their open files, sockets, pipes, resource usage (CPU, disk, network), process running time, accumulative CPU time, ...
 * Groups of resources
   * Groups of resources defined by predicate
