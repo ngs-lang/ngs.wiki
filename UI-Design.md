@@ -200,6 +200,10 @@ TODO: Review this section.
     * Equivalent resources in another stack/az/region/account
     * Having same type of relation to another resource: same IAM role, on same subnet, in same VPC, etc
   * Compare groups of resources
+* "limits" view
+* "compliance" view
+* CloudTrail as a source for Timeline
+
 
 ### Terminal integration
 
