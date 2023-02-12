@@ -203,6 +203,7 @@ TODO: Review this section.
 * "limits" view
 * "compliance" view
 * CloudTrail as a source for Timeline
+* Popup preview of objects on hover, like Wikipedia does
 
 
 ### Terminal integration
