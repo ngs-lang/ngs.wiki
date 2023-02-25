@@ -61,6 +61,12 @@ Maybe: ability to display several timelines at once. Use case accident analysis 
 
 There should be a convenient way (UI-wise) to see all occurrences of a widget which displays the exact same information but at different times. Maybe a "history" button or horizontal scrolling.
 
+### Bookmarks and Annotations
+
+One should be able to add bookmarks at any point in time. Annotation is just a textual comment. Bookmark is the same but references (attached to) a widget.
+
+To consider: groups or trees for both bookmarks and annotations.
+
 ## Design (WIP)
 
 Each Timeline will have its own unique ID. This will assist sharing, etc.
