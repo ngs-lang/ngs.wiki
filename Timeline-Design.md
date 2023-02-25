@@ -51,7 +51,11 @@ Links to help should be provided. Examples:
 
 ### Playbooks
 
-It should be easy to "instanciate" a set of commands and "play" them one by one, stopping between the commands to check that everything is OK. Maybe just run the commands sequentially until failure and provide a way to resume from that point, after manually fixing the problem. TODO: sketch.
+It should be easy to "instantiate" a set of commands and "play" them one by one, stopping between the commands to check that everything is OK. Maybe just run the commands sequentially until failure and provide a way to resume from that point, after manually fixing the problem. TODO: sketch.
+
+### Display Several Timelines
+
+Maybe: ability to display several timelines at once. Use case accident analysis after the fact, when you want to see at one place what everybody has seen and what they did.
 
 ## Design (WIP)
 
