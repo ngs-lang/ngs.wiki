@@ -57,6 +57,10 @@ It should be easy to "instantiate" a set of commands and "play" them one by one,
 
 Maybe: ability to display several timelines at once. Use case accident analysis after the fact, when you want to see at one place what everybody has seen and what they did.
 
+### Same Widget Timeline
+
+There should be a convenient way (UI-wise) to see all occurrences of a widget which displays the exact same information but at different times. Maybe a "history" button or horizontal scrolling.
+
 ## Design (WIP)
 
 Each Timeline will have its own unique ID. This will assist sharing, etc.
