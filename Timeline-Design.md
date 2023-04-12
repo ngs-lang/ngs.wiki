@@ -71,6 +71,8 @@ To consider: groups or trees for both bookmarks and annotations.
 
 Each Timeline will have its own unique ID. This will assist sharing, etc.
 
+Maybe: Each Timeline Item will have its own globally unique ID, to assist sharing and correlating.
+
 ### Timeline type
 
 Contains ordered list of `TimelineItem`.
