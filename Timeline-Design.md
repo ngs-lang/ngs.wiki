@@ -38,7 +38,9 @@ It should be of course clear in that mixed view what's the source of any given e
 
 ### Tagging
 
-Ability to tag any object. (maybe; need to see use cases)
+* Tag any object
+* Filter by tags
+* Search by tags
 
 ### Integrations
 
