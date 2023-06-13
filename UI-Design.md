@@ -12,6 +12,16 @@ Widgets should have unambigous references to the underlying objects they represe
 
 * Sharing a widget with another person should be possible (more about this in [Timeline Design - Sharing](Timeline-Design#Sharing))
 * All objects/widgets must have unique ID to assist cross-session correlation.
+* The objects will have misc. semantic information to allow plugins to provide functionality on different semantic layers:
+  * Attributes
+  * Type of the object (ex: `AWS::CodePipeline::Pipeline`, exact format TBD)
+  * Field-of-object: id, type, field, relation_type (ex: `AWS::EC2::Instance`, field `VpcId`, rel `contained_in`)
+  * Command that was used to obtain (ref and/or argv, ex: \[aws,ec2,describe-instances\] or something more semantically meaningful)
+  * Context
+  * Chain
+  * ...
+* Objects will have defined and exposed schema
+* Make sure there is full separation between the data and presentation. 
 
 ### Chains
 
@@ -157,6 +167,7 @@ TODO: Review this section.
 	* Truncated stdout/stderr: Commands' outputs displayed below the commands up to max N lines then scroll the output in a small window below the command. When there is more output than a human can process - don't display it and suggest saving it to a file (maybe).
 	* Option to view full stdout/stderr in a pager
 	* Ability to mark "seen until here" in output, similar to pressing enter several times in a terminal while a command is running.
+    * Preferred fields order in the output (defaults to "smart" order)
 * Provide good feedback. In GUI for example, this can be green / red icon near a completed command to show exit status. Tweaking prompt to include such info or typing `echo $?` all the time is not what I dream about.
 	* External, unaware programs:
 		* Easy way to write hooks that will provide additional information about running process, such as progress.
