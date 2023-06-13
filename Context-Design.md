@@ -29,6 +29,7 @@ Context will be playing one of the central roles in the UI.
   * AWS profile -> AWS account number
   * `cd relative_dir` -> absolute dir (not sure actually good for sharing)
 * UI specific context such as theme?
+* It should be possible to share context.
 
 ## Open Issues
 
