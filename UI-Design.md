@@ -21,6 +21,9 @@ Widgets should have unambigous references to the underlying objects they represe
   * Chain
   * ...
 * Objects will have defined and exposed schema
+* Plugins should be able to provide additional fields for each kind of object.
+  * Ex: CodePipeline was created by you (the user).
+  * Ex: Commit was authored by you
 * Make sure there is full separation between the data and presentation. 
 
 ### Chains
@@ -72,7 +75,7 @@ All operations made via the UI, including mouse operations in GUI _must_ have an
     * All widgets must carry with them the commands that generated them. More specifically a history entry which includes whatever is necessary to reproduce the command (working directory, environment variables, etc). Maybe standard input... (and output for history purposes).
     * In addition to textual representation, it's probably beneficial to keep semantic structured data about the selection/action event
 
-### Pluggability
+### UI Pluggability
 
 Ability to support several i/o modules such as terminal (CLI) and web.
 
@@ -140,6 +143,8 @@ Programs that show unsolicited information should be called "Timeline Contributo
 	* Current directory
 	* Current AWS account/profile (open issue - support for multiple)
       * Thought: menu -> [get-caller-identity](https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html) (or automatically)
+    * AWS STS assume role (minds the expiration)
+    * AWS tags - to narrow down any listing of AWS resources to resources with specific tags
 	* Current Git repository?
 	* Resource(s) in a cloud?
     * Jetbrains project context (so menu -> open in Jetbrains)?
@@ -183,14 +188,18 @@ TODO: Review this section.
   * Expanded view (on the right presumably) shows past and future subprocesses.
 * Not to block, allow typing next commands even if previous command is still running
 	* By default, consider commands related and only queue next commands but do not execute
-	* Upon successfull completion of a command, execution of the next one starts
-	* If an error occures, pending commands are blocked, until the user resolves the situation and reruns them
+	* Upon successful completion of a command, execution of the next one starts
+	* If an error occurs, pending commands are blocked, until the user resolves the situation and reruns them
 	* There should be an option not to queue the newly entered command but to start the execution immediately
 * Output
 	* Truncated stdout/stderr: Commands' outputs displayed below the commands up to max N lines then scroll the output in a small window below the command. When there is more output than a human can process - don't display it and suggest saving it to a file (maybe).
 	* Option to view full stdout/stderr in a pager
 	* Ability to mark "seen until here" in output, similar to pressing enter several times in a terminal while a command is running.
-    * Preferred fields order in the output (defaults to "smart" order)
+	* Preferred fields order in the output (defaults to "smart" order)
+	* Output should contain as much meta-information as possible
+		* Ex: from which low level command each piece of information came from.
+        * Ex: JSON path / jq expression / NGS expression to get to the element you are hovering over
+
 * Provide good feedback. In GUI for example, this can be green / red icon near a completed command to show exit status. Tweaking prompt to include such info or typing `echo $?` all the time is not what I dream about.
 	* External, unaware programs:
 		* Easy way to write hooks that will provide additional information about running process, such as progress.
