@@ -1,5 +1,3 @@
-# Hush vs NGS
-
 Focusing on differences, skipping aspects which are similar.
 
 ## Type System
