@@ -25,6 +25,7 @@ Context will be playing one of the central roles in the UI.
   * "Filters". Per type default filters.
   * "Columns". Per type columns to display.
   * "Aliases"
+  * "Objects of Interest". Objects to watch and notify about changes automatically.
 * Automatically detect contexts. Examples: directory (`cd blah`), environment variables.
 * Per-directory contexts (roughly `.env` functionality)
 * Facility to create new contexts. Example: Creating context of type "AWS profile" will include modifying the configuration file.
@@ -33,6 +34,7 @@ Context will be playing one of the central roles in the UI.
   * `cd relative_dir` -> absolute dir (not sure actually good for sharing)
 * UI specific context such as theme?
 * It should be possible to share context.
+* TBD: combining contexts, possibly hierarchical
 
 ## Open Issues
 
