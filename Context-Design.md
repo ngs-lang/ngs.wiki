@@ -22,6 +22,9 @@ Context will be playing one of the central roles in the UI.
     * List of AWS services in use (for the profile / account)
   * "git branch" (per directory context)
   * "String". TBD. Copy+paste buffer?
+  * "Filters". Per type default filters.
+  * "Columns". Per type columns to display.
+  * "Aliases"
 * Automatically detect contexts. Examples: directory (`cd blah`), environment variables.
 * Per-directory contexts (roughly `.env` functionality)
 * Facility to create new contexts. Example: Creating context of type "AWS profile" will include modifying the configuration file.
