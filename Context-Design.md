@@ -22,9 +22,10 @@ Context will be playing one of the central roles in the UI.
     * List of AWS services in use (for the profile / account)
   * "git branch" (per directory context)
   * "String". TBD. Copy+paste buffer?
-  * "Filters". Per type default filters.
-  * "Columns". Per type columns to display.
-  * "Sorting". Per type sorting.
+  * View settings
+    * "Filters". Per type default filters.
+    * "Columns". Per type columns to display.
+    * "Sorting". Per type sorting.
   * "Aliases"
   * "Objects of Interest". Objects to watch and notify about changes automatically.
   * "Plugins". Per plugin enabled/disabled and settings.
