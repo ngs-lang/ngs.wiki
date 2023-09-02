@@ -26,6 +26,7 @@ Context will be playing one of the central roles in the UI.
   * "Columns". Per type columns to display.
   * "Aliases"
   * "Objects of Interest". Objects to watch and notify about changes automatically.
+  * "Plugins". Per plugin enabled/disabled and settings.
 * Automatically detect contexts. Examples: directory (`cd blah`), environment variables.
 * Per-directory contexts (roughly `.env` functionality)
 * Facility to create new contexts. Example: Creating context of type "AWS profile" will include modifying the configuration file.
