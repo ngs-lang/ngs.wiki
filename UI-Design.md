@@ -1,6 +1,8 @@
 # UI Software Design
 
-See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bpu4thVNo
+This is more of a technical / brain-dump document. For more coherent description of identified problems with UIs of other shells and the vision for the solution in NGS see [UI in NGS](https://blog.ngs-lang.org/2023/09/30/ui-in-ngs/) blog post.
+
+See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bpu4thVNo (very dated).
 
 ## Requirements
 
