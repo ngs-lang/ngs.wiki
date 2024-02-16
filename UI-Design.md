@@ -2,6 +2,14 @@
 
 This is more of a technical / brain-dump document. For more coherent description of identified problems with UIs of other shells and the vision for the solution in NGS see [UI in NGS](https://blog.ngs-lang.org/2023/09/30/ui-in-ngs/) blog post.
 
+## Shells' UI Problem
+
+Current shells as well as proposed alternatives treat UI as if nothing happened since the 70-s. The UI is stuck in telegraph-like communication paradigm: send text - receive text. It's not a coincidence; it's a historical development. The time to rethink the UI was at 1976, but I guess now is the second-best time. Watch the 15 minutes for more details about what's wrong and how NGS is solving that.
+
+[![Unix shell - We can do better now](https://img.youtube.com/vi/J4_DGkKGWIo/0.jpg)](https://youtu.be/J4_DGkKGWIo)
+
+## Old Demo
+
 See screencast of `small-poc` is on youtube: http://www.youtube.com/watch?v=T5Bpu4thVNo (very dated).
 
 ## Requirements
