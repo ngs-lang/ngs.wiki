@@ -473,3 +473,51 @@ F objectsAreSame(a:Str, b:Arr) [a] == b
 ```
 
 It seems like `==` semantics in NGS allows for shorter code: `==` does element-wise comparison for arrays. In JavaScript, when comparing arrays (JavaScript `Object`s) will only [return true for the same object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality).
+
+# mergePrincipal() - from AWS CDK
+
+Values from `source` hash are merged into corresponding array value in `target` hash. Handles missing keys in `target` and arrays and scalars in `source`.
+
+
+## TypeScript
+
+Original: https://github.com/aws/aws-cdk/blob/efbe6debaf1ccebbcd884912ccb38cb13a989061/packages/aws-cdk-lib/aws-iam/lib/util.ts#L70-L97
+
+```typescript
+
+export function mergePrincipal(target: { [key: string]: string[] }, source: { [key: string]: string[] }) {
+  const sourceKeys = Object.keys(source);
+  const targetKeys = Object.keys(target);
+
+  // *** Removed part which was not clear ***
+
+  for (const key of sourceKeys) {
+    target[key] = target[key] ?? [];
+
+    let value = source[key];
+    if (!Array.isArray(value)) {
+      value = [value];
+    }
+
+    target[key].push(...value);
+  }
+
+  return target;
+}
+```
+
+## NGS
+
+```
+F mergePrincipal(target:Hash, source:Hash) {
+	source.each(F(key, value) {
+		target.dflt(key, []).push_all(value.ensure(Arr))
+	})
+	target
+}
+```
+
+* `dflt()` sets a value for the key if it's not present, returning either the original value or the new one
+* `ensure()` converts the data, if necessary, making minimal changes, to match the given pattern. In our case, the pattern is the array type so `scalar` becomes `[scalar]`.
+
+`echo(mergePrincipal({'a': [1]}, {'a': 2, 'b': 3, 'c': [4,5]}))` gives `{a=[1,2], b=[3], c=[4,5]}`
