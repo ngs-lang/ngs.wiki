@@ -235,6 +235,10 @@ TODO: Review this section.
 
 ## Ideas
 
+* In a table, each cell can have the following uses (others too?) :
+  * Serve as filter for the list of the objects displayed in the table
+  * Serve as navigation to another type of object
+* Table columns can have suggestions for filtering. Ex: EC2 - latest launched, CodePipeline - failed status, CodePipeline - in progress.
 * Each piece of information (widget and others) must have priority associated with it. This will allow displaying above a threshold and "sticky" display for very important information.
 * UI representation of a job. A map with all involved processes, their open files, sockets, pipes, resource usage (CPU, disk, network), process running time, accumulative CPU time, ...
 * Groups of resources
