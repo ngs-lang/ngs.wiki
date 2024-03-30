@@ -8,7 +8,7 @@ TODO: elaborate about chains and their construction.
 
 ## The Problem
 
-The shell has a CLI problem: the shell continues to use the CLI until this day while everything else switched to more productive interfaces that use the whole screen and allow interactions with objects on the screen. In the case of the shell, that would be outputs of programs.
+The shell has a CLI problem: the shell continues to use the CLI until this day while everything else switched to more productive interfaces that use the whole screen and allow interactions with objects on the screen. In case of the shell, that would be outputs of programs.
 
 ### The Frustration
 
