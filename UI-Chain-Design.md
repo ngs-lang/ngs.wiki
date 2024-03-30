@@ -6,7 +6,9 @@
 
 TODO: elaborate about chains and their construction.
 
-## The Frustration
+## The Problem
+
+### The Frustration
 
 Seing objects on the screen (which are not even objects in a typicall shell, they are nothing, just text) and being unable to interact with them is driving me nuts. This is just wrong. Yet, that's exactly the experience in the shell. I refuse to believe that an interface which interacts with the user on a single line is the pinnacle of engineering and can be more productive than one that uses the whole screen. NGS is an attempt to fix this horrible UX.
 
