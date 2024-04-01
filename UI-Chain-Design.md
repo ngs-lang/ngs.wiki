@@ -84,7 +84,7 @@ It is quite a bit of work. Command line completion looks like the same order of 
 
 ### Interaction with Program's Outputs
 
-The shell should allow interaction with objects on the screen. Given "understanding" from the section above, it is possible to provide meaningful interaction, including plugin system where each plugin defines with which objects it works and which operations it supports (could be used for building context menu for example).
+The shell allows interaction with objects on the screen. Given "understanding" from the section above, it is possible to provide meaningful interaction, including plugin system where each plugin defines with which objects it works and which operations it supports (could be used for building context menu for example).
 
 ### Record / Replay
 
@@ -120,7 +120,7 @@ Outputs of programs are one of the following categories:
 
 *object on the screen* in this document refers to object's textual or graphical representation on the screen. The link between representation on the screen and the "real" object is tracked by the UI, similar to how browser tracks HTML elements. Interaction with the representation on the screen is forwarded to the "real" object.
 
-Interaction with objects on the screen is never the only way. Command line (text input) should always be available.
+Interaction with objects on the screen is never the only way. Command line (text input) must always be available. The way text input and interaction with objects on the screen work must be unified as much as possible, the difference must minimized and must not be a hindrance to using the UI.
 
 ### Interactive Objects
 
@@ -164,10 +164,35 @@ Example:
 * Informative, follows from the above: any field/cell displayed in a UI can contain a reference(s) to another object. In the example above, `sg-5678 (HTTP from LB)` and `sg-def1 (SSH from anywhere)` can be links to the corresponding security groups.
 * Each table row must have a link to the object it represents
   * *How to enforce? Convention?* Likely, at least for now.
-  * *Should it be the first column?*
-  * The title of the column must have some hint that it represents the link to the row object
+  * The link should be in the first column (unless proven otherwise).
+  * The title of the column must have some hint that it represents the link to the row object (TBD: design)
   * The default action on the link would be to navigate to the object and show (more) detailed view of the object.
+  * *What happens of there is no meaningful id*?
+  * *What happens if there is no "details" to show when navigating to the object?*
 * Filtering
   * There should be a way for the user to convey that they are interested in a subset of the objects in the table.
     * For known/understandable commands this might result in "augmentation" of the command that outputted the table. Ex: add `--filter XXX` argument.
   * *TODO: Design UI for filtering*
+    * *TODO: How to convey field-name -> value(s)/patterns to filter on?*
+    * *TODO: If the object is also a reference, how to distinguish between filtering intent and navigation intent?*
+    * *TODO: Handle more complex filtering. Ex: "has tag" in `Tags` field.*
+    * *TODO: Challenge - interaction with a cell which only consists of an interactive object*
+    * *TODO: Challenge - filter + navigate operation*
+
+### Interaction Outcome
+
+After interaction with the object took place the following happens:
+
+* A recording is shown (see below)
+  * A recording can consist of multiple logical operations, as long as they were result of single UI interaction. Ex: filter instances to only include ones with `Name` tag `temp`, assert there is only one in the new list, navigate to it.
+* The operation is executed and the output (likely interactive too) is displayed
+
+### Recording
+
+Any interaction (typed command, click, menu + item selection, etc) must be recorded and presented to the user. It is unacceptable to lose track of how current state was achieved.
+
+TODO
+
+### Replaying
+
+TODO
