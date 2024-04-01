@@ -147,13 +147,23 @@ For each interactive object, there should be a default action. That's the most l
 
 The design will start with interaction with a table on the screen as it's extremely common data layout.
 
-Example:
+Example 1: AWS EC2 Instances
 
 | Instance ID | Name     | Security Groups             | ... |
 |-------------|----------|-----------------------------|-----|
 | i-1234      | prod-web | sg-5678 (HTTP from LB)      | ... |
 | i-9abc      | temp     | sg-def1 (SSH from anywhere) | ... |
 | ...         | ...      | ...                         | ... |
+
+
+Example 2: AWS CodePipelines
+
+| name | status    | last_execution_id | approvals                    | last_executed | progress | revisions                        |
+|------|-----------|-------------------|------------------------------|---------------|----------|----------------------------------|
+| app1 | Succeeded | uuidv4-1          | a1: Succeeded, a2: Succeeded | (date)        | 19/19    | Source1: commit, Source2: commit |
+| app2 | Failed    | uuidv4-2          |                              | (date)        | 15/17    | Source1: commit, Source2: commit |
+
+Note that both `status` and `last_execution_id` are both pointing to the last execution (as of displaying of this table).
 
 * Table content
   * A row of a table represents an object, "the row object".
@@ -179,6 +189,30 @@ Example:
     * *TODO: Challenge - interaction with a cell which only consists of an interactive object*
     * *TODO: Challenge - filter + navigate operation*
 
+### Tables - Scratchpad
+
+*Temporary notes to self*
+
+Default action should work as-is. The question is how to filter before. Options:
+
+* By the field of the reference
+* By another field
+  * select a field with unique value?
+  * select a field where the value is min() or max(), especially when sorted by that field
+  * select combination of fields based on the criteria above?
+  * select all fields?
+* Stop and ask
+  * Use the answer for `this time only` or `always` or for some condition (ex: object type)
+* The recording should show how the filtering was guessed. Ex: `unique value in column X`.
+* There should be a way to modify how the guess is being made.
+* Suggest alternative guesses + allow full control over filtering, including scripting (preferably, simply defining NGS pattern)
+
+Note that it's OK to guess because the recording is editable.
+
+Some fields, like `Instance ID` should be rated as low probability to filter on because they are meaningless.
+
+Combining filters
+
 ### Interaction Outcome
 
 After interaction with the object took place the following happens:
@@ -191,7 +225,7 @@ After interaction with the object took place the following happens:
 
 Any interaction (typed command, click, menu + item selection, etc) must be recorded and presented to the user. It is unacceptable to lose track of how current state was achieved.
 
-TODO
+When recording is edited, a new copy is made. Never ruin the history of what actually happened.
 
 ### Replaying
 
