@@ -108,14 +108,38 @@ TODO: elaborate on record/replay.
 
 ## Design
 
-### Objects on the Screen
+### Background: Programs' Outputs
 
-Outputs of programs are one of:
+Outputs of programs are one of the following categories:
 
 * **unstructured text**. For unstructured text, the shell can provide almost no interactivity. The shell could potentially guess (regex heuristics) what's in the text and provide interactivity based on that. Postponing this part of design as "less interesting".
-* **structured data**. For structured data, the shell can provide common operations on structured data such as filtering, extracting, etc. Postponing this part of design as "less interesting" too.
+* **structured data**. For structured data (ex: JSON, YAML), the shell can provide common operations on structured data such as filtering, extracting, etc. Postponing this part of design as "less interesting" too.
 * **semantically meaningful (to the shell) objects**. This document will focus on this type of objects. Ex: AWS CodePipeline pipeline, AWS CodeBuild project, AWS EC2 instance, File.
 
+### Objects on the Screen
+
+*object on the screen* in this document refers to object's textual or graphical representation on the screen. The link between representation on the screen and the "real" object is tracked by the UI, similar to how browser tracks HTML elements. Interaction with the representation on the screen is forwarded to the "real" object.
+
+### Interactive Objects
+
+Interactive object, in our context is any object on the screen with which any kind of interaction is possible. Examples: a link, a button, a checkbox. Interactive here means to contrast from other "things" on the screen, typically text.
+
+### Actions on an Object
+
+Given the type of object (and maybe some context, TBD), the shell "knows" which operations are possible on the object.
+
+TBD: likely plugins register ahead of time which types of objects they support.
+
+TBD: maybe plugins register supported operations (the alternative is to query the plugins each time, in: object, out: operations)
+
+TODO: normalize "action" vs "operation" terminology. Likely: action - ui, operation - the "real" thing.
+
+### Default Action on an Object
+
+For each interactive object, there should be a default action. That's the most likely action to be taken on the object. Examples:
+
+* Directory - change into the directory
+* A reference to AWS Security Group (ex: `sg-5678 (HTTP from LB)` above) - navigate and show that security group
 
 ### Tables
 
@@ -135,6 +159,3 @@ The design will start with interaction with a table on the screen as it's extrem
 
 * Any field displayed in a UI can contain a reference to another object. In the example above, `sg-5678 (HTTP from LB)` and `sg-def1 (SSH from anywhere)` can be links to the corresponding security groups.
 
-### Default action
-
-TODO
