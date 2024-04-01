@@ -24,7 +24,7 @@ You have just listed your AWS EC2 instances. The output is on your screen:
 
 | Instance ID | Name     | Security Groups             | ... |
 |-------------|----------|-----------------------------|-----|
-| i-1234      | prod-web | sg-5678 (HTTP from LB)      | ... |      
+| i-1234      | prod-web | sg-5678 (HTTP from LB)      | ... |
 | i-9abc      | temp     | sg-def1 (SSH from anywhere) | ... |
 | ...         | ...      | ...                         | ... |
 
@@ -95,13 +95,46 @@ One can think of "recording" as semantically meaningful history.
 * The interaction must be recorded
 * Recording must be displayed to the user
 * The user must be able to change recording when the shell gets the semantics wrong
-* Recording must have largest possible amount of information and context
+* Recording must have the largest possible amount of information and context
 * Recording must support parametrization
 * To consider: "refine" previous command (TODO: explain)
 
-A bit of history. In the beginning I thought that capturing the interaction should be by generating equivalent code on the spot. With time I changed my mind to structured data capturing instead. Generating code has following issues:
+A bit of history. In the beginning I thought that capturing the interaction should be by generating equivalent code on the spot. With time, I changed my mind to structured data capturing instead. Generating code has the following issues:
 
 * It doesn't capture the whole available information (or it's really ugly chunky code)
 * It does not allow for easy programmatic modification in case you want to modify the recording
 
 TODO: elaborate on record/replay.
+
+## Design
+
+### Objects on the Screen
+
+Outputs of programs are one of:
+
+* **unstructured text**. For unstructured text, the shell can provide almost no interactivity. The shell could potentially guess (regex heuristics) what's in the text and provide interactivity based on that. Postponing this part of design as "less interesting".
+* **structured data**. For structured data, the shell can provide common operations on structured data such as filtering, extracting, etc. Postponing this part of design as "less interesting" too.
+* **semantically meaningful (to the shell) objects**. This document will focus on this type of objects. Ex: AWS CodePipeline pipeline, AWS CodeBuild project, AWS EC2 instance, File.
+
+
+### Tables
+
+The design will start with interaction with a table on the screen as it's extremely common data layout.
+
+* A row of a table represents an object
+* Columns represent various fields of an object
+* A cell represents a specific field of a specific object
+* TBD: having an `id` column with row number
+* TBD: additional types of interactive objects
+
+| Instance ID | Name     | Security Groups             | ... |
+|-------------|----------|-----------------------------|-----|
+| i-1234      | prod-web | sg-5678 (HTTP from LB)      | ... |
+| i-9abc      | temp     | sg-def1 (SSH from anywhere) | ... |
+| ...         | ...      | ...                         | ... |
+
+* Any field displayed in a UI can contain a reference to another object. In the example above, `sg-5678 (HTTP from LB)` and `sg-def1 (SSH from anywhere)` can be links to the corresponding security groups.
+
+### Default action
+
+TODO
