@@ -114,11 +114,13 @@ Outputs of programs are one of the following categories:
 
 * **unstructured text**. For unstructured text, the shell can provide almost no interactivity. The shell could potentially guess (regex heuristics) what's in the text and provide interactivity based on that. Postponing this part of design as "less interesting".
 * **structured data**. For structured data (ex: JSON, YAML), the shell can provide common operations on structured data such as filtering, extracting, etc. Postponing this part of design as "less interesting" too.
-* **semantically meaningful (to the shell) objects**. This document will focus on this type of objects. Ex: AWS CodePipeline pipeline, AWS CodeBuild project, AWS EC2 instance, File.
+* **semantically meaningful (to the shell) objects**, SMOs. This document will focus on this type of objects. Ex: AWS CodePipeline pipeline, AWS CodeBuild project, AWS EC2 instance, File. In the foreseeable future, outputs of various programs will be parsed by shell's plugins into the SMOs.
 
 ### Objects on the Screen
 
 *object on the screen* in this document refers to object's textual or graphical representation on the screen. The link between representation on the screen and the "real" object is tracked by the UI, similar to how browser tracks HTML elements. Interaction with the representation on the screen is forwarded to the "real" object.
+
+Interaction with objects on the screen is never the only way. Command line (text input) should always be available.
 
 ### Interactive Objects
 
@@ -134,7 +136,7 @@ TBD: maybe plugins register supported operations (the alternative is to query th
 
 TODO: normalize "action" vs "operation" terminology. Likely: action - ui, operation - the "real" thing.
 
-### Default Action on an Object
+### Default Action for an Object
 
 For each interactive object, there should be a default action. That's the most likely action to be taken on the object. Examples:
 
@@ -145,11 +147,7 @@ For each interactive object, there should be a default action. That's the most l
 
 The design will start with interaction with a table on the screen as it's extremely common data layout.
 
-* A row of a table represents an object
-* Columns represent various fields of an object
-* A cell represents a specific field of a specific object
-* TBD: having an `id` column with row number
-* TBD: additional types of interactive objects
+Example:
 
 | Instance ID | Name     | Security Groups             | ... |
 |-------------|----------|-----------------------------|-----|
@@ -157,5 +155,19 @@ The design will start with interaction with a table on the screen as it's extrem
 | i-9abc      | temp     | sg-def1 (SSH from anywhere) | ... |
 | ...         | ...      | ...                         | ... |
 
-* Any field displayed in a UI can contain a reference to another object. In the example above, `sg-5678 (HTTP from LB)` and `sg-def1 (SSH from anywhere)` can be links to the corresponding security groups.
-
+* Table content
+  * A row of a table represents an object, "the row object".
+  * Columns represent various fields of an object
+  * A cell represents a specific field of a specific object
+  * TBD: having an `id` column with row number
+  * TBD: additional types of interactive objects
+* Informative, follows from the above: any field/cell displayed in a UI can contain a reference(s) to another object. In the example above, `sg-5678 (HTTP from LB)` and `sg-def1 (SSH from anywhere)` can be links to the corresponding security groups.
+* Each table row must have a link to the object it represents
+  * *How to enforce? Convention?* Likely, at least for now.
+  * *Should it be the first column?*
+  * The title of the column must have some hint that it represents the link to the row object
+  * The default action on the link would be to navigate to the object and show (more) detailed view of the object.
+* Filtering
+  * There should be a way for the user to convey that they are interested in a subset of the objects in the table.
+    * For known/understandable commands this might result in "augmentation" of the command that outputted the table. Ex: add `--filter XXX` argument.
+  * *TODO: Design UI for filtering*
