@@ -193,6 +193,23 @@ Note that both `status` and `last_execution_id` are both pointing to the last ex
 
 *Temporary notes to self*
 
+* Highlights
+  * The UI is used to construct a pattern.
+    * The construction should not be "abstract" but based on interaction with the data on the screen.
+    * Allow typing the filter pattern? Editing (the pattern code or structured data representation of the pattern) would likely to be more helpful.
+    * Explanations for pattern construction should have types. Ex: UniqValue, MinValue, MaxValue.
+      * The explanation metadata about filter construction should be kept (or placed into the filter itself?)
+    * Don't forget about specificity when choosing values (parent type).
+    * Display information near objects about how they would be used for filtering? Ex: `u` for unique value in a column.
+      * Maybe something more specific about what happens when you apply default action.
+    * Allow selection of fields on different objects (table's lines) + inferring. Ex: select two cells in the same column to get `{'colname': AnyOf(...)}`
+  * The pattern
+    * The pattern is exactly the same as one would use in `filter()`. For example, it can contain `AllOf`, `AnyOf`, regex, and numeric ranges patterns.
+    * At top level this pattern is `{'field1': 'value1', ..., 'fieldN': 'valueN'}`
+    * `field1 = value1a OR field1 = value1b` (seen in some interfaces) sucks in comparison to `{'field1': AnyOf(value1a, value1b)}`
+  * Saved filters? For easy re-use. Maybe more generally - bookmarks, which can include filters.
+  * Later/advanced - augment the command that produced the results to do the filtering on the server side for supported fields/patterns
+
 Default action should work as-is. The question is how to filter before. Options:
 
 * By the field of the reference
@@ -212,6 +229,8 @@ Note that it's OK to guess because the recording is editable.
 Some fields, like `Instance ID` should be rated as low probability to filter on because they are meaningless.
 
 Combining filters
+
+How to select and work with multiple lines?
 
 ### Interaction Outcome
 
