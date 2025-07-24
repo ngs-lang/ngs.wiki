@@ -63,3 +63,21 @@ Frame 4: <builtin-stdlib>:5605:31 - 5605:41 [in die]
 +-----------------------+
 ```
 
+#### ExitCode()
+
+In `exit()` and `die()` above, the given status is converted to exit code using `ExitCode()`, which is defined for most built-in types. This allows the following examples to work.
+
+```
+instances = [{"status": "running"}, {"status": "wat?"}]
+exit(instances.any({"status": "running"}))  # exit code 0
+```
+
+```
+instances = [{"status": "running"}, {"status": "wat?"}]
+exit(instances.any({"status": "terminated"}))  # exit code 1
+```
+
+```
+instances = [{"status": "running"}, {"status": "wat?"}]
+exit(instances.len() >= 1)  # exit code 0
+```
