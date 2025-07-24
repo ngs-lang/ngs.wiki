@@ -15,7 +15,7 @@ exit_with_message () {
 }
 ```
 
-Specifically this snipped is from [alexzautke/install-fhir-packages/install-fhir-packages.sh](https://github.com/alexzautke/install-fhir-packages/blob/cf46137f75c94b395cef3a71086bd715a6e4b3ea/install-fhir-packages.sh)
+Specifically this snippet is from [alexzautke/install-fhir-packages/install-fhir-packages.sh](https://github.com/alexzautke/install-fhir-packages/blob/cf46137f75c94b395cef3a71086bd715a6e4b3ea/install-fhir-packages.sh)
 
 ### NGS
 
