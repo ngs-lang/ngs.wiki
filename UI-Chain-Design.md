@@ -158,30 +158,30 @@ Example 1: AWS EC2 Instances
 
 Example 2: AWS CodePipelines
 
-| name | status    | last_execution_id | approvals                    | last_executed | progress | revisions                        |
-|------|-----------|-------------------|------------------------------|---------------|----------|----------------------------------|
-| app1 | Succeeded | uuidv4-1          | a1: Succeeded, a2: Succeeded | (date)        | 19/19    | Source1: commit, Source2: commit |
-| app2 | Failed    | uuidv4-2          |                              | (date)        | 15/17    | Source1: commit, Source2: commit |
+| name | status    | last_execution_id | approvals                    | last_executed | progress | revisions                            |
+|------|-----------|-------------------|------------------------------|---------------|----------|--------------------------------------|
+| app1 | Succeeded | uuidv4-1          | a1: Succeeded, a2: Succeeded | (date)        | 19/19    | Source1: commit1a, Source2: commit2a |
+| app2 | Failed    | uuidv4-2          |                              | (date)        | 15/17    | Source1: commit1b, Source2: commit2b |
 
 Note that both `status` and `last_execution_id` are both pointing to the last execution (as of displaying of this table).
 
 * Table content
   * A row of a table represents an object, "the row object".
   * Columns represent various fields of an object
-  * A cell represents a specific field of a specific object
+  * A cell represents a specific field of a specific of the object. This can be structured data.
   * TBD: having an `id` column with row number
   * TBD: additional types of interactive objects
 * Informative, follows from the above: any field/cell displayed in a UI can contain a reference(s) to another object. In the example above, `sg-5678 (HTTP from LB)` and `sg-def1 (SSH from anywhere)` can be links to the corresponding security groups.
-* Each table row must have a link to the object it represents
+* Link to the object. Each table row must have a link to the object it represents.
   * *How to enforce? Convention?* Likely, at least for now.
-  * The link should be in the first column (unless proven otherwise).
+  * The link to the object should be in the first column (unless proven otherwise).
   * The title of the column must have some hint that it represents the link to the row object (TBD: design)
   * The default action on the link would be to navigate to the object and show (more) detailed view of the object.
-  * *What happens of there is no meaningful id*?
-  * *What happens if there is no "details" to show when navigating to the object?*
+  * Open issue: What happens of there is no meaningful id?
+  * Open issue: What happens if there are no "details" to show when navigating to the object?
 * Filtering
   * There should be a way for the user to convey that they are interested in a subset of the objects in the table.
-    * For known/understandable commands this might result in "augmentation" of the command that outputted the table. Ex: add `--filter XXX` argument.
+    * For known commands this might result in "augmentation" of the command that outputted the table. Ex: add `--filter XXX` argument.
   * *TODO: Design UI for filtering*
     * *TODO: How to convey field-name -> value(s)/patterns to filter on?*
     * *TODO: If the object is also a reference, how to distinguish between filtering intent and navigation intent?*
