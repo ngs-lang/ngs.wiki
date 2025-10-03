@@ -1,5 +1,3 @@
-# ngsfile
-
 Note: this page is a work in progress.
 
 ## What is ngsfile?
