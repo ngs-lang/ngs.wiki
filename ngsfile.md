@@ -138,7 +138,7 @@ ngs . dev run 8080
 
 NGS automatically detects "tables" (array of `Hash`es where keys of all `Hash`es are the same) and would format the data accordingly on the screen.
 
-If the output is not going to the terminal but rather piped or redirected to a file, NGS would convert the returned value to JSON.
+If the output is not going to the terminal but rather piped or redirected to a file, NGS would encode the returned value as JSON.
 
 *TODO: expand this section*
 
