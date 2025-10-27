@@ -25,9 +25,9 @@ This work is a mental exploration (currently mostly a brain dump) of the idea.
 * Explore possibility of bidirectional use (like deserialize and serialize / unpack and pack):
 	* Direction one: data + pattern -> interesting data
 	* Direction two: interesting data + pattern -> data
-* Unconditional execution of code whenever particular sub-pattern matches (implemented: `pattern -> action`)
-* Execution of code as matching predicates (postponed. todo: see how frequently this is needed)
-	* Consider special casing a function of one parameter and expected result. This way automatic reporting (of failure) will be easier: "The `len` of sub-pattern blah expected to be `2`".
+* Execution of code whenever particular sub-pattern matches (implemented: `pattern -> action`, maybe add data types for `action` instead of just running code - could be useful in `tr()`)
+* Execution of code as matching predicates (implemented: `Transformed(transformation, pattern)`)
+	* Consider special casing a function of one parameter and expected result. This way automatic reporting (of failure) will be easier: "The `len` of sub-pattern blah expected to be `2`". (implemented: `Transformed(len, 2)`)
 * In cases where the result is needed (resulting data structure in cases similar to PEG parsers), support multiple strategies for aggregating/constructing the results:
 	* Bool
 	* Arr
