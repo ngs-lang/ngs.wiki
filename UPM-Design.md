@@ -172,11 +172,10 @@ Very incomplete list:
 	* Allow capturing the index of `pattern` somehow (for example index of an element in an array)
 * `DontCapture` - exclude from capturing
 * `Lit` - to match the item literally so that for example `Lit(Int)` would match the `Int` type, not an instance. That's an escape from recursive `=~` to regular `==`. (implemented)
-* `Not`? - Negate match (todo)
+* `Not` - Negate match (implemented)
 * `Pattern` - As a container for a pattern (postponed. todo: see real life use cases)
 * `Reference`? - Reference previously captured sub-pattern
 * `Instance(type, field1=pat1, field2=pat2, ...)` - Object instance with given fields (postponed. todo: see real life use cases)
-* `Check(fun, pattern)` - Run `fun` on the subject and check the returned value against `pattern` (postponed. todo: see real life use cases; also can be easily done with `{fun(A) =~ patten}` sans the context functionality)
 * (UNKNOWN) - Prevent backtracking (postponed. todo: see real life use cases)
 * (UNKNOWN) - Match start (postponed. todo: see real life use cases)
 * (UNKNOWN) - Match end (postponed. todo: see real life use cases)
@@ -186,7 +185,7 @@ Very incomplete list:
 *Postponed*
 
 * Is it really that useful?
-* `[a, b, c] = my_arr`
+* `[a, b, c] = my_arr` (current alternative: `my_arr.apply(F(a, b, c) { ... })`)
 	* `[a, (b), c]` - to use the value of `b` as a sub-pattern and not assign
 	* `[a, *b, c]` - capture several elements as an array into `b`
 		* Maybe `[a, Repeat(b), c]` ? Or at least internally?
