@@ -16,7 +16,7 @@ The purpose of ngsfile is to contain CLI commands specific to the project where 
 * Implement integration tests: run the server, issue requests
 * Debugging
     * Check that your `.env` file is properly configured for your environment
-    * Assist debugging by fetchig/tailing appropriate logs from AWS
+    * Assist debugging by fetching/tailing appropriate logs from AWS
     * Fetch data from Amazon DynamoDB that's relevant for debugging
 
 ## Alternatives
@@ -24,7 +24,7 @@ The purpose of ngsfile is to contain CLI commands specific to the project where 
 Usual suspects for project-specific CLIs are:
 
 * A bunch of shell scripts, typically with `.sh` extension, employing `sh` or `bash`.
-* `Makefile` with arbitrarty commands instead of build instructions
+* `Makefile` with arbitrary commands instead of build instructions
 * For JS/TS projects - `package.json`, the `scripts` field
 
 The advantage of the NGS language over the alternatives above:
@@ -94,7 +94,7 @@ ns {
             })
         }
     }
-    _exprorts.test = _test  # trick to not shadow the global test() method
+    _exports.test = _test  # trick to not shadow the global test() method
     ...
 }
 ```
@@ -144,7 +144,7 @@ If the output is not going to the terminal but rather piped or redirected to a f
 
 ### Reading Environment Variables
 
-In NGS, reading evnironment variables is done using the `ENV` Hash. Example: `ENV.HOME`.
+In NGS, reading environment variables is done using the `ENV` Hash. Example: `ENV.HOME`.
 
 It is an error to try to read non-existent environment variable. Use `ENV.get('MYVAR')` (returns `null` if missing) or `ENV.get('MYVAR', 'my_default')`.
 
@@ -154,7 +154,7 @@ Tip: if your script requires `MYVAR`, you can place `ENV.MYVAR` at the top of th
 
 ### Running External Programs
 
-NGS has plenty of funcionality around running external programs.
+NGS has plenty of functionality around running external programs.
 
 #### Syntax
 
