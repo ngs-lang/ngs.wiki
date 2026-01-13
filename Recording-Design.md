@@ -21,7 +21,12 @@ More precisely, "Structured Interaction Record" is a structured data representat
 
 ### Recording
 
-Recording is a group of Interaction Records. Recording, in its purpose, is similar to a script: it provides reproducibility. Recordings are made automatically as user interacts with the shell and can be edited later, including addition of assertions and parametrization.
+Recording is a group of Interaction Records. Recording, in its purpose, is similar to a script: it provides reproducibility. Recordings are made automatically as user interacts with the shell and can be edited later, including:
+
+* addition of assertions
+* addition of comments 
+* parametrization
+* editing of Object selection criteria (when guessed wrong), within limits
 
 ## Challenges
 
