@@ -4,7 +4,7 @@ TODO: link here from other pages.
 
 ## Definitions
 
-*Definitions are for the context of this page.*
+*The definitions below apply only to this page.*
 
 ### Object
 
@@ -55,23 +55,28 @@ While we want to capture the precise semantics of the interaction, it is also in
 
 ## Requirements
 
-WIP
-
 * Capturing interaction intent (semantics) must include:
 	* Which command output was interacted with? Typically that would be the last command that was run but not always.
-	* Which element of the out was interacted with?
+	* Which element of the output was interacted with?
 		* For rows in a table that includes which row was selected and why and which column/field was interacted with.
 		* An attempt should be made to find generic (likely recursive) heuristics for different data structures. For example, `Tags` field with key-value tags must be supported: interacting with a row because it has `Tags` column/field with tag `Name` with value `db-1` should be supported when capturing the intent.
 	* What was the command that user performed? Typically "default action" or a command from a context menu.
 * Replay (and therefore Interaction Records) should work despite wide variation of context. Example:
 	* Running under another AWS account, in different region, etc
 	* Run from other user's machine (after sharing)
-* Replay must support both "normal" run and step-by-step execution.
+* Replay must support both "normal" run and step-by-step execution, where each step is confirmed before execution. (Thought: maybe distinguish read-only steps and don't require confirmation for those.)
 * Recording must support parametrization during recording and after the fact. For example: if the user performed a chain of UI interactions starting with ECS task `MyTask1`, it should be possible to introduce parameter `task_name`, use it instead of the value, and provide the value for the parameter at the beginning of Replay.
-* Recording must support editing (TODO: elaborate here)
+* Recording must support editing.
 	* Support adding assertions. Ideally, assertions in the UI should be consistent with `assert()` implementation in NGS: it takes actual value, a pattern to compare to, and an error message to show when the value does not match the pattern.
 	* Support adding loops or other means to express "these Interaction Records apply to these objects".
-* Outputs from external programs must 
+	* Support editing of Interaction Record guesses. Only allow editing of criteria when the resulting items or set of items is identical compared to using the guessed criteria.
+		* Which program output was interacted with?
+		* Which element of the output was interacted with?
+* Outputs from external programs must either:
+	* Define the Objects to interact with. For this, a format or a protocol must be defined later.
+	* Have suitable Adapter, provided by either NGS or 3rd party that would parse the output and report the Objects to interact with.
+	* In absence of the above two, would be displayed as plain text, which I consider to be [traced-to-telegraph communication paradigm](https://ilya-sher.org/2022/12/31/telegraph-and-the-unix-shell/).
+
 
 ## Design
 
@@ -86,6 +91,27 @@ WIP
 * TODO: Why it's OK to ask the user to interact with fields when selecting an Object
 * TODO: Step by step replay.
 * TODO: Parametrization
+
+### Criteria Guessing Algorithm
+
+For the purposes of this algorithm:
+
+* A Table is equivalent to an array of objects where all objects are of the same type and have same fields. (TODO: maybe support heterogeneous tables where only some fields overlap. This can help somewhere else.)
+* A Row is equivalent to an element of an array
+* A Column is a particular field of all the elements in the array
+* A Cell is a particular field of a particular element of the array
+* Properties is a set of Key/Value pairs, typically accessed by Key.
+
+TODO: maybe rename object above to distinguish more from Object.
+
+TODO: Table algorithm
+
+TODO: Non-Table Array algorithm. See if it can be treated as single column table.
+
+TODO: Properties algorithm
+
+TODO: Make sure selecting an object by tag with given Key/Value is covered.
+
 
 ## Thinking over Time
 
