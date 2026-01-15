@@ -94,6 +94,10 @@ WIP
 
 ### Criteria Guessing Algorithm
 
+This algorithm will be applied after a UI event. The UI event will tell which Object on the screen was interacted with. This algorithm will try to guess the criteria that the user used to select that particular Object.
+
+TODO: think about mismatch between object in an array (described below) and Object on the screen, which are different.
+
 For the purposes of this algorithm:
 
 * A Table is equivalent to an array of objects where all objects are of the same type and have same fields. (TODO: maybe support heterogeneous tables where only some fields overlap. This can help somewhere else.)
@@ -102,7 +106,7 @@ For the purposes of this algorithm:
 * A Cell is a particular field of a particular element of the array
 * Properties is a set of Key/Value pairs, typically accessed by Key.
 
-TODO: maybe rename object above to distinguish more from Object.
+TODO: maybe rename object above to distinguish more from Object. Maybe rename Object to something like Interactive UI Element.
 
 TODO: Table algorithm
 
