@@ -172,6 +172,21 @@ WIP
 
 For Criteria Guessing Algorithm below, menu data model needs to be designed, at least on the high level.
 
+**Questions/Answers**
+
+* What is the data model for each menu item?
+	* Each menu item should reference a command to run when that menu item is selected.
+		* Can a menu or an item be parametrized?
+			* If a menu is on a resource, we already have the `target` parameter, referencing the Object/field on which the menu was triggered.
+			* Further parametrization? Operating on multiple resources?
+				* Can be from previously bookmarked resources matching the type?
+				* Can be from recently shown resources matching the type?
+				* Idea: for multiple arguments - click multiple nouns on the screen while composing the command
+	* Can a menu item reference a resource to navigate to when that menu item is selected?
+* Differentiate between two types of menus? Navigation menu such as for an AWS service. Context menu.
+
+**General**
+
 Here we need to see whether the idea of plugins defining operations on particular data types can be fitted to deal with menus and if so, what's the correct data model for that. This idea, consistent with the language, is multiple dispatch. Each plugin would define `my_command_N(data1: Type1, data2: Type2, ..., dataN: TypeN)` (very likely with additional metadata). An Interactive Element will usually belong to an Object of type `TypeN` and all commands that can handle this type (as any input argument) will be listed in the context menu for that Interactive Element.
 
 Side note: handle when a particular type can be used as different inputs for the same command. There should be a way to specify which input this particular Object is.
