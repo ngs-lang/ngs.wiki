@@ -2,9 +2,17 @@
 
 TODO: link here from other pages.
 
+## Background
+
+TODO: NGS, UI main concepts (including timeline formed from interactions), links to everything.
+
 ## Definitions
 
 *The definitions below apply only to this page.*
+
+### "Idea"
+
+Items marked "idea" are not part of the design but rather side notes, mainly for the author.
 
 ### Object
 
@@ -26,6 +34,8 @@ Examples:
 	* AWS CodePipeline execution
 	* AWS CloudFormation stack operation (creating, updating, deleting the stack)
 	* GitHub Actions workflow run
+
+Fields of an object can be "plain" information about the object (such as name or description) or reference other Objects (such as EC2 Subnet belongs to and references VPC).
 
 ### Interactive Element
 
@@ -116,12 +126,30 @@ TODO: Multiple selection
 * Tooling
 	* Tools to manipulate Recordings - TBD
 	* Diff-ability of Recordings - TBD
+		* Idea: Pre-diff replace unique identifiers that don't matter for the comparison.
 * Clear separation between what an Object is and which operations are possible for that Object type.
 	* Pluggable Adapters for parsing outputs of programs into Objects
 	* Pluggable operations (TODO: need name) by Object types
 * TBD: work with collections of Objects (homogeneous or heterogeneous)
 
 ## Design
+
+WIP
+
+### Recording Design
+
+WIP
+
+Idea: Subset of recordings can potentially be converted to / shown as IaC such as AWS CDK or AWS CloudFormation. The intended use of this shell is ad hoc operations and debugging and not to replace IaC tools though.
+
+Idea: exporting as script?
+
+Idea: is there any advantage to recording vs IaC?
+
+* TODO: Step by step replay.
+* TODO: Parametrization.
+
+### Interaction Record Design
 
 WIP
 
@@ -132,8 +160,56 @@ WIP
 * TODO: Assertions, including automatic (ex: single match), stopping/debugging on failed assertion
 * TODO: Multi-selection
 * TODO: Why it's OK to ask the user to interact with fields when selecting an Object
-* TODO: Step by step replay.
-* TODO: Parametrization
+
+
+### Menus - Mini Design
+
+WIP
+
+*This section is a candidate to be moved somewhere else (maybe its own page)*
+
+*This section is more of a scratchpad at the moment*
+
+For Criteria Guessing Algorithm below, menu data model needs to be designed, at least on the high level.
+
+Here we need to see whether the idea of plugins defining operations on particular data types can be fitted to deal with menus and if so, what's the correct data model for that. This idea, consistent with the language, is multiple dispatch. Each plugin would define `my_command_N(data1: Type1, data2: Type2, ..., dataN: TypeN)` (very likely with additional metadata). An Interactive Element will usually belong to an Object of type `TypeN` and all commands that can handle this type (as any input argument) will be listed in the context menu for that Interactive Element.
+
+Side note: handle when a particular type can be used as different inputs for the same command. There should be a way to specify which input this particular Object is.
+
+Side note: type hierarchy needs to be implemented and more specific types (subtypes) should be accepted as arguments.
+
+Let's assume that a menu is a particular data type. For example, `MainAwsMenu`. 
+
+Sorting, grouping, searching and enabled/disabled status of menu items - TBD.
+
+Command palette - TBD.
+
+**Ideas**
+
+* Menu should be referenceable, therefore an Object.
+
+**Alternative A:**
+
+Following the plugins idea, each plugin that wants to add an item to the menu should add `my_command_n(data:MainAwsMenu)`.
+
+This model does not seem to fit:
+
+* It's not obvious what goes into `data`. An empty Object just to have the right type? That's a bit odd.
+* The default action of the menu should be displaying the menu items while following our model, commands would appear in the context menu.
+
+**Alternative B:**
+
+For menus, there will be predefined method, `menu_items(m:MyTypeOfMenu)` for the moment. It will be called as default action for menus, return menu item(s) and these menu items will be arranged and displayed as a menu by the shell. The issue of what goes into `m` is still not solved. `menu_items` might have additional argument, a context of some kind.
+
+Side note: Maybe grouping by parameter type?
+
+It does seem that providing menu facilities by the shell is the right thing to do.
+
+Sub-alternative B.1 is that plugins provide structured data that defines items for menus instead of a method being called. While it has some advantages, it is way less flexible and I expect this structured data to become a mini-language by itself to accommodate different features - not a good thing.
+
+**Alternative C**
+
+Composite commands. Menu's default action calls composite action, where plugins contribute menu items.
 
 ### Criteria Guessing Algorithm
 
@@ -170,7 +246,6 @@ TODO: See if it can be treated as single column table.
 **(notes)**
 
 TODO: Make sure selecting an object by tag with given Key/Value is covered.
-
 
 ## Thinking over Time
 
