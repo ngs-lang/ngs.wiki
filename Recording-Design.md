@@ -275,3 +275,35 @@ TODO: explain why changed from textual representation of interaction (as code) t
 * When assertion fails:
 	* edit and re-run last few commands that led to this situation.
 	* add new commands above assertion to fix the issue.
+
+
+## Scratchpad
+
+* What is the "same" object in context of record/replay?
+* Data Model for menus
+
+### Data Model for Interaction Record
+
+*attention to reproducibility*
+
+* `id` - unique (per timeline) identifier`
+* `command` - Specifics TBD but should be a shell command, not a low level exec().
+	* Commonly, it would be `show` (or alike) to reflect simple default action of left-click or hitting enter on a field.
+* `args` - named arguments for the command. Names of the arguments are determined by the command.
+
+**Commands**
+
+Idea: all arguments are named.
+
+Idea: limited number of verbs (makes everything predictable), mapped to lower level commands. This for example would unify the mess of AWS CLI commands for different services.
+
+Commands will have associated (JSON?) schemas.
+
+* `show`
+	* `dst` - references the target.
+* `create`
+* `run`
+* `kill`
+
+Arguments' values:
+
