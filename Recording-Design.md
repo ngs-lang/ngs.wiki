@@ -277,7 +277,7 @@ TODO: explain why changed from textual representation of interaction (as code) t
 	* add new commands above assertion to fix the issue.
 
 
-## Scratchpad
+## Scratchpad (Ideas)
 
 * What is the "same" object in context of record/replay?
 * Data Model for menus
@@ -293,17 +293,31 @@ TODO: explain why changed from textual representation of interaction (as code) t
 
 **Commands**
 
-Idea: all arguments are named.
+All arguments are named.
 
-Idea: limited number of verbs (makes everything predictable), mapped to lower level commands. This for example would unify the mess of AWS CLI commands for different services.
+Limited number of verbs (makes everything predictable), mapped to lower level commands. This for example would unify the mess of AWS CLI commands for different services.
 
 Commands will have associated (JSON?) schemas.
+
+Having the code as data structure allows many things and reminds Lisp macros.
+
+**List of commands, with parameters**
 
 * `show`
 	* `dst` - references the target.
 * `create`
+	* `parent` - create under which parent container/resource/service
+	* `type` - type of resource to create, appropriate for the parent
+	* `name` (if applicable for the type)
 * `run`
+	* abstract programs, including cloud processes such as build
+	* `as` - identity to run as (ex: in cloud could be IAM identity)
+	* `arguments`
+	* `environment` (for Unix processes that would be directory and environment variables)
 * `kill`
+* `pause`
+* `resume`
 
-Arguments' values:
+**Arguments' values**
 
+TBD
