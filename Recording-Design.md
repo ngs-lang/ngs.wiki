@@ -286,10 +286,24 @@ TODO: explain why changed from textual representation of interaction (as code) t
 
 *attention to reproducibility*
 
-* `id` - unique (per timeline) identifier`
+* `id` - unique (per timeline) identifier
 * `command` - Specifics TBD but should be a shell command, not a low level exec().
 	* Commonly, it would be `show` (or alike) to reflect simple default action of left-click or hitting enter on a field.
 * `args` - named arguments for the command. Names of the arguments are determined by the command.
+
+**Current Situation**
+
+UI sends event to the shell: `{"cur": {"ti": ID, "path": [...]}}`.
+
+All IDs and paths/indexes need to be mapped to semantically meaningful references to fit the record/replay paradigm.
+
+Idea: Dealing timeline item ID can be postponed for now and be "last command blah" (which would require some standardized way of referencing commands)
+
+Idea: later add also which timeline was interacted with.
+
+Idea: to allow later editing of criteria, the whole output and path must be kept so that newly manually provided criteria could be validated (confirming they would produce the same result: choosing the same object(s)).
+
+	Idea: what happens if it's not kept?
 
 **Commands**
 
