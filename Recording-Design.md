@@ -14,9 +14,19 @@ TODO: NGS, UI main concepts (including timeline formed from interactions), links
 
 Items marked "idea" are not part of the design but rather side notes, mainly for the author.
 
+### Timeline
+
+Roughly corresponds to a session, see [[Timeline Design]].
+
+### Timeline Item
+
+An element in a timeline. For external programs for example, it would include (parsed) output of these programs whenever possible.
+
 ### Object
 
 An Object is a data structure typically consisting of several fields, representing an entity. Objects provide information about the entities they represent and they allow operating on these entities. Entities could be resources or processes in the broad sense.
+
+Objects reside in Timeline Items.
 
 Examples:
 
@@ -287,15 +297,18 @@ TODO: explain why changed from textual representation of interaction (as code) t
 *attention to reproducibility*
 
 * `id` - unique (per timeline) identifier
+* (maybe) `ui` - copy or reference to what the user was seeing and what they interacted with. The problem with reference is that Recording would need to bring Timeline with it. The problem with copying is volume.
+	* `data`
+	* `path`
 * `command` - Specifics TBD but should be a shell command, not a low level exec().
 	* Commonly, it would be `show` (or alike) to reflect simple default action of left-click or hitting enter on a field.
 * `args` - named arguments for the command. Names of the arguments are determined by the command.
 
 **Current Situation**
 
-UI sends event to the shell: `{"cur": {"ti": ID, "path": [...]}}`.
+UI sends event to the shell: `{"cur": {"ti": ID, "path": [...]}}`. All IDs and paths/indexes need to be mapped to semantically meaningful references to fit the record/replay paradigm.
 
-All IDs and paths/indexes need to be mapped to semantically meaningful references to fit the record/replay paradigm.
+*Note* that using `ti` + `path` means we can not arbitrary update timeline items, we can only append. We need to consider giving unique id to every Object in Timeline Items.
 
 Idea: Dealing timeline item ID can be postponed for now and be "last command blah" (which would require some standardized way of referencing commands)
 
@@ -326,8 +339,9 @@ Having the code as data structure allows many things and reminds Lisp macros.
 * `run`
 	* abstract programs, including cloud processes such as build
 	* `as` - identity to run as (ex: in cloud could be IAM identity)
-	* `arguments`
-	* `environment` (for Unix processes that would be directory and environment variables)
+	* (maybe)`cwd` 
+	* `argv`
+	* `env` (for Unix processes that would be directory and environment variables)
 * `kill`
 * `pause`
 * `resume`
