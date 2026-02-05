@@ -310,6 +310,61 @@ UI sends event to the shell: `{"cur": {"ti": ID, "path": [...]}}`. All IDs and p
 
 *Note* that using `ti` + `path` means we can not arbitrary update timeline items, we can only append. We need to consider giving unique id to every Object in Timeline Items.
 
+**Misc**
+
+Idea: A menu can be reprsented as single Object, where each field represents a menu item.
+
+Sample AWS services menu.
+
+	Object:
+
+	{
+		"EC2": {
+			"command": "show",
+			"args": {
+				"dst": ???
+			}
+		}
+		"ECS": ...
+		"RDS": ...
+	}
+
+	# path: ['EC2']
+
+Idea: guessing for `['STRING']` would be just that string. Make sure this decision would fit well with recursive guessing.
+
+Sample context menu on EC2 instance, on VPC field:
+
+	{
+		"show": {
+			"command": "show",
+			"args": {
+				"dst": (TBD, the referenced VPC somehow)
+			}
+		},
+		# what else?
+	}
+
+Sample context menu on EC2 instance, security groups field:
+
+	# Note it's on all security groups together field
+	{
+		"add": {
+			"command": "show",
+			"args": {
+				"dst": (TBD, add security group wizard/menu) # mmm.. supposed to select on screen, start composing command
+			}
+		}
+		"edit": {
+
+		}
+
+	}
+
+
+
+Context menu vs "regular" naviagational menu.
+
 Idea: Dealing timeline item ID can be postponed for now and be "last command blah" (which would require some standardized way of referencing commands)
 
 Idea: later add also which timeline was interacted with.
