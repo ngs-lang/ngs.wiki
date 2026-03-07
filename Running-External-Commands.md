@@ -25,6 +25,12 @@ if $(test -f my_file) {
 * Returns `ProcessesPipeline`
 * Throws `ProcessFail` on error. See `ok:VALUE` and `ok_sig:VALUE` value below for how to control which exit codes and signals cause this exception to be thrown. 
 
+Note that unlike in many other shells, failure and boolean false are *not* conflated. The example above shows how non-zero exit status does not cause `ProcessFail` exception but still evaluates to `false` when converted to `Bool` (done by `if`). Typical bash script, conflates the two concepts and the typical `if test -f my_file` would take the `else` branch for both missing file and any other error, for example syntax error of `test` arguments: `if test --f my_file` and you are lucky if you notice the stderr showing the error.
+
+NGS: `if $(...)` has 3 branches - true, false, and exception.
+
+Bash: `if ...` has two branches, where the false branch is taken for both boolean false and any other arbirary error.
+
 See also: "Inside $(), $[], %(), single-backtick, double-backtick"
 
 ### Single-backtick
@@ -132,13 +138,6 @@ $(ok:1 diff old.txt new.txt)  # exit 1 means "files differ", not an error
 * `NumRange` — in range (e.g. `ok:0..10`)
 * `Arr` — in list (e.g. `ok:[0,1,2]`)
 * bare `ok:` — any exit code is ok
-
-Note that unlike in many other shells, failure and boolean false are *not* conflated. The example above shows how non-zero exit status does not cause `ProcessFail` exception but still evaluates to `false` when converted to `Bool` (done by `if`). Typical bash script, conflates the two concepts and the typical `if test -f my_file` would take the `else` branch for both missing file and any other error, for example syntax error of `test` arguments: `if test --f my_file` and you are lucky if you notice the stderr showing the error.
-
-NGS: `if $(...)` has 3 branches - true, false, and exception.
-
-Bash: `if ...` has two branches, where the false branch is taken for both boolean false and any other arbirary error.
-
 
 **ok_sig:**
 
