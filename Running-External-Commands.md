@@ -133,12 +133,6 @@ $(ok:1 diff old.txt new.txt)  # exit 1 means "files differ", not an error
 * `Arr` — in list (e.g. `ok:[0,1,2]`)
 * bare `ok:` — any exit code is ok
 
-* Throws `ProcessFail` on error:
-	* By default, any non-zero exit code is an error.
-	* `ok:` — see below.
-	* `ok_sig:` — see below.
-	* Known programs (`test`, `grep`, `expr`, `ping`, `pgrep`, `which`; `fuser` on Linux) treat exit codes 0 and 1 as non-errors. `false` treats exit code 1 as non-error.
-
 Note that unlike in many other shells, failure and boolean false are *not* conflated. The example above shows how non-zero exit status does not cause `ProcessFail` exception but still evaluates to `false` when converted to `Bool` (done by `if`). Typical bash script, conflates the two concepts and the typical `if test -f my_file` would take the `else` branch for both missing file and any other error, for example syntax error of `test` arguments: `if test --f my_file` and you are lucky if you notice the stderr showing the error.
 
 NGS: `if $(...)` has 3 branches - true, false, and exception.
